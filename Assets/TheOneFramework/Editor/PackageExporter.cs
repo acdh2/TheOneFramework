@@ -19,7 +19,7 @@ namespace TheOneFramework.Editor
         // Keep this the same as SetupWindow.Version.
         private const string Version = "2.0.0";
 
-        [MenuItem("TheOneFramework/Advanced/Export Unity Package...", priority = 300)]
+        [MenuItem("TheOneFramework/Advanced/Export Unity Package", priority = 300)]
         public static void Export()
         {
             List<string> folders = new List<string> { FrameworkFolder };
@@ -31,12 +31,7 @@ namespace TheOneFramework.Editor
             WarnAboutOutsideDependencies(folders);
 
             Directory.CreateDirectory(OutputFolder);
-            string defaultName = $"TheOneFramework-{Version}.unitypackage";
-            string path = EditorUtility.SaveFilePanel("Export TheOneFramework", OutputFolder, defaultName, "unitypackage");
-            if (string.IsNullOrEmpty(path))
-            {
-                return;
-            }
+            string path = $"{OutputFolder}/TheOneFramework-{Version}.unitypackage";
 
             AssetDatabase.ExportPackage(folders.ToArray(), path, ExportPackageOptions.Recurse);
             EditorUtility.RevealInFinder(path);
