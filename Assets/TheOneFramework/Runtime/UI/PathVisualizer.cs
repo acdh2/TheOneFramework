@@ -1,26 +1,35 @@
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.AI;
-using UnityEngine.Rendering.Universal;
 
 namespace TheOneFramework
 {
     /// <summary>
-    /// Draws arrows on the ground from one object to another, to show the player where to go.
-    /// Uses the NavMesh, so bake the NavMeshSurface on your terrain first.
+    /// Shows floating arrows from one object to another, to show the player where to go.
+    /// The arrows follow the NavMesh, so bake the NavMeshSurface on your terrain first.
     /// Used by &lt;&lt;show_path&gt;&gt; and &lt;&lt;hide_path&gt;&gt;.
     /// </summary>
     public class PathVisualizer : MonoBehaviour
     {
         public static PathVisualizer Instance { get; private set; }
 
-        private const float ArrowSpacing = 1f;
         private const float MinPathLength = 2f;
-        private const float ScrollSpeed = 2f;
 
-        [Tooltip("The arrow that is placed along the path.")]
+        [Tooltip("The arrow that is placed along the path. Its arrow should point forward (blue axis).")]
         [UnityEngine.Serialization.FormerlySerializedAs("decalPrefab")]
         public GameObject arrowPrefab;
+
+        [Tooltip("How high above the ground the arrows float, in meters.")]
+        public float height = 1f;
+
+        [Tooltip("The distance between two arrows, in meters.")]
+        public float spacing = 1.2f;
+
+        [Tooltip("How fast the arrows glide towards the target, in meters per second.")]
+        public float speed = 1f;
+
+        [Tooltip("No arrows this close to the start, so they don't float through the player.")]
+        public float skipAtStart = 1.5f;
 
         private readonly List<GameObject> arrows = new List<GameObject>();
         private NavMeshPath path;
@@ -78,27 +87,71 @@ namespace TheOneFramework
 
             NavMesh.CalculatePath(from.position, end, NavMesh.AllAreas, path);
             Vector3[] corners = path.corners;
-            if (corners.Length < 2 || GetLength(corners) < MinPathLength)
+            float pathLength = GetLength(corners);
+            if (corners.Length < 2 || pathLength < MinPathLength)
             {
                 return 0;
             }
 
+            // The arrows glide along the path: every frame they start a little further.
+            float glide = (Time.time * speed) % spacing;
+            Camera mainCamera = Camera.main;
+
             int arrowCount = 0;
+            for (float distance = skipAtStart + glide; distance < pathLength; distance += spacing)
+            {
+                GetPointOnPath(corners, distance, out Vector3 position, out Vector3 forward);
+                position += Vector3.up * height;
+
+                GameObject arrow = GetArrow(arrowCount);
+                arrow.transform.SetPositionAndRotation(position, GetRotation(position, forward, mainCamera));
+                arrowCount++;
+            }
+            return arrowCount;
+        }
+
+        // The arrow points along the path, and turns around that line to face the camera,
+        // so it is never seen from the side.
+        private static Quaternion GetRotation(Vector3 position, Vector3 forward, Camera mainCamera)
+        {
+            Vector3 up = Vector3.up;
+            if (mainCamera != null)
+            {
+                Vector3 toCamera = mainCamera.transform.position - position;
+                Vector3 facing = toCamera - Vector3.Project(toCamera, forward);
+                if (facing.sqrMagnitude > 0.0001f)
+                {
+                    up = facing;
+                }
+            }
+            return Quaternion.LookRotation(forward, up);
+        }
+
+        // Finds the point that lies 'distance' meters along the path, and the direction of the path there.
+        private static void GetPointOnPath(Vector3[] corners, float distance, out Vector3 position, out Vector3 forward)
+        {
             for (int i = 1; i < corners.Length; i++)
             {
                 Vector3 start = corners[i - 1];
                 Vector3 finish = corners[i];
-                float distance = Vector3.Distance(start, finish);
-                Quaternion rotation = Quaternion.LookRotation(finish - start) * Quaternion.Euler(0f, -90f, 0f);
+                float segmentLength = Vector3.Distance(start, finish);
 
-                for (float travelled = 0f; travelled < distance; travelled += ArrowSpacing)
+                if (distance <= segmentLength || i == corners.Length - 1)
                 {
-                    GameObject arrow = GetArrow(arrowCount);
-                    arrow.transform.SetPositionAndRotation(Vector3.Lerp(start, finish, travelled / distance), rotation);
-                    arrowCount++;
+                    forward = finish - start;
+                    forward.y = 0f;
+                    if (forward.sqrMagnitude < 0.0001f)
+                    {
+                        forward = Vector3.forward;
+                    }
+                    position = Vector3.Lerp(start, finish, Mathf.Clamp01(distance / segmentLength));
+                    return;
                 }
+                distance -= segmentLength;
             }
-            return arrowCount;
+
+            position = corners[0];
+            forward = Vector3.forward;
         }
 
         // Reuses arrows we made earlier, and only makes new ones when we need more.
@@ -111,13 +164,6 @@ namespace TheOneFramework
 
             GameObject arrow = arrows[index];
             arrow.SetActive(true);
-
-            // Make the arrows look like they are moving.
-            DecalProjector projector = arrow.GetComponentInChildren<DecalProjector>();
-            if (projector != null)
-            {
-                projector.uvBias = new Vector2(-Time.time * ScrollSpeed, 0f);
-            }
             return arrow;
         }
 
