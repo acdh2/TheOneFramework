@@ -1581,7 +1581,7 @@ Animator:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 5859219442588144092}
   m_Enabled: 0
-  m_Avatar: {fileID: 9000000, guid: 497dfc434d7644cdba7ccf64bccbeef2, type: 3}
+  m_Avatar: {fileID: 9000000, guid: 36078ab0369161e49a29d349ae3e0739, type: 3}
   m_Controller: {fileID: 9100000, guid: 60919fedcfafb4ba98eb1a2fc0145bf7, type: 2}
   m_CullingMode: 1
   m_UpdateMode: 0
