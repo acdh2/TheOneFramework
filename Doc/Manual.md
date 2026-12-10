@@ -52,6 +52,8 @@ The framework needs no tags, layers or other project settings. Its settings live
 
 Start by playing the demo, then make your own scene with one button in the Setup window.
 
+You can also play the demo in your browser first, without installing anything: https://bramdh.itch.io/theoneframework-v20-webdemo
+
 ### Play the demo
 
 1. Open *TheOneFramework > Setup* and click **Open the demo scene** (or open `Assets/TheOneFramework/Examples/Scenes/Demonstration`).

@@ -4,6 +4,8 @@ Build a story game in Unity without writing code. Place objects in a scene, give
 
 ![The demo scene](Doc/images/04-demo-tour.png)
 
+**[Play the demo in your browser](https://bramdh.itch.io/theoneframework-v20-webdemo)**: a guided tour of every feature, made with the framework itself.
+
 ## What you can do with it
 
 - Let the player hold **E** near an object to talk, pick something up, open a door, play a sound or show a letter.
