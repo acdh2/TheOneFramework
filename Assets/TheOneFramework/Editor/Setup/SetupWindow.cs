@@ -58,7 +58,7 @@ namespace TheOneFramework.Editor
         public static void Open()
         {
             SetupWindow window = GetWindow<SetupWindow>(true, "TheOneFramework Setup");
-            window.minSize = new Vector2(420, 480);
+            window.minSize = new Vector2(420, 400);
             CheckPackages();
         }
 
@@ -148,6 +148,14 @@ namespace TheOneFramework.Editor
             EditorGUILayout.EndScrollView();
         }
 
+        // A finished step: a green check mark and the text.
+        private static void DrawDone(string text)
+        {
+            GUIStyle style = new GUIStyle(EditorStyles.wordWrappedLabel);
+            style.normal.textColor = new Color(0.4f, 0.85f, 0.45f);
+            EditorGUILayout.LabelField("\u2714  " + text, style);
+        }
+
         private void DrawPackagesStep()
         {
             GUILayout.Label("1. Packages", EditorStyles.boldLabel);
@@ -158,7 +166,7 @@ namespace TheOneFramework.Editor
             }
             else if (missingPackages.Count == 0)
             {
-                EditorGUILayout.HelpBox("All required packages are installed.", MessageType.Info);
+                DrawDone("All required packages are installed.");
             }
             else
             {
@@ -182,7 +190,7 @@ namespace TheOneFramework.Editor
             GUILayout.Label("2. TextMeshPro", EditorStyles.boldLabel);
             if (IsTextMeshProReady())
             {
-                EditorGUILayout.HelpBox("TextMeshPro is ready.", MessageType.Info);
+                DrawDone("TextMeshPro is ready.");
             }
             else
             {
@@ -200,7 +208,7 @@ namespace TheOneFramework.Editor
             GUILayout.Label("3. Player", EditorStyles.boldLabel);
             if (IsStarterAssetsReady())
             {
-                EditorGUILayout.HelpBox("The Starter Assets are installed. The template scene uses their ThirdPersonController.", MessageType.Info);
+                DrawDone("The Starter Assets are installed. The template scene uses their ThirdPersonController.");
             }
             else
             {

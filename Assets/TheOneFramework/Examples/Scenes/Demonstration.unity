@@ -1567,6 +1567,11 @@ PrefabInstance:
       propertyPath: m_AnchoredPosition.y
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 6509223214776948363, guid: 0e74800a510794589ab215a5c98f24cf,
+        type: 3}
+      propertyPath: hasTransferredLegacyMapping
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 7071708086027402951, guid: 0e74800a510794589ab215a5c98f24cf,
         type: 3}
       propertyPath: m_Name
@@ -1575,8 +1580,99 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 6509223214776948362, guid: 0e74800a510794589ab215a5c98f24cf,
+        type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1640678286}
+    - targetCorrespondingSourceObject: {fileID: 1308135843478945497, guid: 0e74800a510794589ab215a5c98f24cf,
+        type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1640678285}
   m_SourcePrefab: {fileID: 100100000, guid: 0e74800a510794589ab215a5c98f24cf, type: 3}
+--- !u!1 &1640678282 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 1308135843478945497, guid: 0e74800a510794589ab215a5c98f24cf,
+    type: 3}
+  m_PrefabInstance: {fileID: 1640678281}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &1640678283 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 6509223214776948362, guid: 0e74800a510794589ab215a5c98f24cf,
+    type: 3}
+  m_PrefabInstance: {fileID: 1640678281}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &1640678284 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 6509223214776948363, guid: 0e74800a510794589ab215a5c98f24cf,
+    type: 3}
+  m_PrefabInstance: {fileID: 1640678281}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1640678283}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 61503eb6a998a4af68e0dcbec4aad8cb, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+--- !u!114 &1640678285
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1640678282}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01614664b831546d2ae94a42149d80ac, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.InputSystem::UnityEngine.InputSystem.UI.InputSystemUIInputModule
+  m_SendPointerHoverToParent: 1
+  m_MoveRepeatDelay: 0.5
+  m_MoveRepeatRate: 0.1
+  m_XRTrackingOrigin: {fileID: 0}
+  m_ActionsAsset: {fileID: -944628639613478452, guid: ca9f5fa95ffab41fb9a615ab714db018,
+    type: 3}
+  m_PointAction: {fileID: 1054132383583890850, guid: ca9f5fa95ffab41fb9a615ab714db018,
+    type: 3}
+  m_MoveAction: {fileID: 3710738434707379630, guid: ca9f5fa95ffab41fb9a615ab714db018,
+    type: 3}
+  m_SubmitAction: {fileID: 2064916234097673511, guid: ca9f5fa95ffab41fb9a615ab714db018,
+    type: 3}
+  m_CancelAction: {fileID: -1967631576421560919, guid: ca9f5fa95ffab41fb9a615ab714db018,
+    type: 3}
+  m_LeftClickAction: {fileID: 8056856818456041789, guid: ca9f5fa95ffab41fb9a615ab714db018,
+    type: 3}
+  m_MiddleClickAction: {fileID: 3279352641294131588, guid: ca9f5fa95ffab41fb9a615ab714db018,
+    type: 3}
+  m_RightClickAction: {fileID: 3837173908680883260, guid: ca9f5fa95ffab41fb9a615ab714db018,
+    type: 3}
+  m_ScrollWheelAction: {fileID: 4502412055082496612, guid: ca9f5fa95ffab41fb9a615ab714db018,
+    type: 3}
+  m_TrackedDevicePositionAction: {fileID: 4754684134866288074, guid: ca9f5fa95ffab41fb9a615ab714db018,
+    type: 3}
+  m_TrackedDeviceOrientationAction: {fileID: 1025543830046995696, guid: ca9f5fa95ffab41fb9a615ab714db018,
+    type: 3}
+  m_DeselectOnBackgroundClick: 1
+  m_PointerBehavior: 0
+  m_CursorLockBehavior: 0
+  m_ScrollDeltaPerTick: 6
+--- !u!114 &1640678286
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1640678283}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ad15240c88dde41159620e5f27277386, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: YarnSpinner.Unity::Yarn.Unity.LineAdvancerInput.KeyCodes
+  lineAdvancer: {fileID: 1640678284}
+  hurryUpLineKeyCode: 101
+  nextLineKeyCode: 13
+  hurryUpOptionsKeyCode: 0
+  cancelDialogueKeyCode: 0
 --- !u!224 &1656300323 stripped
 RectTransform:
   m_CorrespondingSourceObject: {fileID: 870056083898766894, guid: 0c25ab473d7f5446db953f5fd5db10cb,
@@ -5193,7 +5289,7 @@ MonoBehaviour:
   m_ScaleFactor: 1
   m_ReferenceResolution: {x: 800, y: 600}
   m_ScreenMatchMode: 0
-  m_MatchWidthOrHeight: 0
+  m_MatchWidthOrHeight: 1
   m_PhysicalUnit: 3
   m_FallbackScreenDPI: 96
   m_DefaultSpriteDPI: 96
