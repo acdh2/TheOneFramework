@@ -25,6 +25,13 @@ namespace TheOneFramework
         private Collider ownCollider;
         private Renderer ownRenderer;
 
+        // Clears the list when the game starts, also when Unity doesn't reload scripts on Play.
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+        private static void ResetStaticValues()
+        {
+            All.Clear();
+        }
+
         private void Awake()
         {
             ownCollider = GetComponent<Collider>();

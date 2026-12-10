@@ -41,7 +41,7 @@ namespace TheOneFramework
         /// <summary>Is it possible to activate this object right now?</summary>
         public bool IsAvailable()
         {
-            if (!canBeActivated || !enabled)
+            if (!canBeActivated)
             {
                 return false;
             }

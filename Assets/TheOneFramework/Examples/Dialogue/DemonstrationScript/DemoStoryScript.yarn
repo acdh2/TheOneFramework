@@ -109,12 +109,12 @@ title: Inventory
 <<show_path "UseInventoryItem">>
 This is the inventory. Press Tab to show or hide it.
 Right now it is empty.
-This object only opens when you have the key. Try it: hold E near it.
+This object only opens when you have the shiny block. Hold E near it to try.
 <<set_enabled "UseInventoryItem" true>>
 <<wait 4>>
-Nothing happened, because you don't have the key yet.
+Nothing happened, because you don't have the shiny block yet.
 <<show_path "Collectable">>
-Let's get the key. Walk into it to pick it up.
+Let's get the shiny block. Walk into it to pick it up.
 <<wait_for_location "Player" "UseInventoryItem" 3>>
 Now try to open the object again.
 <<wait 4>>
@@ -145,9 +145,9 @@ Drag an object onto the event and look at all the things you can call. The possi
 title: CodeLock
 ---
 <<show_path "MenuTrigger (CodeLock)">>
-This is a code lock: a puzzle made with Unity UI.
+This is a code lock, a puzzle made with Unity UI.
 The right code is set on the CodeLock component.
-When the player presses Ok, the code lock starts a node in this script: RightAnswer or WrongAnswer.
+When the player presses Ok, the code lock starts the node RightAnswer or WrongAnswer in this script.
 Hold E near the object to try it.
 <<set_enabled "MenuTrigger (CodeLock)" true>>
 //the tour continues in RightAnswer or WrongAnswer

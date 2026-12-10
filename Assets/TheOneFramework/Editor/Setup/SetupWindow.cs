@@ -24,6 +24,9 @@ namespace TheOneFramework.Editor
 
         private const string TemplateScenePath = "Assets/TheOneFramework/Templates/StoryScene.unity";
         private const string ScenesFolder = "Assets/Scenes";
+        private const string DialogueFolder = "Assets/Dialogue";
+        private const string StoryProjectPath = DialogueFolder + "/MyStory.yarnproject";
+        private const string StoryScriptPath = DialogueFolder + "/MyStory.yarn";
         private const string ManualUrl = "https://github.com/YvensFaos/TheOneFramework/tree/main/Doc";
         private const string TmpSettingsPath = "Assets/TextMesh Pro/Resources/TMP Settings.asset";
         private const string ShownForProjectKey = "TheOneFramework.SetupShown";
@@ -284,9 +287,55 @@ namespace TheOneFramework.Editor
             }
 
             AssetDatabase.CopyAsset(TemplateScenePath, path);
-            EditorSceneManager.OpenScene(path);
+            UnityEngine.SceneManagement.Scene scene = EditorSceneManager.OpenScene(path);
+
+            // Use the student's own Yarn project, not the example one inside the framework folder.
+            UnityEngine.Object storyProject = GetOrCreateStoryProject();
+            if (storyProject != null && SetYarnProject(storyProject))
+            {
+                EditorSceneManager.SaveScene(scene);
+            }
+
             Selection.activeObject = AssetDatabase.LoadAssetAtPath<SceneAsset>(path);
             EditorGUIUtility.PingObject(Selection.activeObject);
+        }
+
+        // Makes Assets/Dialogue/MyStory.yarnproject with a first script, if it doesn't exist yet.
+        private static UnityEngine.Object GetOrCreateStoryProject()
+        {
+            if (!File.Exists(StoryProjectPath))
+            {
+                Directory.CreateDirectory(DialogueFolder);
+                File.WriteAllText(StoryProjectPath,
+                    "{\n  \"projectFileVersion\": 2,\n  \"sourceFiles\": [\"*.yarn\"],\n  \"excludeFiles\": [],\n" +
+                    "  \"localisation\": {},\n  \"baseLanguage\": \"en\",\n  \"compilerOptions\": {}\n}\n");
+                File.WriteAllText(StoryScriptPath,
+                    "title: Start\n---\nWelcome to my story!\n" +
+                    "// Write your story in Assets/Dialogue/MyStory.yarn\n===\n");
+                AssetDatabase.ImportAsset(StoryScriptPath, ImportAssetOptions.ForceSynchronousImport);
+                AssetDatabase.ImportAsset(StoryProjectPath, ImportAssetOptions.ForceSynchronousImport);
+            }
+            return AssetDatabase.LoadMainAssetAtPath(StoryProjectPath);
+        }
+
+        // Puts the Yarn project on every Dialogue Runner in the open scene.
+        private static bool SetYarnProject(UnityEngine.Object yarnProject)
+        {
+            Type runnerType = Type.GetType("Yarn.Unity.DialogueRunner, YarnSpinner.Unity");
+            if (runnerType == null)
+            {
+                return false;
+            }
+
+            bool changed = false;
+            foreach (UnityEngine.Object runner in UnityEngine.Object.FindObjectsByType(runnerType, FindObjectsInactive.Include, FindObjectsSortMode.None))
+            {
+                SerializedObject serializedRunner = new SerializedObject(runner);
+                serializedRunner.FindProperty("yarnProject").objectReferenceValue = yarnProject;
+                serializedRunner.ApplyModifiedProperties();
+                changed = true;
+            }
+            return changed;
         }
 
         private static void OpenDemoScene()

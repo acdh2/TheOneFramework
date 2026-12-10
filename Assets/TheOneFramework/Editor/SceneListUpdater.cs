@@ -12,8 +12,12 @@ namespace TheOneFramework.Editor
     /// </summary>
     public class SceneListUpdater : AssetPostprocessor
     {
-        // The template scene for new scenes doesn't need to be in the game.
-        private const string TemplateFolder = "Assets/TheOneFramework/Templates";
+        // Scenes that are never part of the game: the template for new scenes and the Starter Assets samples.
+        private static readonly string[] IgnoredFolders =
+        {
+            "Assets/TheOneFramework/Templates/",
+            "Assets/StarterAssets/",
+        };
 
         private static void OnPostprocessAllAssets(string[] imported, string[] deleted, string[] moved, string[] movedFrom)
         {
@@ -29,24 +33,28 @@ namespace TheOneFramework.Editor
             return path.EndsWith(".unity");
         }
 
+        private static bool IsIgnored(string path)
+        {
+            return IgnoredFolders.Any(folder => path.StartsWith(folder));
+        }
+
         [MenuItem("TheOneFramework/Advanced/Update Scene List", priority = 202)]
         public static void UpdateSceneList()
         {
             List<EditorBuildSettingsScene> sceneList = EditorBuildSettings.scenes.ToList();
             bool changed = false;
 
-            // Remove scenes that no longer exist.
-            int removed = sceneList.RemoveAll(scene => AssetDatabase.LoadAssetAtPath<SceneAsset>(scene.path) == null);
+            // Remove scenes that no longer exist, or that are never part of the game.
+            int removed = sceneList.RemoveAll(scene => AssetDatabase.LoadAssetAtPath<SceneAsset>(scene.path) == null || IsIgnored(scene.path));
             changed |= removed > 0;
 
             // Add new scenes at the end of the list.
             foreach (string guid in AssetDatabase.FindAssets("t:Scene", new[] { "Assets" }))
             {
                 string path = AssetDatabase.GUIDToAssetPath(guid);
-                bool isTemplate = path.StartsWith(TemplateFolder);
                 bool isInList = sceneList.Any(scene => scene.path == path);
 
-                if (!isTemplate && !isInList)
+                if (!IsIgnored(path) && !isInList)
                 {
                     sceneList.Add(new EditorBuildSettingsScene(path, true));
                     Debug.Log($"Added '{path}' to the Scene List, so it can be loaded with LoadScene.");

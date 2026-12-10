@@ -26,6 +26,9 @@ namespace TheOneFramework
 
         private string spawnPointForNextScene;
 
+        // The scene we already set up, so we never do it twice for the same scene.
+        private int setUpSceneHandle = -1;
+
         public VariableStorageBehaviour VariableStorage
         {
             get { return dialogueRunner != null ? dialogueRunner.VariableStorage : null; }
@@ -48,6 +51,21 @@ namespace TheOneFramework
             SceneManager.sceneLoaded += OnSceneLoaded;
         }
 
+        // Unity can be set up to skip reloading scripts when you press Play
+        // (Project Settings > Editor > Enter Play Mode Settings). Then static variables keep
+        // their old values, so we clear them ourselves when the game starts.
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+        private static void ResetStaticValues()
+        {
+            Instance = null;
+        }
+
+        private void Start()
+        {
+            // The first scene: Unity doesn't always send "sceneLoaded" for it.
+            SetUpScene(SceneManager.GetActiveScene());
+        }
+
         private void OnDestroy()
         {
             if (Instance == this)
@@ -57,13 +75,22 @@ namespace TheOneFramework
             }
         }
 
-        // Called by Unity every time a scene has been loaded (also the first scene).
+        // Called by Unity every time a scene has been loaded.
         private void OnSceneLoaded(Scene scene, LoadSceneMode mode)
         {
-            if (mode == LoadSceneMode.Additive)
+            if (mode == LoadSceneMode.Single)
+            {
+                SetUpScene(scene);
+            }
+        }
+
+        private void SetUpScene(Scene scene)
+        {
+            if (scene.handle == setUpSceneHandle)
             {
                 return;
             }
+            setUpSceneHandle = scene.handle;
 
             Player.SetUp(spawnPointForNextScene);
             spawnPointForNextScene = null;
