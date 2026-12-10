@@ -556,4 +556,6 @@ A version 1 project is easiest to move by starting a new project with version 2 
 | The dialogue doesn't start | Is a Yarn Project set on **Framework > Dialogue System**, with **Auto Start** checked and a node called **Start**? In later scenes, use a DialogueTrigger with **Activate On Start**. |
 | The game freezes when Unity is not the active window | That is Unity pausing in the background; click the Unity window. |
 
-Questions or found a bug? Open an issue at [github.com/acdh2/TheOneFramework](https://github.com/acdh2/TheOneFramework/issues).
+Questions? Join the [Discord server](https://discord.gg/DFnnuuHQ2P): you'll find a lot of information there, and people who can help.
+
+Found a bug? Open an issue at [github.com/acdh2/TheOneFramework](https://github.com/acdh2/TheOneFramework/issues).

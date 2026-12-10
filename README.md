@@ -41,7 +41,9 @@ To make a new package: *TheOneFramework > Advanced > Export Unity Package*, then
 
 ## Questions and bugs
 
-Open an [issue](https://github.com/acdh2/TheOneFramework/issues).
+Join the [Discord server](https://discord.gg/DFnnuuHQ2P): you'll find a lot of information there, and people who can help.
+
+Found a bug? Open an [issue](https://github.com/acdh2/TheOneFramework/issues).
 
 ## License
 
