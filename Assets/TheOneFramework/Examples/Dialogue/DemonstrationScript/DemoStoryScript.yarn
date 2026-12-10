@@ -1,0 +1,265 @@
+//------------------------------------------------------------------------
+//                                  Start
+//------------------------------------------------------------------------
+title: Start
+---
+//this script only works in the Demonstration scene
+<<if get_scene() != "Demonstration">>
+    <<jump NoDemonstration>>
+<<endif>>
+//lock all interactive objects, the tour unlocks them one by one
+<<set_enabled "NPC" false>>
+<<set_enabled "DialogueTrigger" false>>
+<<set_enabled "SimpleAnimationTrigger" false>>
+<<set_enabled "PlaySound" false>>
+<<set_enabled "MenuTrigger" false>>
+<<set_enabled "UseInventoryItem" false>>
+<<set_enabled "UnityEventTrigger" false>>
+<<set_enabled "MenuTrigger (CodeLock)" false>>
+<<set_enabled "AnimationToggle" false>>
+Hello, welcome to TheOneFramework!
+Walk with WASD, and hold the right mouse button to look around.
+Would you like a tour of the features?
+-> Yes
+    <<jump DemonstrateFeatures>>
+-> No
+    <<jump NoDemonstration>>
+===
+
+//------------------------------------------------------------------------
+//                                  DemonstrateFeatures
+//------------------------------------------------------------------------
+title: DemonstrateFeatures
+---
+What would you like to see?
+-> Playing an animation
+    <<jump SimpleAnimation>>
+-> Playing a sound
+    <<jump PlaySound>>
+-> Showing a UI screen
+    <<jump ShowMenu>>
+-> Using an inventory item
+    <<jump Inventory>>
+-> Showing particles
+    <<jump Particles>>
+-> Solving a code lock
+    <<jump CodeLock>>
+-> Starting a dialogue from an object
+    <<jump YarnSpinnerScene>>
+-> Opening and closing a box
+    <<jump OpenCloseBox>>
+-> Doing a quest
+    <<jump Quests>>
+-> Stop the tour
+    <<jump NoDemonstration>>
+===
+
+//------------------------------------------------------------------------
+//                                  SimpleAnimation
+//------------------------------------------------------------------------
+title: SimpleAnimation
+---
+<<show_path "SimpleAnimationTrigger">>
+This is the SimpleAnimationTrigger.
+You make an animation in the Animation window, and add a SimpleAnimationTrigger to the object.
+The animation waits on its first frame until the object is activated.
+Hold E near the object to play the animation.
+<<set_enabled "SimpleAnimationTrigger" true>>
+<<wait 4>>
+<<set_enabled "SimpleAnimationTrigger" false>>
+<<jump DemonstrateFeatures>>
+===
+
+//------------------------------------------------------------------------
+//                                  PlaySound
+//------------------------------------------------------------------------
+title: PlaySound
+---
+<<show_path "PlaySound">>
+This is the PlaySound component.
+It plays a Unity AudioClip, or an FMOD event if you use FMOD.
+Hold E near the object to hear the sound.
+<<set_enabled "PlaySound" true>>
+<<wait 4>>
+<<set_enabled "PlaySound" false>>
+<<jump DemonstrateFeatures>>
+===
+
+//------------------------------------------------------------------------
+//                                  ShowMenu
+//------------------------------------------------------------------------
+title: ShowMenu
+---
+<<show_path "MenuTrigger">>
+This is the ShowMenu component.
+It shows a UI screen, like this letter.
+While the screen is open, the player can't walk and the mouse is free.
+Hold E near the object to read the letter.
+<<set_enabled "MenuTrigger" true>>
+<<wait_until_closed "Letter">>
+<<set_enabled "MenuTrigger" false>>
+<<jump DemonstrateFeatures>>
+===
+
+//------------------------------------------------------------------------
+//                                  Inventory
+//------------------------------------------------------------------------
+title: Inventory
+---
+<<show_path "UseInventoryItem">>
+This is the inventory. Press Tab to show or hide it.
+Right now it is empty.
+This object only opens when you have the key. Try it: hold E near it.
+<<set_enabled "UseInventoryItem" true>>
+<<wait 4>>
+Nothing happened, because you don't have the key yet.
+<<show_path "Collectable">>
+Let's get the key. Walk into it to pick it up.
+<<wait_for_location "Player" "UseInventoryItem" 3>>
+Now try to open the object again.
+<<wait 4>>
+<<set_enabled "UseInventoryItem" false>>
+<<jump DemonstrateFeatures>>
+===
+
+//------------------------------------------------------------------------
+//                                  Particles
+//------------------------------------------------------------------------
+title: Particles
+---
+<<show_path "UnityEventTrigger">>
+This is the UnityEventTrigger.
+It runs a UnityEvent, so you can call almost anything in Unity.
+Here it plays a particle effect. Hold E near the object to try it.
+<<set_enabled "UnityEventTrigger" true>>
+<<wait 4>>
+<<set_enabled "UnityEventTrigger" false>>
+Many other components could also be made with a UnityEvent.
+Drag an object onto the event and look at all the things you can call. The possibilities are endless!
+<<jump DemonstrateFeatures>>
+===
+
+//------------------------------------------------------------------------
+//                                  CodeLock
+//------------------------------------------------------------------------
+title: CodeLock
+---
+<<show_path "MenuTrigger (CodeLock)">>
+This is a code lock: a puzzle made with Unity UI.
+The right code is set on the CodeLock component.
+When the player presses Ok, the code lock starts a node in this script: RightAnswer or WrongAnswer.
+Hold E near the object to try it.
+<<set_enabled "MenuTrigger (CodeLock)" true>>
+//the tour continues in RightAnswer or WrongAnswer
+===
+
+title: RightAnswer
+---
+That was correct! You should always guess 1234 first.
+<<set_enabled "MenuTrigger (CodeLock)" false>>
+<<jump DemonstrateFeatures>>
+===
+
+title: WrongAnswer
+---
+No, that is not correct. Maybe the code is 1234? Try again!
+===
+
+//------------------------------------------------------------------------
+//                                  YarnSpinnerScene
+//------------------------------------------------------------------------
+title: YarnSpinnerScene
+---
+<<show_path "DialogueTrigger">>
+This is the DialogueTrigger.
+It starts a node in your Yarn script. Use it to let the player talk to characters.
+This one starts the node called HelloCube.
+Walk to the cube and hold E. That will also bring you back to this tour.
+<<set_enabled "DialogueTrigger" true>>
+===
+
+title: HelloCube
+---
+<<set_enabled "DialogueTrigger" false>>
+Cube: Hello, this is the HelloCube node!
+Cube: Let's go back to the tour.
+<<jump DemonstrateFeatures>>
+===
+
+//------------------------------------------------------------------------
+//                                  OpenCloseBox
+//------------------------------------------------------------------------
+title: OpenCloseBox
+---
+<<show_path "AnimationToggle">>
+This is the AnimationToggle.
+Each time it is activated, it plays the next animation from a list.
+Here it switches between an Open and a Close animation. Use it for doors, drawers or chests.
+Hold E a few times to try it.
+<<set_enabled "AnimationToggle" true>>
+<<wait 6>>
+<<set_enabled "AnimationToggle" false>>
+<<jump DemonstrateFeatures>>
+===
+
+//------------------------------------------------------------------------
+//                                  Quests
+//------------------------------------------------------------------------
+title: Quests
+---
+<<declare $quest = "none">>
+Let's make a quest.
+We keep track of it with a variable called $quest.
+You can see its value in the top-left corner of the screen.
+<<set $quest to "find the shopkeeper">>
+Your quest is to find the shopkeeper. Follow the arrows!
+<<show_path "NPC">>
+<<say "NPCHead" "Greetings! You found me, the shopkeeper!">>
+<<say "NPCHead" "Can you find the shiny block for me?">>
+<<set $quest to "find the shiny block">>
+<<set_enabled "NPC" true>>
+//this continues in the ShopKeeper node when the player talks to the NPC
+===
+
+//------------------------------------------------------------------------
+//                                  ShopKeeper
+//------------------------------------------------------------------------
+title: ShopKeeper
+---
+<<if $quest == "find the shiny block">>
+    <<if has_item("shiny")>>
+        <<say "NPCHead" "Ah! You found it! Well done!">>
+        <<say "NPCHead" "Can you give me the shiny block?">>
+        Give the shiny block to the shopkeeper?
+        -> Yes
+            <<take_item "shiny">>
+            <<set $quest to "done">>
+            <<say "NPCHead" "Thanks! I will go to Location1.">>
+            <<walk_to "NPC" "Location1">>
+        -> No
+            <<say "NPCHead" "Oh, okay. I will go to Location2 then.">>
+            <<walk_to "NPC" "Location2">>
+        <<jump DemonstrateFeatures>>
+    <<else>>
+        <<say "NPCHead" "Have you found the shiny block yet? Maybe look behind you.">>
+    <<endif>>
+<<endif>>
+===
+
+//------------------------------------------------------------------------
+//                                  NoDemonstration
+//------------------------------------------------------------------------
+title: NoDemonstration
+---
+//unlock all interactive objects (except the NPC) before stopping
+<<set_enabled "DialogueTrigger" true>>
+<<set_enabled "SimpleAnimationTrigger" true>>
+<<set_enabled "PlaySound" true>>
+<<set_enabled "MenuTrigger" true>>
+<<set_enabled "UseInventoryItem" true>>
+<<set_enabled "UnityEventTrigger" true>>
+<<set_enabled "MenuTrigger (CodeLock)" true>>
+<<set_enabled "AnimationToggle" true>>
+Have fun exploring!
+<<stop>>
+===

@@ -1,0 +1,53 @@
+using UnityEngine.InputSystem;
+
+namespace TheOneFramework
+{
+    /// <summary>
+    /// The keys the framework listens to. The framework has its own input,
+    /// so it works with any player controller.
+    /// </summary>
+    public static class FrameworkInput
+    {
+        private static InputAction interact;
+        private static InputAction toggleInventory;
+        private static InputAction advanceText;
+
+        /// <summary>Hold to interact with objects (E).</summary>
+        public static InputAction Interact
+        {
+            get { return GetOrCreate(ref interact, "Interact", "<Keyboard>/e", "<Gamepad>/buttonWest"); }
+        }
+
+        /// <summary>Show or hide the inventory (Tab or I).</summary>
+        public static InputAction ToggleInventory
+        {
+            get { return GetOrCreate(ref toggleInventory, "Inventory", "<Keyboard>/tab", "<Keyboard>/i", "<Gamepad>/buttonNorth"); }
+        }
+
+        /// <summary>Skip to the next speech bubble (E or Enter).</summary>
+        public static InputAction AdvanceText
+        {
+            get { return GetOrCreate(ref advanceText, "AdvanceText", "<Keyboard>/e", "<Keyboard>/enter"); }
+        }
+
+        /// <summary>True while the right mouse button is held down.</summary>
+        public static bool IsLookButtonHeld
+        {
+            get { return Mouse.current != null && Mouse.current.rightButton.isPressed; }
+        }
+
+        private static InputAction GetOrCreate(ref InputAction action, string name, params string[] bindings)
+        {
+            if (action == null)
+            {
+                action = new InputAction(name, InputActionType.Button);
+                foreach (string binding in bindings)
+                {
+                    action.AddBinding(binding);
+                }
+                action.Enable();
+            }
+            return action;
+        }
+    }
+}

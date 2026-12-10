@@ -1,0 +1,301 @@
+using System;
+using System.Collections.Generic;
+using System.IO;
+using System.Linq;
+using UnityEditor;
+using UnityEditor.PackageManager;
+using UnityEditor.PackageManager.Requests;
+using UnityEditor.SceneManagement;
+using UnityEngine;
+
+namespace TheOneFramework.Editor
+{
+    /// <summary>
+    /// The window that helps you set up the framework in a new project.
+    /// Open it via TheOneFramework > Setup.
+    ///
+    /// This script is in its own assembly, so it also works when the framework can't compile yet
+    /// (for example because Yarn Spinner isn't installed).
+    /// </summary>
+    [InitializeOnLoad]
+    public class SetupWindow : EditorWindow
+    {
+        public const string Version = "2.0.0";
+
+        private const string TemplateScenePath = "Assets/TheOneFramework/Templates/StoryScene.unity";
+        private const string ScenesFolder = "Assets/Scenes";
+        private const string ManualUrl = "https://github.com/YvensFaos/TheOneFramework/tree/main/Doc";
+        private const string TmpSettingsPath = "Assets/TextMesh Pro/Resources/TMP Settings.asset";
+        private const string ShownForProjectKey = "TheOneFramework.SetupShown";
+
+        // The packages the framework needs: package name -> what to install.
+        private static readonly Dictionary<string, string> RequiredPackages = new Dictionary<string, string>
+        {
+            { "dev.yarnspinner.unity", "https://github.com/YarnSpinnerTool/YarnSpinner-Unity.git#v3.2.8" },
+            { "com.unity.cinemachine", "com.unity.cinemachine" },
+            { "com.unity.ai.navigation", "com.unity.ai.navigation" },
+            { "com.unity.inputsystem", "com.unity.inputsystem" },
+            { "com.unity.render-pipelines.universal", "com.unity.render-pipelines.universal" },
+        };
+
+        private static ListRequest listRequest;
+        private static AddAndRemoveRequest installRequest;
+        private static List<string> missingPackages = new List<string>();
+        private static bool packagesChecked = false;
+
+        private string newSceneName = "MyScene";
+        private Vector2 scrollPosition;
+
+        static SetupWindow()
+        {
+            EditorApplication.delayCall += CheckPackages;
+        }
+
+        [MenuItem("TheOneFramework/Setup", priority = 0)]
+        public static void Open()
+        {
+            SetupWindow window = GetWindow<SetupWindow>(true, "TheOneFramework Setup");
+            window.minSize = new Vector2(420, 480);
+            CheckPackages();
+        }
+
+        // ---------- Checks ----------
+
+        private static void CheckPackages()
+        {
+            if (listRequest != null)
+            {
+                return;
+            }
+            listRequest = Client.List(true);
+            EditorApplication.update += WaitForPackageList;
+        }
+
+        private static void WaitForPackageList()
+        {
+            if (!listRequest.IsCompleted)
+            {
+                return;
+            }
+            EditorApplication.update -= WaitForPackageList;
+
+            if (listRequest.Status == StatusCode.Success)
+            {
+                List<string> installed = listRequest.Result.Select(package => package.name).ToList();
+                missingPackages = RequiredPackages.Keys.Where(name => !installed.Contains(name)).ToList();
+                packagesChecked = true;
+
+                // Open the window by itself the first time something is missing in this project.
+                bool alreadyShown = SessionState.GetBool(ShownForProjectKey, false);
+                if (!IsEverythingReady() && !alreadyShown)
+                {
+                    SessionState.SetBool(ShownForProjectKey, true);
+                    Open();
+                }
+            }
+            listRequest = null;
+
+            foreach (SetupWindow window in Resources.FindObjectsOfTypeAll<SetupWindow>())
+            {
+                window.Repaint();
+            }
+        }
+
+        private static bool IsTextMeshProReady()
+        {
+            return File.Exists(TmpSettingsPath) || AssetDatabase.FindAssets("t:TMP_Settings").Length > 0;
+        }
+
+        private static bool IsStarterAssetsReady()
+        {
+            return TypeExists("StarterAssets.StarterAssetsInputs");
+        }
+
+        private static bool IsFrameworkCompiled()
+        {
+            return TypeExists("TheOneFramework.FrameworkManager");
+        }
+
+        private static bool IsEverythingReady()
+        {
+            return packagesChecked && missingPackages.Count == 0 && IsTextMeshProReady();
+        }
+
+        private static bool TypeExists(string fullTypeName)
+        {
+            return AppDomain.CurrentDomain.GetAssemblies().Any(assembly => assembly.GetType(fullTypeName, false) != null);
+        }
+
+        // ---------- Window ----------
+
+        private void OnGUI()
+        {
+            scrollPosition = EditorGUILayout.BeginScrollView(scrollPosition);
+
+            GUILayout.Label("TheOneFramework " + Version, EditorStyles.largeLabel);
+            EditorGUILayout.HelpBox("A framework for making story games with Yarn Spinner. Go through the steps below from top to bottom.", MessageType.None);
+            EditorGUILayout.Space();
+
+            DrawPackagesStep();
+            DrawTextMeshProStep();
+            DrawStarterAssetsStep();
+            DrawNewSceneStep();
+            DrawHelpStep();
+
+            EditorGUILayout.EndScrollView();
+        }
+
+        private void DrawPackagesStep()
+        {
+            GUILayout.Label("1. Packages", EditorStyles.boldLabel);
+
+            if (!packagesChecked)
+            {
+                EditorGUILayout.HelpBox("Checking packages...", MessageType.Info);
+            }
+            else if (missingPackages.Count == 0)
+            {
+                EditorGUILayout.HelpBox("All required packages are installed.", MessageType.Info);
+            }
+            else
+            {
+                EditorGUILayout.HelpBox("Missing: " + string.Join(", ", missingPackages) +
+                    "\nYarn Spinner is downloaded with git, so git must be installed on your computer.", MessageType.Warning);
+
+                bool isInstalling = installRequest != null && !installRequest.IsCompleted;
+                using (new EditorGUI.DisabledScope(isInstalling))
+                {
+                    if (GUILayout.Button(isInstalling ? "Installing..." : "Install missing packages"))
+                    {
+                        InstallMissingPackages();
+                    }
+                }
+            }
+            EditorGUILayout.Space();
+        }
+
+        private void DrawTextMeshProStep()
+        {
+            GUILayout.Label("2. TextMeshPro", EditorStyles.boldLabel);
+            if (IsTextMeshProReady())
+            {
+                EditorGUILayout.HelpBox("TextMeshPro is ready.", MessageType.Info);
+            }
+            else
+            {
+                EditorGUILayout.HelpBox("The texts in the framework need the TextMeshPro Essential Resources.", MessageType.Warning);
+                if (GUILayout.Button("Import TMP Essential Resources"))
+                {
+                    EditorApplication.ExecuteMenuItem("Window/TextMeshPro/Import TMP Essential Resources");
+                }
+            }
+            EditorGUILayout.Space();
+        }
+
+        private void DrawStarterAssetsStep()
+        {
+            GUILayout.Label("3. Player", EditorStyles.boldLabel);
+            if (IsStarterAssetsReady())
+            {
+                EditorGUILayout.HelpBox("The Starter Assets are installed. The template scene uses their ThirdPersonController.", MessageType.Info);
+            }
+            else
+            {
+                EditorGUILayout.HelpBox("The Starter Assets are not in this project. You can use your own player: give it the tag 'Player' and a CharacterController.", MessageType.Info);
+            }
+            EditorGUILayout.Space();
+        }
+
+        private void DrawNewSceneStep()
+        {
+            GUILayout.Label("4. Make your own scene", EditorStyles.boldLabel);
+
+            bool canCreate = File.Exists(TemplateScenePath) && IsFrameworkCompiled();
+            if (!canCreate)
+            {
+                EditorGUILayout.HelpBox("Finish the steps above first.", MessageType.None);
+            }
+
+            using (new EditorGUI.DisabledScope(!canCreate))
+            {
+                newSceneName = EditorGUILayout.TextField("Scene name", newSceneName);
+                if (GUILayout.Button("Create scene"))
+                {
+                    CreateScene(newSceneName);
+                }
+            }
+            EditorGUILayout.Space();
+        }
+
+        private void DrawHelpStep()
+        {
+            GUILayout.Label("Help", EditorStyles.boldLabel);
+            using (new EditorGUILayout.HorizontalScope())
+            {
+                if (GUILayout.Button("Open the manual"))
+                {
+                    Application.OpenURL(ManualUrl);
+                }
+                if (GUILayout.Button("Open the demo scene"))
+                {
+                    OpenDemoScene();
+                }
+            }
+        }
+
+        // ---------- Actions ----------
+
+        private static void InstallMissingPackages()
+        {
+            string[] toInstall = missingPackages.Select(name => RequiredPackages[name]).ToArray();
+            installRequest = Client.AddAndRemove(toInstall, null);
+            EditorApplication.update += WaitForInstall;
+        }
+
+        private static void WaitForInstall()
+        {
+            if (!installRequest.IsCompleted)
+            {
+                return;
+            }
+            EditorApplication.update -= WaitForInstall;
+
+            if (installRequest.Status == StatusCode.Failure)
+            {
+                Debug.LogError("Installing packages failed: " + installRequest.Error.message);
+            }
+            CheckPackages();
+        }
+
+        private static void CreateScene(string sceneName)
+        {
+            if (string.IsNullOrWhiteSpace(sceneName))
+            {
+                EditorUtility.DisplayDialog("TheOneFramework", "Please type a name for the scene.", "OK");
+                return;
+            }
+
+            Directory.CreateDirectory(ScenesFolder);
+            string path = AssetDatabase.GenerateUniqueAssetPath($"{ScenesFolder}/{sceneName.Trim()}.unity");
+
+            if (!EditorSceneManager.SaveCurrentModifiedScenesIfUserWantsTo())
+            {
+                return;
+            }
+
+            AssetDatabase.CopyAsset(TemplateScenePath, path);
+            EditorSceneManager.OpenScene(path);
+            Selection.activeObject = AssetDatabase.LoadAssetAtPath<SceneAsset>(path);
+            EditorGUIUtility.PingObject(Selection.activeObject);
+        }
+
+        private static void OpenDemoScene()
+        {
+            string[] guids = AssetDatabase.FindAssets("Demonstration t:Scene", new[] { "Assets/TheOneFramework" });
+            if (guids.Length > 0 && EditorSceneManager.SaveCurrentModifiedScenesIfUserWantsTo())
+            {
+                EditorSceneManager.OpenScene(AssetDatabase.GUIDToAssetPath(guids[0]));
+            }
+        }
+    }
+}
