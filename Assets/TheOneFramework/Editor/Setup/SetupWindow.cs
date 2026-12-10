@@ -27,7 +27,9 @@ namespace TheOneFramework.Editor
         private const string DialogueFolder = "Assets/Dialogue";
         private const string StoryProjectPath = DialogueFolder + "/MyStory.yarnproject";
         private const string StoryScriptPath = DialogueFolder + "/MyStory.yarn";
-        private const string ManualUrl = "https://github.com/YvensFaos/TheOneFramework/tree/main/Doc";
+        // The manual comes with the package; the online version is used when the PDF is missing.
+        private const string ManualPath = "Assets/TheOneFramework/Documentation/TheOneFramework Manual.pdf";
+        private const string ManualUrl = "https://github.com/acdh2/TheOneFramework/blob/main/Doc/Manual.md";
         private const string TmpSettingsPath = "Assets/TextMesh Pro/Resources/TMP Settings.asset";
         private const string ShownForProjectKey = "TheOneFramework.SetupShown";
 
@@ -238,6 +240,18 @@ namespace TheOneFramework.Editor
             EditorGUILayout.Space();
         }
 
+        private static void OpenManual()
+        {
+            if (System.IO.File.Exists(ManualPath))
+            {
+                EditorUtility.OpenWithDefaultApp(ManualPath);
+            }
+            else
+            {
+                Application.OpenURL(ManualUrl);
+            }
+        }
+
         private void DrawHelpStep()
         {
             GUILayout.Label("Help", EditorStyles.boldLabel);
@@ -245,7 +259,7 @@ namespace TheOneFramework.Editor
             {
                 if (GUILayout.Button("Open the manual"))
                 {
-                    Application.OpenURL(ManualUrl);
+                    OpenManual();
                 }
                 if (GUILayout.Button("Open the demo scene"))
                 {

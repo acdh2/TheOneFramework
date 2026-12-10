@@ -1,16 +1,46 @@
 # TheOneFramework
 
-<img width="600" alt="image" src="https://github.com/user-attachments/assets/b0cec982-0a87-4351-ac8f-25f8bcdb1448">
+Build a story game in Unity without writing code. Place objects in a scene, give them ready-made components, and write the story in [Yarn Spinner](https://www.yarnspinner.dev). Made for the course Design Fundamentals at CMGT, Saxion.
 
-This framework was made for the course Design Fundamentals on CMGT Saxion.
-It provides scripts for player-object interaction and offers YarnSpinner integration.
-You need to install git before you load the project because installing YarnSpinner depends on it.
+![The demo scene](Doc/images/04-demo-tour.png)
 
-This link will show a WebGL-based demonstration:
-https://bramsgames.itch.io/design-fundamentals-framework-demonstration
+## What you can do with it
 
-Follow this link to the documentation:
-https://github.com/YvensFaos/TheOneFramework/blob/main/Doc/Framework%20documentation.pdf
+- Let the player hold **E** near an object to talk, pick something up, open a door, play a sound or show a letter.
+- Write dialogue with choices in Yarn, and use extra commands such as `<<give_item "key">>`, `<<say "NPC" "Hello!">>`, `<<walk_to "NPC" "Door">>` and `<<show_path "Castle">>`.
+- Switch scenes with `<<load_scene "Forest">>`; the inventory and every Yarn variable come along automatically.
+- Use Unity's Starter Assets player, or your own: the framework finds the player when the game starts and adds what it needs.
+- Play sounds with Unity audio or FMOD, and switch between them with one setting.
 
-For questions, please visit our Discord server:
-https://discord.gg/DFnnuuHQ2P
+## Get started
+
+You need Unity **6000.3 LTS** or newer and [git](https://git-scm.com/downloads) (Unity uses it to download Yarn Spinner).
+
+1. In Unity Hub, create a new project with the **Universal 3D** template.
+2. Download **TheOneFramework-2.0.0.unitypackage** from [Releases](https://github.com/acdh2/TheOneFramework/releases/latest).
+3. Drag the package into Unity's Project window and click **Import**.
+4. The **TheOneFramework Setup** window opens. Click the buttons from top to bottom: install the packages, import TextMeshPro, then **Open the demo scene** and press Play.
+5. Make your own scene with **Create scene** in the same window.
+
+Red errors about `Yarn` right after importing are normal: they disappear when step 4 has installed Yarn Spinner.
+
+## Manual
+
+- [Read the manual online](Doc/Manual.md)
+- The same manual as a PDF comes with the package: `Assets/TheOneFramework/Documentation`, or *TheOneFramework > Setup > Open the manual*.
+
+The manual covers installation, step-by-step guides for every component, switching scenes, audio, the full Yarn command reference, and upgrading from version 1.
+
+## This repository
+
+This repository is a complete Unity project: open it in Unity 6000.3 to work on the framework itself. The framework lives in `Assets/TheOneFramework`; `Assets/StarterAssets` is Unity's Starter Assets Third Person Controller, included so the package works out of the box.
+
+To make a new package: *TheOneFramework > Advanced > Export Unity Package*, then attach the file to a new release.
+
+## Questions and bugs
+
+Open an [issue](https://github.com/acdh2/TheOneFramework/issues).
+
+## License
+
+The framework code is MIT licensed, see [LICENSE.md](LICENSE.md). The Starter Assets are made by Unity Technologies and fall under the Unity Companion License.

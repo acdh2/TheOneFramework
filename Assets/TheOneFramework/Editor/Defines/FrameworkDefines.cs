@@ -32,7 +32,7 @@ namespace TheOneFramework.Editor
             bool hasFmod = TypeExists("FMODUnity.RuntimeManager");
             bool hasStarterAssets = TypeExists("StarterAssets.StarterAssetsInputs");
 
-            // The platform you build for now, plus the usual ones (desktop and web, for itch.io).
+            // The platform you build for now, plus the usual ones (desktop and web).
             List<NamedBuildTarget> targets = new List<NamedBuildTarget>
             {
                 NamedBuildTarget.FromBuildTargetGroup(EditorUserBuildSettings.selectedBuildTargetGroup),
