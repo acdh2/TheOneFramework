@@ -44,6 +44,7 @@ public static class WebDemoBuilder
         };
 
         BuildReport report = BuildPipeline.BuildPlayer(options);
+        SwitchToDesktop();
         if (report.summary.result == BuildResult.Succeeded)
         {
             Debug.Log($"Web demo built in {OutputFolder} ({report.summary.totalSize / 1048576} MB). " +
@@ -53,6 +54,19 @@ public static class WebDemoBuilder
         else
         {
             Debug.LogError($"Web demo build failed: {report.summary.result}. See the Console for the errors.");
+        }
+    }
+
+    // Building for the web makes Web the active platform; this switches the editor back to the desktop.
+    [MenuItem("TheOneFramework/Advanced/Switch Back To Desktop Platform", priority = 311)]
+    public static void SwitchToDesktop()
+    {
+        BuildTarget desktop = Application.platform == RuntimePlatform.WindowsEditor
+            ? BuildTarget.StandaloneWindows64
+            : BuildTarget.StandaloneOSX;
+        if (EditorUserBuildSettings.activeBuildTarget != desktop)
+        {
+            EditorUserBuildSettings.SwitchActiveBuildTarget(BuildTargetGroup.Standalone, desktop);
         }
     }
 }
