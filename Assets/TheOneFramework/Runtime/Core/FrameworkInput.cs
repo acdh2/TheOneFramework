@@ -45,9 +45,27 @@ namespace TheOneFramework
                 {
                     action.AddBinding(binding);
                 }
+            }
+
+            // The Input System turns all actions off when you stop playing, so we turn it on again.
+            if (!action.enabled)
+            {
                 action.Enable();
             }
             return action;
+        }
+
+        // Start with fresh actions every time the game starts,
+        // also when Unity doesn't reload scripts on Play (Enter Play Mode Settings).
+        [UnityEngine.RuntimeInitializeOnLoadMethod(UnityEngine.RuntimeInitializeLoadType.SubsystemRegistration)]
+        private static void ResetActions()
+        {
+            interact?.Dispose();
+            toggleInventory?.Dispose();
+            advanceText?.Dispose();
+            interact = null;
+            toggleInventory = null;
+            advanceText = null;
         }
     }
 }
