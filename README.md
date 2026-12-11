@@ -28,6 +28,7 @@ Red errors about `Yarn` right after importing are normal: they disappear when st
 
 ## Manual
 
+- **New to Unity? Start here:** [step-by-step tutorials](Doc/Tutorials.md), with pictures that show where to click
 - [Read the manual online](Doc/Manual.md)
 - The same manual as a PDF comes with the package: `Assets/TheOneFramework/Documentation`, or *TheOneFramework > Setup > Open the manual*.
 

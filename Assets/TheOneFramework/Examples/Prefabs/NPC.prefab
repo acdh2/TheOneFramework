@@ -1550,7 +1550,7 @@ GameObject:
   - component: {fileID: 7427104856718234334}
   m_Layer: 0
   m_Name: NPC
-  m_TagString: Player
+  m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
