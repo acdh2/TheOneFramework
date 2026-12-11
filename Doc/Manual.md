@@ -2,7 +2,7 @@
 
 ## What is TheOneFramework?
 
-TheOneFramework lets you build a story game in Unity without writing code: you place objects in a scene, give them ready-made components, and write the story in Yarn Spinner. It was made for the course Design Fundamentals at CMGT, Saxion.
+TheOneFramework is a collection of components (scripts), a scene setup and the documentation that will help to create a story game. It was made for the course Design Fundamentals at CMGT, Saxion.
 
 The framework has two halves:
 
