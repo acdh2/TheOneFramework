@@ -1,4 +1,6 @@
 using UnityEngine;
+using UnityEngine.Events;
+using Unity.Scripting.LifecycleManagement;
 
 namespace TheOneFramework
 {
@@ -6,10 +8,24 @@ namespace TheOneFramework
     /// A place where the player can (re)spawn.
     /// When the player touches a SpawnPoint, it becomes the new respawn location.
     /// </summary>
+    [NoAutoStaticsCleanup]
     public class SpawnPoint : MonoBehaviour
     {
         [Tooltip("The player starts here when this scene begins.")]
         public bool startHere = false;
+
+        [Tooltip("Called when the player touches this SpawnPoint.")]
+        public UnityEvent onReached = new UnityEvent();
+
+        /// <summary>Called when the player touches any SpawnPoint.</summary>
+        public static event System.Action<SpawnPoint> Reached;
+
+        /// <summary>Called by the player when it touches this SpawnPoint.</summary>
+        public void NotifyReached()
+        {
+            onReached.Invoke();
+            Reached?.Invoke(this);
+        }
 
         /// <summary>
         /// Finds where the player should start:

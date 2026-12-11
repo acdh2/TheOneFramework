@@ -191,6 +191,7 @@ namespace TheOneFramework
             if (touchedObject.TryGetComponent(out SpawnPoint spawnPoint))
             {
                 player.SetRespawnPoint(spawnPoint.transform);
+                spawnPoint.NotifyReached();
             }
 
             if (touchedObject.TryGetComponent(out RespawnZone _))
