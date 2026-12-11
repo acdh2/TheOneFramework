@@ -29,7 +29,7 @@ You install the framework by importing one `.unitypackage` into a new Unity proj
 
 **You need:**
 
-- Unity **6000.3 LTS** or newer, with the **Universal 3D** template.
+- Unity **6000.7 LTS** or newer, with the **Universal 3D** template.
 - **git** installed on your computer, because Unity downloads Yarn Spinner with git. Instructions: https://git-scm.com/book/en/v2/Getting-Started-Installing-Git
 
 **Steps:**

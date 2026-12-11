@@ -1,3 +1,4 @@
+using System.Threading;
 using Yarn.Unity;
 
 namespace TheOneFramework
@@ -33,12 +34,7 @@ namespace TheOneFramework
             return YarnTask.CompletedTask;
         }
 
-        public override YarnTask OnDialogueStartedAsync()
-        {
-            return YarnTask.CompletedTask;
-        }
-
-        public override YarnTask OnDialogueCompleteAsync()
+        public override YarnTask OnDialogueCompleteAsync(CancellationToken token)
         {
             if (Player.Instance != null)
             {

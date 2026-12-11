@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using UnityEngine;
+using Unity.Scripting.LifecycleManagement;
 
 namespace TheOneFramework
 {
@@ -8,6 +9,7 @@ namespace TheOneFramework
     /// The player's inventory. It lives on the Framework, so it is kept when you switch scenes.
     /// Use Inventory.Instance to reach it from your own scripts.
     /// </summary>
+    [NoAutoStaticsCleanup]
     public class Inventory : MonoBehaviour
     {
         public static Inventory Instance { get; private set; }

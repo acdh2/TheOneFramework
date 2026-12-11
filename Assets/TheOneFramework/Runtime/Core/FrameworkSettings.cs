@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using UnityEngine;
+using Unity.Scripting.LifecycleManagement;
 
 namespace TheOneFramework
 {
@@ -25,6 +26,7 @@ namespace TheOneFramework
     /// Settings for the whole framework. Open them via the menu TheOneFramework > Settings.
     /// The settings file is created automatically in Assets/Resources.
     /// </summary>
+    [NoAutoStaticsCleanup]
     public class FrameworkSettings : ScriptableObject
     {
         public const string ResourceName = "TheOneFrameworkSettings";

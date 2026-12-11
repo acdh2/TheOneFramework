@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.AI;
+using Unity.Scripting.LifecycleManagement;
 
 namespace TheOneFramework
 {
@@ -9,6 +10,7 @@ namespace TheOneFramework
     /// The arrows follow the NavMesh, so bake the NavMeshSurface on your terrain first.
     /// Used by &lt;&lt;show_path&gt;&gt; and &lt;&lt;hide_path&gt;&gt;.
     /// </summary>
+    [NoAutoStaticsCleanup]
     public class PathVisualizer : MonoBehaviour
     {
         public static PathVisualizer Instance { get; private set; }

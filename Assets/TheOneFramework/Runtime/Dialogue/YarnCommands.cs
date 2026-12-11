@@ -2,9 +2,10 @@ using System.Collections;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using Yarn.Unity;
+using TheOneFramework;
 
-namespace TheOneFramework
-{
+// This class is not inside the TheOneFramework namespace on purpose:
+// Yarn Spinner 3.3 generates code that refers to it without a namespace.
     /// <summary>
     /// All commands and functions the framework adds to Yarn Spinner.
     /// See the "Function guide" in the manual for examples.
@@ -491,4 +492,3 @@ namespace TheOneFramework
             method.Invoke(script, null);
         }
     }
-}

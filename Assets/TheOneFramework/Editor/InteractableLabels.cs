@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using UnityEditor;
 using UnityEngine;
+using Unity.Scripting.LifecycleManagement;
 
 namespace TheOneFramework.Editor
 {
@@ -9,6 +10,7 @@ namespace TheOneFramework.Editor
     /// Turn it on or off via TheOneFramework > Show Interactable Names.
     /// </summary>
     [InitializeOnLoad]
+    [NoAutoStaticsCleanup]
     public static class InteractableLabels
     {
         private const string MenuPath = "TheOneFramework/Show Interactable Names";
@@ -58,7 +60,7 @@ namespace TheOneFramework.Editor
             // An object can have more than one PlayerActivatable, but should get only one label.
             List<GameObject> labelledObjects = new List<GameObject>();
 
-            foreach (PlayerActivatable activatable in Object.FindObjectsByType<PlayerActivatable>(FindObjectsSortMode.None))
+            foreach (PlayerActivatable activatable in Object.FindObjectsByType<PlayerActivatable>())
             {
                 if (labelledObjects.Contains(activatable.gameObject))
                 {

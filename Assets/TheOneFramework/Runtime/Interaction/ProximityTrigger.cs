@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using UnityEngine;
+using Unity.Scripting.LifecycleManagement;
 
 namespace TheOneFramework
 {
@@ -8,6 +9,7 @@ namespace TheOneFramework
     /// It activates all PlayerActivatable components on the object.
     /// </summary>
     [DisallowMultipleComponent]
+    [NoAutoStaticsCleanup]
     public class ProximityTrigger : MonoBehaviour
     {
         /// <summary>All ProximityTriggers that are currently active in the game.</summary>

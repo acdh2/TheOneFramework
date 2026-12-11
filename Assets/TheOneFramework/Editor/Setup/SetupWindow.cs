@@ -7,6 +7,7 @@ using UnityEditor.PackageManager;
 using UnityEditor.PackageManager.Requests;
 using UnityEditor.SceneManagement;
 using UnityEngine;
+using Unity.Scripting.LifecycleManagement;
 
 namespace TheOneFramework.Editor
 {
@@ -18,6 +19,7 @@ namespace TheOneFramework.Editor
     /// (for example because Yarn Spinner isn't installed).
     /// </summary>
     [InitializeOnLoad]
+    [NoAutoStaticsCleanup]
     public class SetupWindow : EditorWindow
     {
         public const string Version = "2.0.0";
@@ -36,7 +38,7 @@ namespace TheOneFramework.Editor
         // The packages the framework needs: package name -> what to install.
         private static readonly Dictionary<string, string> RequiredPackages = new Dictionary<string, string>
         {
-            { "dev.yarnspinner.unity", "https://github.com/YarnSpinnerTool/YarnSpinner-Unity.git#v3.2.8" },
+            { "dev.yarnspinner.unity", "https://github.com/YarnSpinnerTool/YarnSpinner-Unity.git#v3.3.2" },
             { "com.unity.cinemachine", "com.unity.cinemachine" },
             { "com.unity.ai.navigation", "com.unity.ai.navigation" },
             { "com.unity.inputsystem", "com.unity.inputsystem" },
@@ -128,7 +130,10 @@ namespace TheOneFramework.Editor
 
         private static bool TypeExists(string fullTypeName)
         {
+            // This window runs before the packages are installed, so it cannot reference their types directly.
+#pragma warning disable UAC0005
             return AppDomain.CurrentDomain.GetAssemblies().Any(assembly => assembly.GetType(fullTypeName, false) != null);
+#pragma warning restore UAC0005
         }
 
         // ---------- Window ----------
@@ -350,7 +355,7 @@ namespace TheOneFramework.Editor
             }
 
             bool changed = false;
-            foreach (UnityEngine.Object runner in UnityEngine.Object.FindObjectsByType(runnerType, FindObjectsInactive.Include, FindObjectsSortMode.None))
+            foreach (UnityEngine.Object runner in UnityEngine.Object.FindObjectsByType(runnerType, FindObjectsInactive.Include))
             {
                 SerializedObject serializedRunner = new SerializedObject(runner);
                 serializedRunner.FindProperty("yarnProject").objectReferenceValue = yarnProject;

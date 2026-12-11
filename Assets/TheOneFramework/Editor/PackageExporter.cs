@@ -33,7 +33,7 @@ namespace TheOneFramework.Editor
             Directory.CreateDirectory(OutputFolder);
             string path = $"{OutputFolder}/TheOneFramework-{Version}.unitypackage";
 
-            AssetDatabase.ExportPackage(folders.ToArray(), path, ExportPackageOptions.Recurse);
+            UnityEditor.AssetPackage.Package.Export(new UnityEditor.AssetPackage.ExportPackageParameters(folders.ToArray(), path, null, ExportPackageOptions.Recurse));
             EditorUtility.RevealInFinder(path);
             Debug.Log($"Exported TheOneFramework to {path}");
         }

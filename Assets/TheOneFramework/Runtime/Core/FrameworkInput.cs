@@ -1,4 +1,5 @@
 using UnityEngine.InputSystem;
+using Unity.Scripting.LifecycleManagement;
 
 namespace TheOneFramework
 {
@@ -6,6 +7,7 @@ namespace TheOneFramework
     /// The keys the framework listens to. The framework has its own input,
     /// so it works with any player controller.
     /// </summary>
+    [NoAutoStaticsCleanup]
     public static class FrameworkInput
     {
         private static InputAction interact;

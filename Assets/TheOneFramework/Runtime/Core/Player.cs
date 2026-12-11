@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using Unity.Cinemachine;
 using UnityEngine;
+using Unity.Scripting.LifecycleManagement;
 
 namespace TheOneFramework
 {
@@ -13,6 +14,7 @@ namespace TheOneFramework
     /// but also with your own player.
     /// </summary>
     [DisallowMultipleComponent]
+    [NoAutoStaticsCleanup]
     public class Player : MonoBehaviour
     {
         public static Player Instance { get; private set; }
@@ -258,7 +260,7 @@ namespace TheOneFramework
 
             // Tell the cameras that follow the player that it jumped, so they don't slowly fly after it.
             Vector3 delta = transform.position - oldPosition;
-            foreach (CinemachineCamera cinemachineCamera in FindObjectsByType<CinemachineCamera>(FindObjectsSortMode.None))
+            foreach (CinemachineCamera cinemachineCamera in FindObjectsByType<CinemachineCamera>())
             {
                 Transform target = cinemachineCamera.Follow;
                 if (target != null && target.IsChildOf(transform))

@@ -16,7 +16,7 @@ TheOneFramework is a collection of components (scripts), a scene setup and the d
 
 ## Get started
 
-You need Unity **6000.3 LTS** or newer and [git](https://git-scm.com/downloads) (Unity uses it to download Yarn Spinner).
+You need Unity **6000.7 LTS** or newer and [git](https://git-scm.com/downloads) (Unity uses it to download Yarn Spinner).
 
 1. In Unity Hub, create a new project with the **Universal 3D** template.
 2. Download **TheOneFramework-2.0.0.unitypackage** from [Releases](https://github.com/acdh2/TheOneFramework/releases/latest).
@@ -36,7 +36,7 @@ The manual covers installation, step-by-step guides for every component, switchi
 
 ## This repository
 
-This repository is a complete Unity project: open it in Unity 6000.3 to work on the framework itself. The framework lives in `Assets/TheOneFramework`; `Assets/StarterAssets` is Unity's Starter Assets Third Person Controller, included so the package works out of the box.
+This repository is a complete Unity project: open it in Unity 6000.7 to work on the framework itself. The framework lives in `Assets/TheOneFramework`; `Assets/StarterAssets` is Unity's Starter Assets Third Person Controller, included so the package works out of the box.
 
 To make a new package: *TheOneFramework > Advanced > Export Unity Package*, then attach the file from `Builds/` to a new release. To build the demo for the web (for example for itch.io): *TheOneFramework > Advanced > Build Web Demo*; the result is in `Builds/WebDemo`.
 

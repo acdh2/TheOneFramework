@@ -18,7 +18,7 @@ namespace TheOneFramework
         /// </summary>
         public static SpawnPoint FindStartPoint(string spawnPointName)
         {
-            SpawnPoint[] spawnPoints = FindObjectsByType<SpawnPoint>(FindObjectsSortMode.None);
+            SpawnPoint[] spawnPoints = FindObjectsByType<SpawnPoint>();
             if (spawnPoints.Length == 0)
             {
                 return null;

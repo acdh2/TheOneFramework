@@ -9,6 +9,4 @@ EditorBuildSettings:
     path: Assets/TheOneFramework/Examples/Scenes/Demonstration.unity
     guid: c0c89beff909a4c5cb4652159487c265
   m_configObjects:
-    com.unity.input.settings: {fileID: 11400000, guid: 9e7be553448fa2546aea5752021cbcf7,
-      type: 2}
-  m_UseUCBPForAssetBundles: 0
+    com.unity.input.settings: {fileID: 11400000, guid: 9e7be553448fa2546aea5752021cbcf7, type: 2}

@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using Yarn.Unity;
+using Unity.Scripting.LifecycleManagement;
 
 namespace TheOneFramework
 {
@@ -14,6 +15,7 @@ namespace TheOneFramework
     /// A Framework in a scene that is loaded later removes itself.
     /// </summary>
     [DefaultExecutionOrder(-1000)]
+    [NoAutoStaticsCleanup]
     public class FrameworkManager : MonoBehaviour
     {
         public static FrameworkManager Instance { get; private set; }
@@ -27,7 +29,7 @@ namespace TheOneFramework
         private string spawnPointForNextScene;
 
         // The scene we already set up, so we never do it twice for the same scene.
-        private int setUpSceneHandle = -1;
+        private Scene setUpScene;
 
         public VariableStorageBehaviour VariableStorage
         {
@@ -86,11 +88,11 @@ namespace TheOneFramework
 
         private void SetUpScene(Scene scene)
         {
-            if (scene.handle == setUpSceneHandle)
+            if (scene == setUpScene)
             {
                 return;
             }
-            setUpSceneHandle = scene.handle;
+            setUpScene = scene;
 
             Player.SetUp(spawnPointForNextScene);
             spawnPointForNextScene = null;
@@ -104,7 +106,7 @@ namespace TheOneFramework
         {
             yield return null;
 
-            PlayerActivatable[] activatables = FindObjectsByType<PlayerActivatable>(FindObjectsSortMode.None);
+            PlayerActivatable[] activatables = FindObjectsByType<PlayerActivatable>();
             foreach (PlayerActivatable activatable in activatables)
             {
                 if (activatable.activateOnStart)
@@ -156,10 +158,48 @@ namespace TheOneFramework
 
             if (dialogueRunner.IsDialogueRunning)
             {
+                CancelRunningDialogue();
                 await dialogueRunner.Stop();
+
+                // Stopping can take a moment to finish. Wait until it has.
+                await YarnTask.WaitUntil(() => !dialogueRunner.IsDialogueRunning, destroyCancellationToken);
             }
 
-            await dialogueRunner.StartDialogue(nodeName);
+            dialogueRunner.RunDialogue(nodeName).Forget();
+        }
+
+        /// <summary>
+        /// Yarn Spinner 3.3 does not cancel the running dialogue when you stop it.
+        /// While options are on screen, Stop() would then wait forever for the player to choose.
+        /// Cancelling the dialogue first closes the options, like in earlier versions of Yarn Spinner.
+        /// </summary>
+        private void CancelRunningDialogue()
+        {
+            const System.Reflection.BindingFlags flags = System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance;
+            System.Reflection.FieldInfo dialogueField = typeof(DialogueRunner).GetField("dialogueCancellationSource", flags);
+            System.Reflection.FieldInfo contentField = typeof(DialogueRunner).GetField("currentContentCancellationSource", flags);
+            if (dialogueField == null || contentField == null)
+            {
+                return;
+            }
+
+            try
+            {
+                System.Threading.CancellationTokenSource dialogueSource = dialogueField.GetValue(dialogueRunner) as System.Threading.CancellationTokenSource;
+                if (dialogueSource == null)
+                {
+                    dialogueSource = new System.Threading.CancellationTokenSource();
+                    dialogueField.SetValue(dialogueRunner, dialogueSource);
+                }
+                dialogueSource.Cancel();
+
+                System.Threading.CancellationTokenSource contentSource = contentField.GetValue(dialogueRunner) as System.Threading.CancellationTokenSource;
+                contentSource?.Cancel();
+            }
+            catch (System.ObjectDisposedException)
+            {
+                // The dialogue was already finishing. Nothing to cancel.
+            }
         }
 
         public bool IsDialogueRunning

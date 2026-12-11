@@ -1,6 +1,7 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using Unity.Scripting.LifecycleManagement;
 
 namespace TheOneFramework
 {
@@ -8,6 +9,7 @@ namespace TheOneFramework
     /// Shows speech bubbles above objects. Used by &lt;&lt;say "NPC" "Hello!"&gt;&gt;.
     /// Press E or Enter to skip to the next bubble.
     /// </summary>
+    [NoAutoStaticsCleanup]
     public class SpeechBubbleManager : MonoBehaviour
     {
         public static SpeechBubbleManager Instance { get; private set; }
