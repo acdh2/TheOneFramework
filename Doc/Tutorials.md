@@ -36,6 +36,8 @@ A ProximityTrigger shows an **E** above an object when the player is close. When
 
 1. If you have no object yet, go to the top menu and choose *GameObject > 3D Object > Cube*.
 
+![The menu GameObject > 3D Object > Cube](images/tutorials/m01.png)
+
 ![The new Cube in the Hierarchy and the Scene view](images/tutorials/t01a.png)
 
 2. Select the cube. In the Inspector, click **Add Component**, type `ProximityTrigger` and press Enter.
@@ -169,7 +171,9 @@ A VariableSetter changes a number variable when the object is activated. For exa
 
 A YarnVariableText shows the value of a Yarn variable in a text on the screen.
 
-1. Go to the top menu and choose *GameObject > UI > Text - TextMeshPro*.
+1. Go to the top menu and choose *GameObject > UI (Canvas) > Text - TextMeshPro*.
+
+![The menu GameObject > UI (Canvas) > Text - TextMeshPro](images/tutorials/m08.png)
 
 ![The new Canvas with the text in the Hierarchy](images/tutorials/t08a.png)
 
@@ -186,7 +190,9 @@ A YarnVariableText shows the value of a Yarn variable in a text on the screen.
 
 The player keeps items in the inventory. Press **Tab** in the game to see it.
 
-1. Right-click in the Project window and choose *Create > TheOneFramework > Inventory Item*.
+1. Open the Assets menu at the top, or right-click in the Project window. Choose *Create > TheOneFramework > Inventory Item*.
+
+![The menu Create > TheOneFramework > Inventory Item](images/tutorials/m09.png)
 
 ![The new item in the Project window](images/tutorials/t09a.png)
 
@@ -404,9 +410,11 @@ A ShowMenu shows a screen, such as a letter or a map. The player stands still un
 
 You can also use the ready-made letter: drag `Assets/TheOneFramework/Examples/Prefabs/Letter` into the scene and go to step 6.
 
-1. Go to the top menu and choose *GameObject > UI > Canvas*. Name it `Letter`.
-2. Right-click `Letter` and choose *UI > Image*. Drag your picture onto **Source Image**.
-3. Right-click `Letter` and choose *UI > Button - TextMeshPro*. Change its text to `Close`.
+1. Go to the top menu and choose *GameObject > UI (Canvas) > Canvas*. Name it `Letter`.
+2. Right-click `Letter` and choose *UI (Canvas) > Image*. Drag your picture onto **Source Image**.
+3. Right-click `Letter` and choose *UI (Canvas) > Button - TextMeshPro*. Change its text to `Close`.
+
+![Step 1: the menu GameObject > UI (Canvas) > Canvas](images/tutorials/m19.png)
 
 ![The Letter canvas with the button and the image](images/tutorials/t19a.png)
 
@@ -433,6 +441,8 @@ A UnityEventTrigger can start almost anything in Unity. In this tutorial it star
 
 1. Select the object. Go to the top menu and choose *GameObject > Effects > Particle System*.
 2. Select the particle system and uncheck **Play On Awake**.
+
+![The menu GameObject > Effects > Particle System](images/tutorials/m20.png)
 
 ![Play On Awake on the Particle System](images/tutorials/t20a.png)
 

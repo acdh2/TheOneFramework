@@ -210,7 +210,7 @@ To change a number variable from an object, add a **VariableSetter**: type the v
 
 ### Show a variable on screen
 
-1. Add a text: *GameObject > UI > Text - TextMeshPro*.
+1. Add a text: *GameObject > UI (Canvas) > Text - TextMeshPro*.
 2. Add the **YarnVariableText** component to it.
 3. Type the text with the variable between curly brackets: `Coins: {$coins}`.
 
@@ -336,8 +336,8 @@ Yellow arrows float at waist height along the way from the player to the object,
 
 ### Show a UI screen (a letter, a map)
 
-1. *GameObject > UI > Canvas*; name it `Letter`. Add an **Image** to it with the picture.
-2. Add a button (*GameObject > UI > Button - TextMeshPro*). In its **On Click ()**, drag the `Letter` object in and choose *GameObject > SetActive*, with the box unchecked.
+1. *GameObject > UI (Canvas) > Canvas*; name it `Letter`. Add an **Image** to it with the picture.
+2. Add a button (*GameObject > UI (Canvas) > Button - TextMeshPro*). In its **On Click ()**, drag the `Letter` object in and choose *GameObject > SetActive*, with the box unchecked.
 3. Turn `Letter` off (uncheck the box next to its name).
 4. On the object the player uses, add **ShowMenu** with **Menu To Activate** = `Letter`, and a **ProximityTrigger**.
 
