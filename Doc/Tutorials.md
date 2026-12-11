@@ -44,8 +44,8 @@ A ProximityTrigger shows an **E** above an object when the player is close. When
 
 ![The ProximityTrigger component in the Inspector](images/tutorials/t01b.png)
 
-3. The E only shows when the object can do something. Add one of the components from the next tutorials, for example a DialogueTrigger or a PlaySound.
-4. Press **Play**, walk to the cube and hold **E**.
+3. Press **Play**, walk to the cube and hold **E**. Nothing happens yet: the Console says that the cube has no PlayerActivatable.
+4. Give the cube something to do: add a component from the next tutorials, for example a **DialogueTrigger** (tutorial 4) or a **PlaySound** (tutorial 5). Now holding **E** activates the cube.
 
 ![The E above an object in the game](images/tutorials/t01c.png)
 

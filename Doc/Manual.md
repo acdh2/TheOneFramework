@@ -161,7 +161,7 @@ Each guide starts from a scene made with *TheOneFramework > Setup > Create scene
 2. Add one or more PlayerActivatables (see the guides below).
 3. Add a **ProximityTrigger** component.
 
-When the player comes close, an **E** appears above the object. Holding E for 1.5 seconds activates it. On the ProximityTrigger you can change **Hold Duration**, move the icon with **Icon Offset**, or set a **Target** to activate another object.
+When the player comes close, an **E** appears above the object. Holding E for 1.5 seconds activates it. Without a PlayerActivatable on the object the E still appears, but activating it only gives a warning in the Console. On the ProximityTrigger you can change **Hold Duration**, move the icon with **Icon Offset**, or set a **Target** to activate another object.
 
 ![A DialogueTrigger and a ProximityTrigger in the Inspector](images/03-proximity-inspector.png)
 
@@ -546,7 +546,8 @@ A version 1 project is easiest to move by starting a new project with version 2 
 | Problem | Solution |
 | --- | --- |
 | Red errors about `Yarn` after importing | Open *TheOneFramework > Setup* and install the missing packages. Is git installed? |
-| The E doesn't appear | Does the object have a **ProximityTrigger** and at least one PlayerActivatable that isn't locked or already used (check **Can Repeat**)? Is the object within the Interaction Distance? |
+| The E doesn't appear | Does the object have a **ProximityTrigger**? Is the object within the Interaction Distance? If it has PlayerActivatables: is at least one of them not locked or already used (check **Can Repeat**)? |
+| "GameObject ... was activated but has no PlayerActivatable on it" | The object only has a ProximityTrigger. Add a component that does something, such as a DialogueTrigger or a PlaySound. |
 | Nothing happens when walking into an object | Check **Activate On Touch**; the object needs a collider. |
 | "There is no (active) GameObject called ..." | The name in Yarn must match the Hierarchy exactly, including capitals. Hidden objects are only found by `set_enabled_in_unity`, `show_menu` and `wait_until_closed`. |
 | "There is no InventoryItem called ..." | Create the item via *Create > TheOneFramework > Inventory Item*; its file name must match. |

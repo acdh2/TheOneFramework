@@ -53,10 +53,20 @@ namespace TheOneFramework
             return target != null ? target : gameObject;
         }
 
-        /// <summary>True if at least one PlayerActivatable on the target can be activated now.</summary>
+        /// <summary>
+        /// True if the E should be shown: when at least one PlayerActivatable on the target can be activated now.
+        /// Without any PlayerActivatable the E is shown too, so you can see that the trigger works;
+        /// activating it then gives a warning in the Console.
+        /// </summary>
         public bool IsAvailable()
         {
-            foreach (PlayerActivatable activatable in GetTarget().GetComponents<PlayerActivatable>())
+            PlayerActivatable[] activatables = GetTarget().GetComponents<PlayerActivatable>();
+            if (activatables.Length == 0)
+            {
+                return true;
+            }
+
+            foreach (PlayerActivatable activatable in activatables)
             {
                 if (activatable.IsAvailable())
                 {
@@ -69,7 +79,14 @@ namespace TheOneFramework
         /// <summary>Activates all PlayerActivatables on the target.</summary>
         public void Activate()
         {
-            foreach (PlayerActivatable activatable in GetTarget().GetComponents<PlayerActivatable>())
+            PlayerActivatable[] activatables = GetTarget().GetComponents<PlayerActivatable>();
+            if (activatables.Length == 0)
+            {
+                Debug.LogWarning($"GameObject '{GetTarget().name}' was activated but has no PlayerActivatable on it.", GetTarget());
+                return;
+            }
+
+            foreach (PlayerActivatable activatable in activatables)
             {
                 activatable.Activate();
             }
