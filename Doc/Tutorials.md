@@ -510,10 +510,10 @@ You can also use the ready-made letter: drag `Assets/TheOneFramework/Examples/Pr
 
 A UnityEventTrigger can start almost anything in Unity. In this tutorial it starts a particle effect.
 
-1. Select the object. Go to the top menu and choose *GameObject > Effects > Particle System*.
+1. Select the object. Go to the top menu and choose *GameObject > Visual Effects > Particle System*.
 2. Select the particle system and uncheck **Play On Awake**.
 
-![The menu GameObject > Effects > Particle System](images/tutorials/m20.png)
+![The menu GameObject > Visual Effects > Particle System](images/tutorials/m20.png)
 
 ![Play On Awake on the Particle System](images/tutorials/t20a.png)
 
