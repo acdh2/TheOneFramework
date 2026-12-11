@@ -143,6 +143,7 @@ An object can have several PlayerActivatables; they are all activated together. 
 | PlaySound | Plays a Unity AudioClip or an FMOD event. |
 | ShowMenu | Shows a UI screen; the player is frozen until it is closed. |
 | SimpleAnimationTrigger | Plays an animation once. |
+| ToggleVisibility | Makes the object invisible, and visible again the next time (check Can Repeat). The simplest way to test a ProximityTrigger. |
 | UnityEventTrigger | Runs a UnityEvent: call almost anything in Unity. |
 | UseInventoryItem | Locks the other components until the player has a certain item. |
 | VariableSetter | Adds to, subtracts from or sets a number variable in Yarn. |
@@ -547,7 +548,7 @@ A version 1 project is easiest to move by starting a new project with version 2 
 | --- | --- |
 | Red errors about `Yarn` after importing | Open *TheOneFramework > Setup* and install the missing packages. Is git installed? |
 | The E doesn't appear | Does the object have a **ProximityTrigger**? Is the object within the Interaction Distance? If it has PlayerActivatables: is at least one of them not locked or already used (check **Can Repeat**)? |
-| "GameObject ... was activated but has no PlayerActivatable on it" | The object only has a ProximityTrigger. Add a component that does something, such as a DialogueTrigger or a PlaySound. |
+| "GameObject ... was activated but has no PlayerActivatable on it" | The object only has a ProximityTrigger. Add a component that does something, such as ToggleVisibility, a DialogueTrigger or a PlaySound. |
 | Nothing happens when walking into an object | Check **Activate On Touch**; the object needs a collider. |
 | "There is no (active) GameObject called ..." | The name in Yarn must match the Hierarchy exactly, including capitals. Hidden objects are only found by `set_enabled_in_unity`, `show_menu` and `wait_until_closed`. |
 | "There is no InventoryItem called ..." | Create the item via *Create > TheOneFramework > Inventory Item*; its file name must match. |

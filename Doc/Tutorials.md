@@ -45,9 +45,15 @@ A ProximityTrigger shows an **E** above an object when the player is close. When
 ![The ProximityTrigger component in the Inspector](images/tutorials/t01b.png)
 
 3. Press **Play**, walk to the cube and hold **E**. Nothing happens yet: the Console says that the cube has no PlayerActivatable.
-4. Give the cube something to do: add a component from the next tutorials, for example a **DialogueTrigger** (tutorial 4) or a **PlaySound** (tutorial 5). Now holding **E** activates the cube.
+4. Now give the cube something to do. Click **Add Component**, type `ToggleVisibility` and press Enter. Check **Can Repeat**.
+
+![ToggleVisibility with Can Repeat](images/tutorials/t01d.png)
+
+5. Press **Play** and hold **E** near the cube. The cube disappears. Hold **E** again: the cube comes back.
 
 ![The E above an object in the game](images/tutorials/t01c.png)
+
+In the next tutorials you use other components in the same way, for example a **DialogueTrigger** (tutorial 4) or a **PlaySound** (tutorial 5).
 
 ## 2. Add a spawn point
 
