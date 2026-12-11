@@ -653,6 +653,8 @@ The Parkour demo has every move in one course.
 
 If the guard catches you, you go back to the last checkpoint.
 
+Want it scary? Copy **Tension Audio** from the same demo too: dark music and a heartbeat that speeds up when the guard comes close. Walking makes noise, crouching doesn't.
+
 ## 29. Zombies and a sword
 
 *Start with your scene from tutorial 1, with gameplay added (tutorial 25).*
@@ -663,5 +665,7 @@ If the guard catches you, you go back to the last checkpoint.
 4. Press **Play**. Hold **E** at the sword to pick it up. Click the left mouse button to attack.
 
 ![The Zombie Arena demo](images/tutorials/g29.png)
+
+Zombies come to every noise. Press **Q** to throw a rock and lure them away from you.
 
 In the Zombie Arena, a **GroupDefeatedEvent** opens the gate when all zombies are down.

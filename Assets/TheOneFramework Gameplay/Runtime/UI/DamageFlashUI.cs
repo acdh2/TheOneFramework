@@ -21,16 +21,16 @@ namespace TheOneFramework.Gameplay
         [Range(0f, 1f)] public float lowHealthStrength = 0.25f;
         public float pulseSpeed = 3f;
 
-        CanvasGroup group;
+        CanvasGroup flashGroup;
         Health watched;
         float flash;
 
         void Awake()
         {
-            group = GetComponent<CanvasGroup>();
-            group.alpha = 0f;
-            group.blocksRaycasts = false;
-            group.interactable = false;
+            flashGroup = GetComponent<CanvasGroup>();
+            flashGroup.alpha = 0f;
+            flashGroup.blocksRaycasts = false;
+            flashGroup.interactable = false;
         }
 
         void OnDisable() => Watch(null);
@@ -53,7 +53,7 @@ namespace TheOneFramework.Gameplay
             float low = 0f;
             if (p && !p.IsDead && lowHealth > 0 && p.Current <= lowHealth)
                 low = lowHealthStrength * (0.5f + 0.5f * Mathf.Sin(Time.unscaledTime * pulseSpeed * Mathf.PI));
-            group.alpha = Mathf.Max(flash, low);
+            flashGroup.alpha = Mathf.Max(flash, low);
         }
     }
 }

@@ -18,6 +18,14 @@ namespace TheOneFramework.Gameplay
         [Tooltip("Stop chasing when the player gets this far away.")]
         public float giveUpRange = 14f;
         public bool needsLineOfSight = true;
+
+        [Header("Hearing")]
+        [Tooltip("Walk to noises (a thrown rock, footsteps, a fight). Easy to lure away.")]
+        public bool hearsNoises = true;
+        [Tooltip("How long it keeps looking for a noise before it forgets.")]
+        public float investigateTime = 6f;
+        [Tooltip("A noise closer than the player makes it forget the player for this long. 0 = never distracted while chasing.")]
+        public float distractionTime = 3f;
         public LayerMask sightBlockers = ~0;
 
         [Header("Fighting")]
@@ -51,6 +59,9 @@ namespace TheOneFramework.Gameplay
         float stunTimer;
         float nextAttackTime;
         bool wasWindingUp;
+        Vector3 noisePoint;
+        float investigateUntil;
+        float distractedUntil;
 
         void Awake()
         {
@@ -64,12 +75,14 @@ namespace TheOneFramework.Gameplay
 
         void OnEnable()
         {
+            NoiseSystem.NoiseMade += OnNoise;
             health.Damaged += OnDamaged;
             health.onDied.AddListener(OnDied);
         }
 
         void OnDisable()
         {
+            NoiseSystem.NoiseMade -= OnNoise;
             health.Damaged -= OnDamaged;
             health.onDied.RemoveListener(OnDied);
         }
@@ -89,10 +102,13 @@ namespace TheOneFramework.Gameplay
                 return;
             }
 
+            // Distracted by a noise: forget the player for a moment.
+            if (target != null && Time.time < distractedUntil) { target = null; onGiveUp.Invoke(); }
+
             if (target == null || target.IsDead)
             {
                 if (target != null) { target = null; onGiveUp.Invoke(); }
-                target = FindTarget();
+                target = Time.time < distractedUntil ? null : FindTarget();
                 if (target != null) onAggro.Invoke();
                 else { Idle(); return; }
             }
@@ -150,8 +166,31 @@ namespace TheOneFramework.Gameplay
             return hit.transform.IsChildOf(h.transform);
         }
 
+        void OnNoise(Vector3 position, float radius, GameObject source)
+        {
+            if (!hearsNoises || health.IsDead || source == gameObject) return;
+            float distance = FlatDistance(position);
+            if (distance > radius) return;
+
+            // Chasing the player, but something closer makes a noise: go and look (zombies are not smart).
+            if (target != null && source != target.gameObject && distractionTime > 0f && distance < FlatDistance(target.transform.position))
+            {
+                distractedUntil = Time.time + distractionTime;
+            }
+            if (target == null || Time.time < distractedUntil)
+            {
+                noisePoint = position;
+                investigateUntil = Time.time + investigateTime;
+            }
+        }
+
         void Idle()
         {
+            if (Time.time < investigateUntil)
+            {
+                if (mover.HasArrived(noisePoint, 0.8f)) { home = wanderPoint = noisePoint; investigateUntil = 0f; }
+                else { mover.MoveTo(noisePoint, chaseSpeed); return; }
+            }
             if (!wander) { mover.Stop(); return; }
 
             if (mover.HasArrived(wanderPoint, 0.4f))

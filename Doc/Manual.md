@@ -492,7 +492,7 @@ Yarn Spinner's own commands, such as `<<wait 2>>`, `<<jump Node>>` and `<<stop>>
 
 **TheOneFramework Gameplay** is a second package for games with more gameplay and level design: parkour, stealth and combat. It needs TheOneFramework: install the framework first, then import `TheOneFramework-Gameplay-2.0.0.unitypackage` (same release on GitHub).
 
-It is based on GameplayKit by Mark Boerrigter. The animations are the Universal Animation Library 1 and 2 by Quaternius (CC0).
+It is based on GameplayKit by Mark Boerrigter. The animations are the Universal Animation Library 1 and 2 by Quaternius (CC0). The sounds of the demos are free sounds from Freesound and OpenGameArt: see `TheOneFramework Gameplay/Audio/Audio Credits.txt`. Some of them ask for a credit in your game.
 
 ### Try the demos
 
@@ -500,9 +500,9 @@ Open one of the scenes in `TheOneFramework Gameplay/Demos/Scenes` and press Play
 
 | Demo | What you try |
 |---|---|
-| Parkour | Jump, double jump, moving and crumbling platforms, a jump pad, climbing a ledge, a wall run, a ladder, a vault and a roll. Don't touch the lava. |
-| Stealth Library | Sneak past two librarians. Crouch, crawl under the tables (nobody sees you there) and throw rocks to distract them. |
-| Zombie Arena | Pick up the sword (hold E), defeat the zombies, and the gate opens. |
+| Parkour | Seven short sections over lava: jumps, double jumps, moving and crumbling platforms, climbing, wall runs, a ladder, a vault, a roll and a jump pad. You fail a few times at first, then you get the hang of it. Every section ends at a checkpoint. |
+| Stealth Library | A dark library with creepy music and heavy footsteps. Sneak past two librarians: walking makes noise, crouching doesn't. Crawl under the tables (nobody sees you there) and throw rocks to distract them. Your heart beats faster when a librarian is close. |
+| Zombie Arena | Twelve slow zombies. You can't fight them yet: first get the sword (hold E). Zombies come to every noise, so throw rocks (Q) to lure them away. Defeat them all and the gate opens. |
 
 ### Controls
 
@@ -554,13 +554,16 @@ Add these components to objects in your level. Most need a collider; *trigger* m
 | KillZone | Lava or a pit: the player dies (or goes back to the SpawnPoint if Health is off). |
 | HidingSpot | Bushes or a locker: the player is hidden inside (trigger). |
 | GuardAI + VisionCone | A guard that patrols between points, sees and hears the player, and chases them. |
-| MeleeEnemy | An enemy that comes for the player and attacks. With a **NavMeshAgent** and a baked NavMesh it walks around walls. |
+| StealthPlayer | How loud and visible the player is: walking and sprinting make noise, crouching is silent. Added by Set Up Player. |
+| MeleeEnemy | An enemy that comes for the player and attacks. With a **NavMeshAgent** and a baked NavMesh it walks around walls. With **Hears Noises** on, it walks to noises (a thrown rock) and lets the player go for a moment when something closer makes a noise. |
 | Health | Health for enemies and breakable objects. |
 | SwordPickup | A weapon to pick up (hold E or Activate On Touch). Turns on Combat and puts the weapon in the player's hand. |
 | HealthPickup / AmmoPickup | Gives health or ammo when touched (trigger). |
 | GroupDefeatedEvent | Runs a UnityEvent when all enemies in its list are defeated, for example to open a gate. |
 | GoalZone | The end of the level: shows a message (trigger). |
 | CharacterAnimator | Plays walk, attack, hit and death animations on an enemy. |
+| FootstepSounds | Plays a random sound from a list while a character walks: heavy footsteps for a guard, groans for a zombie. |
+| TensionAudio | Background music, a heartbeat that gets louder and faster when a guard is close or suspicious, and a sound when a guard catches the player. |
 
 The easiest way to make an enemy is to copy one from a demo scene.
 

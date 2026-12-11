@@ -30,11 +30,11 @@ namespace TheOneFramework.Gameplay
         public float minGrabHeight = 1.0f;
         public float maxGrabHeight = 2.3f;
         [Tooltip("How far in front of the character a ledge can be grabbed.")]
-        public float reach = 0.45f;
+        public float reach = 0.6f;
         [Tooltip("Only grab while steering towards the wall (so you don't grab by accident).")]
         public bool requireSteering = true;
         [Tooltip("Only grab when not rising faster than this (so you grab near the top of a jump).")]
-        public float maxGrabRiseSpeed = 3f;
+        public float maxGrabRiseSpeed = 5f;
 
         [Header("Hanging")]
         [Tooltip("Distance from the ledge top down to the feet while hanging.")]

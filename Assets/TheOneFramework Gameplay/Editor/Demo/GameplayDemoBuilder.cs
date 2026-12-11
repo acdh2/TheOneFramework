@@ -44,87 +44,96 @@ namespace TheOneFramework.Gameplay.EditorTools
         {
             Transform root = NewScene("Parkour", "ParkourStart", 1.05f, out GameObject player);
             SetUpPlayer(player, combat: false, throwing: false);
+            // Falling is part of learning: come back fast and try again.
+            player.GetComponent<PlayerRespawn>().respawnDelay = 0.4f;
 
             // Lava under everything: land on it and you go back to the last checkpoint.
-            GameObject lava = Box("Lava (KillZone)", new Vector3(0f, 0.05f, 60f), new Vector3(40f, 0.1f, 140f), Lava, root);
+            GameObject lava = Box("Lava (KillZone)", new Vector3(0f, 0.05f, 70f), new Vector3(30f, 0.1f, 160f), Lava, root);
             lava.AddComponent<KillZone>();
+            Label("Parkour", new Vector3(0f, 6.5f, 14f), 1.2f, root);
 
-            Box("Start", new Vector3(0f, 0.5f, 0f), new Vector3(8f, 1f, 8f), Ground, root);
-            Label("Parkour", new Vector3(0f, 6.5f, 12f), 1.2f, root);
-            Label("Don't touch the lava!", new Vector3(0f, 2.8f, 4f), 0.5f, root);
+            // 1. Warm-up: small jumps, each a bit higher. Everybody makes these.
+            Plat("Start", 0f, 6f, 1f, 6f, root);
+            Label("Space: jump", new Vector3(0f, 3f, 4f), 0.4f, root);
+            Plat("Stone 1", 5.5f, 2f, 1f, 2.5f, root);
+            Plat("Stone 2", 9f, 2f, 1.5f, 2.5f, root);
+            Plat("Stone 3", 12.5f, 2f, 2f, 2.5f, root);
+            Plat("Rest 1", 17f, 4f, 2f, 5f, root);
+            MakeCheckpoint("Checkpoint 1", new Vector3(0f, 2.05f, 17f), root, "Warm-up done");
 
-            // 1. Jumps
-            Label("Space: jump", new Vector3(0f, 3f, 6f), 0.4f, root);
-            Box("Jump 1", new Vector3(0f, 0.5f, 7f), new Vector3(3f, 1f, 3f), Platform, root);
-            Box("Jump 2", new Vector3(1.5f, 1f, 11f), new Vector3(3f, 2f, 3f), Platform, root);
-            Box("Jump 3", new Vector3(-1f, 1.5f, 15f), new Vector3(3f, 3f, 3f), Platform, root);
+            // 2. Double jump: gaps that are too wide for one jump.
+            Label("Too far? Press Space again in the air: double jump", new Vector3(0f, 4.6f, 19.5f), 0.35f, root);
+            Plat("Double Jump 1", 22.75f, 2.5f, 2f, 2.5f, root);
+            Plat("Double Jump 2", 28.25f, 2.5f, 3f, 2.5f, root);
+            Plat("Rest 2", 34f, 4f, 3f, 5f, root);
+            MakeCheckpoint("Checkpoint 2", new Vector3(0f, 3.05f, 34f), root, "Double jump");
 
-            // 2. Double jump over a wide gap
-            Label("Press Space again in the air: double jump", new Vector3(0f, 5f, 19f), 0.4f, root);
-            Box("Far Platform", new Vector3(0f, 1.5f, 23f), new Vector3(5f, 3f, 5f), Platform, root);
-            MakeCheckpoint("Checkpoint 1", new Vector3(0f, 3.05f, 23f), root, "Double jump");
-
-            // 3. Moving platform and crumbling platforms
-            GameObject mover = Box("Moving Platform", new Vector3(0f, 2.75f, 28f), new Vector3(3f, 0.5f, 3f), Moving, root);
+            // 3. Timing: a moving platform, then stones that fall.
+            GameObject mover = Box("Moving Platform", new Vector3(0f, 2.75f, 37.5f), new Vector3(3f, 0.5f, 3f), Moving, root);
             MovingPlatform mp = mover.AddComponent<MovingPlatform>();
-            mp.waypoints = new[] { Point("Moving Platform - End", new Vector3(0f, 2.75f, 37f), root) };
+            mp.waypoints = new[] { Point("Moving Platform - End", new Vector3(0f, 2.75f, 45f), root) };
             mp.speed = 2.5f;
             mp.waitAtEachPoint = 1f;
-            Label("Ride the platform", new Vector3(0f, 5f, 27f), 0.4f, root);
-            for (int i = 0; i < 3; i++)
+            Label("Ride along. Orange stones fall: keep moving!", new Vector3(0f, 5f, 37f), 0.35f, root);
+            for (int i = 0; i < 4; i++)
             {
-                GameObject c = Box("Crumbling Platform " + (i + 1), new Vector3(0f, 2.75f, 41f + i * 3f), new Vector3(2f, 0.5f, 2f), Crumble, root);
+                GameObject c = Box("Crumbling Stone " + (i + 1), new Vector3(i % 2 == 0 ? -0.6f : 0.6f, 2.75f, 48.5f + i * 2.4f), new Vector3(1.8f, 0.5f, 1.8f), Crumble, root);
                 CrumblingPlatform cp = c.AddComponent<CrumblingPlatform>();
-                cp.timeBeforeCrumble = 0.5f;
-                cp.respawnTime = 2.5f;
+                cp.timeBeforeCrumble = 0.6f;
+                cp.respawnTime = 2f;
             }
-            Label("Orange falls: keep moving", new Vector3(0f, 4.8f, 41f), 0.4f, root);
+            Plat("Rest 3", 59f, 4f, 3f, 5f, root);
+            MakeCheckpoint("Checkpoint 3", new Vector3(0f, 3.05f, 59f), root, "Timing");
 
-            // 4. Jump pad up to a ledge
-            Box("Pad Island", new Vector3(0f, 1.5f, 52f), new Vector3(6f, 3f, 6f), Platform, root);
-            MakeCheckpoint("Checkpoint 2", new Vector3(-1.5f, 3.05f, 50.5f), root, "Jump pad");
-            GameObject pad = Box("Jump Pad", new Vector3(0f, 3.05f, 53.5f), new Vector3(2f, 0.1f, 2f), JumpPadColor, root);
+            // 4. Climbing: grab a high yellow edge, then vault a low yellow wall.
+            Box("Climbing Wall (Climbable)", new Vector3(0f, 2.6f, 63.5f), new Vector3(6f, 5.2f, 5f), Cover, root).AddComponent<Climbable>();
+            Label("Jump at the yellow edge and hold forward: you grab it. Space: climb up", new Vector3(0f, 7.2f, 60.5f), 0.3f, root);
+            Plat("Climb Top", 69f, 6f, 5.2f, 6f, root);
+            Box("Low Wall (Climbable)", new Vector3(0f, 5.8f, 68f), new Vector3(6f, 1.2f, 0.6f), Cover, root).AddComponent<Climbable>();
+            Label("Low yellow wall: Space to vault over", new Vector3(0f, 7.6f, 66.5f), 0.3f, root);
+            MakeCheckpoint("Checkpoint 4", new Vector3(0f, 5.25f, 70.5f), root, "Climbing");
+
+            // 5. Wall run: two blue walls over a wide gap. Run along one, jump to the other.
+            Box("Wall Run Right (WallRunSurface)", new Vector3(2.45f, 7f, 79.5f), new Vector3(0.5f, 6f, 11f), WallRunBlue, root).AddComponent<WallRunSurface>();
+            Box("Wall Run Left (WallRunSurface)", new Vector3(-2.45f, 7f, 89.5f), new Vector3(0.5f, 6f, 11f), WallRunBlue, root).AddComponent<WallRunSurface>();
+            Label("Jump towards a blue wall and keep pressing W: wall run", new Vector3(0f, 9.8f, 71.5f), 0.3f, root);
+            Label("Space on the wall: jump to the other wall", new Vector3(0f, 9.2f, 71.5f), 0.3f, root);
+            Plat("Rest 5", 98.5f, 5f, 5.2f, 6f, root);
+            MakeCheckpoint("Checkpoint 5", new Vector3(0f, 5.25f, 98.5f), root, "Wall run");
+
+            // 6. Up a ladder, then the big one: sprint, jump, jump again.
+            Plat("Ladder Tower", 103f, 4f, 9.2f, 4f, root);
+            MakeLadder("Ladder", new Vector3(0f, 5.2f, 100.6f), Vector3.forward, 4f, root);
+            Label("Walk into the ladder, W / S to climb", new Vector3(0f, 8f, 99f), 0.3f, root);
+            Plat("Far Landing", 112.5f, 5f, 8.2f, 5f, root);
+            Label("Hold Shift to sprint, then jump twice", new Vector3(0f, 11.5f, 104f), 0.35f, root);
+            MakeCheckpoint("Checkpoint 6", new Vector3(0f, 8.25f, 112.5f), root, "The big jump");
+
+            // 7. Finish run: vault, roll, jump pad.
+            Plat("Finish Run", 123f, 16f, 8.2f, 6f, root);
+            Box("Finish Low Wall (Climbable)", new Vector3(0f, 8.7f, 118f), new Vector3(6f, 1f, 0.6f), Cover, root).AddComponent<Climbable>();
+            Box("Low Bar", new Vector3(0f, 9.7f, 124f), new Vector3(6f, 0.3f, 0.6f), Hazard, root);
+            Box("Low Bar Post L", new Vector3(-2.85f, 9f, 124f), new Vector3(0.3f, 1.6f, 0.3f), Wall, root);
+            Box("Low Bar Post R", new Vector3(2.85f, 9f, 124f), new Vector3(0.3f, 1.6f, 0.3f), Wall, root);
+            Label("V: roll under the bar", new Vector3(0f, 11f, 121.5f), 0.3f, root);
+            GameObject pad = Box("Jump Pad", new Vector3(0f, 8.25f, 129f), new Vector3(2f, 0.1f, 2f), JumpPadColor, root);
             MakeTallTrigger(pad, 1f);
             JumpPad jp = pad.AddComponent<JumpPad>();
             jp.launchHeight = 5f;
             jp.forwardBoost = 4f;
-            Label("Jump pad: hold forward", new Vector3(0f, 5f, 51f), 0.4f, root);
-            Box("High Ledge", new Vector3(0f, 3.5f, 60f), new Vector3(6f, 7f, 6f), Platform, root);
-
-            // 5. Climb a wall: grab the yellow edge
-            Box("Climbing Wall (Climbable)", new Vector3(0f, 6f, 64.5f), new Vector3(6f, 5f, 3f), Cover, root).AddComponent<Climbable>();
-            Label("Jump at the yellow edge to grab it, Space to climb up", new Vector3(0f, 9.5f, 62f), 0.35f, root);
-            MakeCheckpoint("Checkpoint 3", new Vector3(0f, 8.55f, 65f), root, "Up the wall");
-
-            // 6. Wall run across a gap along a blue wall
-            Box("Wall Run Wall (WallRunSurface)", new Vector3(3.25f, 9f, 74f), new Vector3(0.5f, 6f, 12f), WallRunBlue, root).AddComponent<WallRunSurface>();
-            Label("Run, jump towards the blue wall and keep pressing W: wall run", new Vector3(0f, 12f, 66.5f), 0.35f, root);
-            Label("Space while wall running: wall jump", new Vector3(0f, 11.3f, 66.5f), 0.3f, root);
-            Box("After Wall Run", new Vector3(0f, 4f, 83.5f), new Vector3(6f, 8f, 9f), Platform, root);
-
-            // 7. Ladder down and up again
-            MakeCheckpoint("Checkpoint 4", new Vector3(0f, 8.05f, 84f), root, "Wall run");
-            Box("Ladder Tower", new Vector3(0f, 6f, 94f), new Vector3(4f, 12f, 4f), Wall, root);
-            MakeLadder("Ladder", new Vector3(0f, 8f, 91.6f), Vector3.forward, 4f, root);
-            Box("Ladder Bridge", new Vector3(0f, 7.75f, 90f), new Vector3(2f, 0.5f, 4f), Platform, root);
-            Label("Walk into the ladder, W / S to climb", new Vector3(0f, 11f, 88f), 0.35f, root);
-
-            // 8. Vault over low walls and roll under a bar
-            Box("Top Run", new Vector3(0f, 11.75f, 104f), new Vector3(6f, 0.5f, 16f), Platform, root);
-            Box("Low Wall (Climbable)", new Vector3(0f, 12.6f, 100f), new Vector3(6f, 1.2f, 0.6f), Cover, root).AddComponent<Climbable>();
-            Label("Space at a yellow low wall: vault over it", new Vector3(0f, 14.5f, 98f), 0.35f, root);
-            Box("Low Bar", new Vector3(0f, 13.5f, 106f), new Vector3(6f, 0.3f, 0.6f), Hazard, root);
-            Box("Low Bar Post L", new Vector3(-2.85f, 12.75f, 106f), new Vector3(0.3f, 1.5f, 0.3f), Wall, root);
-            Box("Low Bar Post R", new Vector3(2.85f, 12.75f, 106f), new Vector3(0.3f, 1.5f, 0.3f), Wall, root);
-            Label("V: roll under the bar (or crouch)", new Vector3(0f, 14.5f, 104f), 0.35f, root);
-
-            // 9. Goal
-            GameObject goal = Box("Goal", new Vector3(0f, 12.05f, 111f), new Vector3(3f, 0.1f, 3f), GoalGold, root);
+            Plat("Goal Platform", 137f, 5f, 12.2f, 5f, root);
+            GameObject goal = Box("Goal", new Vector3(0f, 12.25f, 137f), new Vector3(3f, 0.1f, 3f), GoalGold, root);
             MakeTallTrigger(goal, 2f);
             goal.AddComponent<GoalZone>().message = "Parkour complete!";
-            Label("Finish!", new Vector3(0f, 14.5f, 111f), 0.8f, root);
+            Label("Finish!", new Vector3(0f, 14.6f, 137f), 0.8f, root);
 
             FinishScene("Parkour", null);
+        }
+
+        /// <summary>A platform on a pillar: from the lava up to Top, centred on Z, Length long.</summary>
+        private static void Plat(string name, float z, float length, float top, float width, Transform root)
+        {
+            Box(name, new Vector3(0f, top * 0.5f, z), new Vector3(width, top, length), Platform, root);
         }
 
         // ================================================================== stealth
@@ -133,6 +142,12 @@ namespace TheOneFramework.Gameplay.EditorTools
         {
             Transform root = NewScene("Stealth Library", "StealthStart", 0.15f, out GameObject player);
             SetUpPlayer(player, combat: false, throwing: true, wallRun: false);
+            player.GetComponent<PlayerRespawn>().respawnDelay = 1.5f;
+            // Walking is loud in the silent library: you have to crouch (Ctrl) to stay quiet.
+            StealthPlayer stealthPlayer = player.GetComponent<StealthPlayer>();
+            stealthPlayer.walkNoise = 7f;
+            stealthPlayer.sprintNoise = 14f;
+            MakeDark(player, root);
 
             // The library: a closed room with an exit at the far end.
             Box("Floor", new Vector3(0f, 0.05f, 16f), new Vector3(24f, 0.1f, 36f), Wood, root);
@@ -163,14 +178,28 @@ namespace TheOneFramework.Gameplay.EditorTools
             GameObject librarian = MakeGuard("Librarian", new Vector3(0f, 1f, 17f), root,
                 new Vector3(-9.5f, 1f, 17f), new Vector3(9.5f, 1f, 17f));
             GuardAI ai = librarian.GetComponent<GuardAI>();
-            ai.viewDistance = 9f;
-            ai.viewAngle = 70f;
+            ai.viewDistance = 7f;
+            ai.viewAngle = 75f;
             GameObject guard2 = MakeGuard("Second Librarian", new Vector3(9.5f, 1f, 29f), root,
                 new Vector3(9.5f, 1f, 29f), new Vector3(-9.5f, 1f, 31f), new Vector3(0f, 1f, 30f));
             guard2.GetComponent<GuardAI>().viewDistance = 7f;
             Label("Q: throw a rock to distract the librarian", new Vector3(0f, 3f, 12.5f), 0.3f, root);
 
             MakeCheckpoint("Checkpoint - Middle", new Vector3(-10.5f, 0.1f, 21f), root, "Halfway");
+
+            // Lamps above the reading tables: the only light in the room.
+            foreach (Vector3 lamp in new[] { new Vector3(0f, 2.6f, 9f), new Vector3(-7f, 2.6f, 13f), new Vector3(7f, 2.6f, 21f), new Vector3(0f, 2.6f, 25f), new Vector3(-4f, 2.6f, 29.5f), new Vector3(0f, 3f, 34f) })
+            {
+                MakeLamp(lamp, root);
+            }
+
+            // Sound: music, a heartbeat when a librarian is close, and a sound when you're caught.
+            GameObject tension = new GameObject("Tension Audio");
+            tension.transform.SetParent(root, false);
+            TensionAudio tensionAudio = tension.AddComponent<TensionAudio>();
+            tensionAudio.music = FindClip("music");
+            tensionAudio.heartbeat = FindClip("heartbeat");
+            tensionAudio.caught = FindClip("caught");
 
             // The way out.
             GameObject goal = Box("Exit", new Vector3(0f, 0.1f, 35f), new Vector3(4f, 0.1f, 1.5f), GoalGold, root);
@@ -186,7 +215,7 @@ namespace TheOneFramework.Gameplay.EditorTools
         public static void BuildZombies()
         {
             Transform root = NewScene("Zombie Arena", "ZombieStart", 0.15f, out GameObject player);
-            SetUpPlayer(player, combat: false, throwing: false, wallRun: false);
+            SetUpPlayer(player, combat: false, throwing: true, wallRun: false);
 
             Box("Arena Floor", new Vector3(0f, 0.05f, 14f), new Vector3(30f, 0.1f, 34f), Ground, root);
             Box("Wall Left", new Vector3(-15.25f, 1.5f, 14f), new Vector3(0.5f, 3f, 34f), Wall, root);
@@ -204,13 +233,27 @@ namespace TheOneFramework.Gameplay.EditorTools
             GameObject sword = MakeSword(new Vector3(0f, 1.6f, 4f), root);
             Label("Hold E: pick up the sword. Left mouse: attack", new Vector3(0f, 2.8f, 4f), 0.3f, root);
 
-            // Zombies: they wander, smell you from a distance and come for you.
+            // Pillars and fences to run around: zombies follow you around them, and get stuck in groups.
+            foreach (Vector3 pillar in new[] { new Vector3(-6f, 1.5f, 12f), new Vector3(6f, 1.5f, 12f), new Vector3(-6f, 1.5f, 22f), new Vector3(6f, 1.5f, 22f), new Vector3(0f, 1.5f, 17f) })
+            {
+                Box("Pillar", pillar, new Vector3(1.2f, 3f, 1.2f), Wall, root);
+            }
+            Box("Fence 1", new Vector3(-10f, 0.6f, 17f), new Vector3(0.3f, 1.2f, 8f), CrateBrown, root);
+            Box("Fence 2", new Vector3(10f, 0.6f, 17f), new Vector3(0.3f, 1.2f, 8f), CrateBrown, root);
+            Box("Fence 3", new Vector3(0f, 0.6f, 27f), new Vector3(8f, 1.2f, 0.3f), CrateBrown, root);
+            Label("Q: throw a rock. Zombies go after the noise.", new Vector3(0f, 2.2f, 4f), 0.3f, root);
+
+            // Zombies: slow and dumb, but there are many and they hit hard.
             GroupDefeatedEvent group = new GameObject("All Zombies Defeated").AddComponent<GroupDefeatedEvent>();
             group.transform.SetParent(root, true);
-            Vector3[] spots = { new Vector3(-8f, 1f, 18f), new Vector3(8f, 1f, 22f), new Vector3(0f, 1f, 24f), new Vector3(-10f, 1f, 26f), new Vector3(10f, 1f, 12f) };
-            Health[] zombies = new Health[spots.Length];
-            for (int i = 0; i < spots.Length; i++) zombies[i] = MakeZombie("Zombie " + (i + 1), spots[i], root);
-            group.targets = new System.Collections.Generic.List<Health>(zombies);
+            System.Collections.Generic.List<Health> zombies = new System.Collections.Generic.List<Health>();
+            for (int i = 0; i < 12; i++)
+            {
+                float x = -12f + (i % 4) * 8f + (i / 4 % 2) * 2f;
+                float z = 14f + (i / 4) * 6f;
+                zombies.Add(MakeZombie("Zombie " + (i + 1), new Vector3(x, 1f, z), root));
+            }
+            group.targets = zombies;
 
             // Health pickups
             GameObject heart = AssetDatabase.LoadAssetAtPath<GameObject>(Folder + "/Health Pickup.prefab");
@@ -236,6 +279,78 @@ namespace TheOneFramework.Gameplay.EditorTools
         }
 
         // ================================================================== pieces
+
+        /// <summary>Night in the library: dark, foggy, a few lamps, and a small light around the player.</summary>
+        private static void MakeDark(GameObject player, Transform root)
+        {
+            RenderSettings.fog = true;
+            RenderSettings.fogMode = FogMode.ExponentialSquared;
+            RenderSettings.fogDensity = 0.09f;
+            RenderSettings.fogColor = new Color(0.02f, 0.02f, 0.035f);
+            RenderSettings.ambientMode = UnityEngine.Rendering.AmbientMode.Flat;
+            RenderSettings.ambientLight = new Color(0.05f, 0.05f, 0.08f);
+            RenderSettings.skybox = null;
+            foreach (Light light in Object.FindObjectsByType<Light>())
+            {
+                if (light.type == LightType.Directional) light.intensity = 0.03f;
+            }
+            foreach (Camera cam in Object.FindObjectsByType<Camera>())
+            {
+                cam.clearFlags = CameraClearFlags.SolidColor;
+                cam.backgroundColor = RenderSettings.fogColor;
+            }
+            if (player)
+            {
+                GameObject lantern = new GameObject("Lantern Light");
+                lantern.transform.SetParent(player.transform, false);
+                lantern.transform.localPosition = new Vector3(0f, 1.2f, 0.4f);
+                Light l = lantern.AddComponent<Light>();
+                l.type = LightType.Point;
+                l.range = 3.5f;
+                l.intensity = 1.2f;
+                l.color = new Color(1f, 0.8f, 0.55f);
+            }
+        }
+
+        private static void MakeLamp(Vector3 position, Transform root)
+        {
+            GameObject lamp = new GameObject("Lamp");
+            lamp.transform.position = position;
+            lamp.transform.SetParent(root, true);
+            Light l = lamp.AddComponent<Light>();
+            l.type = LightType.Point;
+            l.range = 5f;
+            l.intensity = 2.5f;
+            l.color = new Color(1f, 0.75f, 0.45f);
+            l.shadows = LightShadows.Soft;
+            GameObject bulb = Primitive(PrimitiveType.Sphere, "Bulb", position, Vector3.one * 0.2f, GoalGold, lamp.transform, keepCollider: false);
+            bulb.transform.position = position;
+        }
+
+        private const string AudioFolder = "Assets/TheOneFramework Gameplay/Audio";
+
+        /// <summary>The first sound in the Audio folder with this word in its name (or null).</summary>
+        private static AudioClip FindClip(string word)
+        {
+            AudioClip[] clips = FindClips(word);
+            return clips.Length > 0 ? clips[0] : null;
+        }
+
+        private static AudioClip[] FindClips(string word)
+        {
+            if (!AssetDatabase.IsValidFolder(AudioFolder)) return new AudioClip[0];
+            System.Collections.Generic.List<AudioClip> found = new System.Collections.Generic.List<AudioClip>();
+            foreach (string guid in AssetDatabase.FindAssets("t:AudioClip", new[] { AudioFolder }))
+            {
+                string path = AssetDatabase.GUIDToAssetPath(guid);
+                if (Path.GetFileNameWithoutExtension(path).ToLower().Contains(word))
+                {
+                    found.Add(AssetDatabase.LoadAssetAtPath<AudioClip>(path));
+                }
+            }
+            found.Sort((a, b) => string.CompareOrdinal(a.name, b.name));
+            return found.ToArray();
+        }
 
         private static void MakeTable(string name, Vector3 position, Transform root)
         {
@@ -301,6 +416,10 @@ namespace TheOneFramework.Gameplay.EditorTools
             ai.catchAction = GuardAI.CatchAction.KillPlayer;
             ai.eyeHeight = 0.7f;
             g.AddComponent<VisionCone>();
+            FootstepSounds steps = g.AddComponent<FootstepSounds>();
+            steps.clips = FindClips("footstep");
+            steps.volume = 1f;
+            steps.stepInterval = 0.7f;
             Health health = g.AddComponent<Health>();
             health.faction = Faction.Enemy;
             health.maxHealth = 3;
@@ -317,18 +436,23 @@ namespace TheOneFramework.Gameplay.EditorTools
             attack.readPlayerInput = false;
             attack.comboLength = 1;
             attack.damage = 1;
-            attack.knockback = 6f;
-            attack.windup = 0.5f;
-            attack.recovery = 0.5f;
-            enemy.aggroRange = 9f;
-            enemy.chaseSpeed = 2.2f;
-            enemy.wanderSpeed = 0.8f;
+            attack.knockback = 7f;
+            attack.windup = 0.6f;
+            attack.recovery = 0.6f;
+            enemy.aggroRange = 10f;
+            enemy.giveUpRange = 16f;
+            enemy.chaseSpeed = 1.8f;
+            enemy.wanderSpeed = 0.6f;
             health.faction = Faction.Enemy;
-            health.maxHealth = 4;
+            health.maxHealth = 3;
             health.destroyOnDeath = true;
             health.destroyDelay = 2.5f; // time for the death animation
             z.AddComponent<DamageFlash>();
             z.AddComponent<CharacterAnimator>();
+            FootstepSounds groans = z.AddComponent<FootstepSounds>();
+            groans.clips = FindClips("zombie");
+            groans.stepInterval = 3f;
+            groans.hearingDistance = 12f;
             return health;
         }
 
@@ -473,6 +597,7 @@ namespace TheOneFramework.Gameplay.EditorTools
                 {
                     // Keep the asset (and its GUID): copy the new NavMesh into it.
                     EditorUtility.CopySerialized(surface.navMeshData, existing);
+                    existing.name = Path.GetFileNameWithoutExtension(navPath);
                     surface.navMeshData = existing;
                     EditorUtility.SetDirty(existing);
                 }

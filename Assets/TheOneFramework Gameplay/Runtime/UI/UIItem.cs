@@ -25,7 +25,7 @@ namespace TheOneFramework.Gameplay
 
         public bool IsShown { get; private set; } = true;
 
-        CanvasGroup group;
+        CanvasGroup canvasGroup;
         Coroutine fade;
         bool initialised;
 
@@ -43,12 +43,12 @@ namespace TheOneFramework.Gameplay
             }
             else
             {
-                if (!group) group = GetComponent<CanvasGroup>();
-                if (!group) group = gameObject.AddComponent<CanvasGroup>();
-                group.interactable = shown;
-                group.blocksRaycasts = shown;
+                if (!canvasGroup) canvasGroup = GetComponent<CanvasGroup>();
+                if (!canvasGroup) canvasGroup = gameObject.AddComponent<CanvasGroup>();
+                canvasGroup.interactable = shown;
+                canvasGroup.blocksRaycasts = shown;
                 if (fade != null) StopCoroutine(fade);
-                if (instant || fadeTime <= 0f || !isActiveAndEnabled) group.alpha = shown ? 1f : 0f;
+                if (instant || fadeTime <= 0f || !isActiveAndEnabled) canvasGroup.alpha = shown ? 1f : 0f;
                 else fade = StartCoroutine(Fade(shown ? 1f : 0f));
             }
 
@@ -59,13 +59,13 @@ namespace TheOneFramework.Gameplay
 
         IEnumerator Fade(float to)
         {
-            float from = group.alpha;
+            float from = canvasGroup.alpha;
             for (float t = 0f; t < fadeTime; t += Time.unscaledDeltaTime)
             {
-                group.alpha = Mathf.Lerp(from, to, t / fadeTime);
+                canvasGroup.alpha = Mathf.Lerp(from, to, t / fadeTime);
                 yield return null;
             }
-            group.alpha = to;
+            canvasGroup.alpha = to;
             fade = null;
         }
 

@@ -20,8 +20,8 @@ namespace TheOneFramework.Gameplay
         public float airJumpHeight = 0.9f;
 
         [Header("Forgiveness (seconds)")]
-        public float coyoteTime = 0.12f;
-        public float jumpBufferTime = 0.15f;
+        public float coyoteTime = 0.15f;
+        public float jumpBufferTime = 0.2f;
 
         [Header("Feel")]
         public bool shortHops = true;

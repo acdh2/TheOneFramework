@@ -126,6 +126,9 @@ namespace TheOneFramework.Gameplay
             runDirection = Vector3.ProjectOnPlane(Flat(transform.forward), wallNormal).normalized;
             if (runDirection.sqrMagnitude < 0.01f) runDirection = Vector3.Cross(Vector3.up, wallNormal) * side;
             upSpeed = Mathf.Max(startUpSpeed, bridge.VerticalVelocity);
+            // Touching a wall gives the double jump back, so wall runs and jumps can be chained.
+            JumpAssist jumpAssist = GetComponent<JumpAssist>();
+            if (jumpAssist && jumpAssist.enabled) jumpAssist.RefillAirJumps();
             bridge.SetBool(runningBool, true);
             bridge.SetFloat(sideFloat, side);
             NoiseSystem.Emit(transform.position, noise, gameObject);

@@ -1,0 +1,36 @@
+TheOneFramework Gameplay - audio credits
+=========================================
+
+The sounds in this folder were cut, trimmed and converted to .ogg for the demo scenes.
+They are free to use and share, also commercially. CC BY sounds need the credit below
+in your game (for example on a credits screen). CC0 sounds need no credit.
+
+Stealth music loop.ogg
+    "Crypt" (Dark Loop.mp3) by Machine
+    https://opengameart.org/content/crypt
+    License: CC BY 3.0 - https://creativecommons.org/licenses/by/3.0/
+
+Heartbeat loop.ogg
+    "Heartbeat loop" by .name
+    https://freesound.org/s/418866/
+    License: CC BY 4.0 - https://creativecommons.org/licenses/by/4.0/
+
+Guard footstep 1-4.ogg
+    "Dinosaur Footsteps-01.wav" by jamesrodavidson
+    https://freesound.org/s/192365/
+    License: CC BY 3.0 - https://creativecommons.org/licenses/by/3.0/
+
+Guard footstep gravel 1-3.ogg
+    "Monster footsteps on gravel" by AudioPapkin
+    https://freesound.org/s/712066/
+    License: CC0 - https://creativecommons.org/publicdomain/zero/1.0/
+
+Zombie groan 1-4.ogg
+    "Monster and Creatures Sound Effects PACK 001" by jalastram (artwork by piacenti)
+    https://opengameart.org/content/monster-and-creatures-sound-effects-pack-001
+    License: CC BY 3.0 - https://creativecommons.org/licenses/by/3.0/
+
+Caught scream.ogg
+    "Horror scream1" by Vinrax
+    https://opengameart.org/content/horror-scream1
+    License: CC0 - https://creativecommons.org/publicdomain/zero/1.0/
