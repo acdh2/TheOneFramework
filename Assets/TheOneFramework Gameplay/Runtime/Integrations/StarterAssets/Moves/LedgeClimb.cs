@@ -53,6 +53,8 @@ namespace TheOneFramework.Gameplay
         [Header("Animation (ignored if your Animator doesn't have them)")]
         public string hangingBool = "Hanging";
         public string climbTrigger = "Climb";
+        [Tooltip("Animator trigger for climbing straight onto a low wall from the ground.")]
+        public string mantleTrigger = "Vault";
         public string shimmyFloat = "Shimmy";
 
         [Header("Events")]
@@ -223,9 +225,10 @@ namespace TheOneFramework.Gameplay
             state = State.Climbing;
             timer = 0f;
             bridge.ForceLowCapsule = true;           // squeeze over the edge; stands up after if there's room
+            bool fromGround = bridge.IsGrounded;
             bridge.SetBool(hangingBool, false);
             bridge.SetFloat(shimmyFloat, 0f);
-            bridge.SetTrigger(climbTrigger);
+            bridge.SetTrigger(fromGround ? mantleTrigger : climbTrigger);
         }
 
         void FinishClimb()

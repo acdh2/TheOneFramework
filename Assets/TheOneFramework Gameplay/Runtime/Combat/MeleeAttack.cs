@@ -132,7 +132,13 @@ namespace TheOneFramework.Gameplay
                 character.SpeedMultiplier = moveSpeedWhileAttacking;
                 if (lungeSpeed > 0f) character.AddImpulse(transform.forward * lungeSpeed);
             }
-            if (AnimatorHasTrigger()) animator.SetTrigger(animatorTriggerHash);
+            if (AnimatorHasTrigger())
+            {
+                // Which swing of the combo this is (0, 1, 2): the Animator picks the matching animation.
+                foreach (var p in animator.parameters)
+                    if (p.name == "ComboStep" && p.type == AnimatorControllerParameterType.Float) animator.SetFloat("ComboStep", comboStep);
+                animator.SetTrigger(animatorTriggerHash);
+            }
             onAttackStarted.Invoke(comboStep);
 
             yield return new WaitForSeconds(windup);

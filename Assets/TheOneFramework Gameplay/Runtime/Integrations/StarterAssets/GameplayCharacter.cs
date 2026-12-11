@@ -34,6 +34,15 @@ namespace TheOneFramework.Gameplay
         [Tooltip("Animator bool set while crouching. Ignored if your Animator doesn't have it.")]
         public string crouchParameter = "Crouch";
 
+        [Header("Crawl")]
+        [Tooltip("Crouch towards an opening that is too low to crouch through (under a table) and you crawl.")]
+        public bool allowCrawl = true;
+        [Tooltip("Capsule height while crawling.")]
+        public float crawlHeight = 0.6f;
+        public float crawlSpeed = 0.8f;
+        [Tooltip("Animator bool set while crawling. Ignored if your Animator doesn't have it.")]
+        public string crawlParameter = "Crawling";
+
         [Header("Knockback")]
         public float knockbackDrag = 10f;
 
@@ -60,6 +69,13 @@ namespace TheOneFramework.Gameplay
         // ---------------- IPlayerCharacter ----------------
         public bool IsGrounded => tpc != null && Get(fGrounded, tpc, true);
         public bool IsCrouching { get; private set; }
+        /// <summary>Crawling on the ground (also counts as crouching: quiet and hard to see).</summary>
+        public bool IsCrawling { get; private set; }
+        /// <summary>Crawling under something low, like a table: guards can't see you there.</summary>
+        /// <summary>Crouch as if the crouch key is held (for on-screen buttons or your own scripts).</summary>
+        public bool CrouchRequested { get; set; }
+        bool CrouchHeld => GameInput.CrouchHeld || CrouchRequested;
+        public bool IsUnderCover => IsCrawling && !HasRoomAbove(crawlHeight, 1.2f);
         public bool IsSprinting => !IsCrouching && inputs != null && Get(fSprint, inputs, false) && CurrentSpeed > baseMoveSpeed + 0.5f;
         public float SpeedRatio => CurrentSpeed / Mathf.Max(0.01f, baseMoveSpeed);
         public Vector3 CenterPosition => transform.TransformPoint(cc.center);
@@ -338,9 +354,10 @@ namespace TheOneFramework.Gameplay
                 Set(fSprint, inputs, false);
             }
 
-            bool wantCrouch = ForceLowCapsule ||
-                              (allowCrouch && InputEnabled && grounded && !IsOverridden && GameInput.CrouchHeld);
+            bool wantCrouch = ForceLowCapsule || IsCrawling ||
+                              (allowCrouch && InputEnabled && grounded && !IsOverridden && CrouchHeld);
             if (wantCrouch != IsCrouching && (wantCrouch || CanStandUp())) SetCrouching(wantCrouch);
+            UpdateCrawl(grounded);
             if (IsCrouching)
             {
                 Set(fJump, inputs, false);
@@ -348,10 +365,12 @@ namespace TheOneFramework.Gameplay
             }
 
             float mul = Mathf.Max(0f, SpeedMultiplier);
-            Set(fMoveSpeed, tpc, (IsCrouching ? crouchSpeed : baseMoveSpeed) * mul);
-            Set(fSprintSpeed, tpc, (IsCrouching ? crouchSpeed : baseSprintSpeed) * mul);
+            float lowSpeed = IsCrawling ? crawlSpeed : crouchSpeed;
+            Set(fMoveSpeed, tpc, (IsCrouching ? lowSpeed : baseMoveSpeed) * mul);
+            Set(fSprintSpeed, tpc, (IsCrouching ? lowSpeed : baseSprintSpeed) * mul);
 
-            if (animatorHasCrouch) animator.SetBool(crouchHash, IsCrouching);
+            if (animatorHasCrouch) animator.SetBool(crouchHash, IsCrouching && !IsCrawling);
+            SetBool(crawlParameter, IsCrawling);
         }
 
         // Runs AFTER ThirdPersonController moved the character
@@ -414,7 +433,7 @@ namespace TheOneFramework.Gameplay
             if (cameraTarget)
             {
                 Vector3 p = cameraTarget.localPosition;
-                float goal = cameraTargetBaseY - (IsCrouching ? cameraDrop : 0f);
+                float goal = cameraTargetBaseY - (IsCrawling ? cameraDrop * 2f : IsCrouching ? cameraDrop : 0f);
                 p.y = Mathf.Lerp(p.y, goal, 1f - Mathf.Exp(-10f * dt));
                 cameraTarget.localPosition = p;
             }
@@ -470,10 +489,57 @@ namespace TheOneFramework.Gameplay
 
         // ---------------- crouch ----------------
 
+        void UpdateCrawl(bool grounded)
+        {
+            if (!allowCrawl) { if (IsCrawling) SetCrawling(false); return; }
+            if (IsCrawling)
+            {
+                // Keep crawling while there's something low above, or while crouch is held and there's no room to crouch.
+                bool stillLow = !HasRoomAbove(crawlHeight, crouchHeight - crawlHeight);
+                if (!stillLow && !CrouchHeld) SetCrawling(false);
+                else if (!stillLow && CrouchHeld && !LowOpeningAhead()) SetCrawling(false);
+                return;
+            }
+            if (IsCrouching && grounded && !IsOverridden && InputEnabled && LowOpeningAhead()) SetCrawling(true);
+        }
+
+        // Moving towards a gap you can crawl through but not crouch through.
+        bool LowOpeningAhead()
+        {
+            Vector3 dir = MoveDirectionWorld;
+            if (dir.sqrMagnitude < 0.01f) return false;
+            dir.Normalize();
+            float reach = 0.5f;
+            float r = cc.radius * 0.9f;
+            Vector3 feet = transform.position;
+            // Sweep a crawling body and a crouching body forward: the first fits, the second doesn't.
+            bool lowFree = !Physics.CapsuleCast(feet + Vector3.up * (r + 0.05f), feet + Vector3.up * Mathf.Max(r + 0.05f, crawlHeight - r),
+                                               r, dir, reach, groundMask, QueryTriggerInteraction.Ignore);
+            bool crouchBlocked = Physics.CapsuleCast(feet + Vector3.up * (r + 0.05f), feet + Vector3.up * (crouchHeight - r),
+                                                    r, dir, reach, groundMask, QueryTriggerInteraction.Ignore);
+            return lowFree && crouchBlocked;
+        }
+
+        bool HasRoomAbove(float fromHeight, float room)
+        {
+            float r = cc.radius * 0.9f;
+            Vector3 start = transform.position + Vector3.up * Mathf.Max(r, fromHeight - r);
+            return !Physics.SphereCast(start, r, Vector3.up, out _, room, groundMask, QueryTriggerInteraction.Ignore);
+        }
+
+        void SetCrawling(bool crawl)
+        {
+            IsCrawling = crawl;
+            float h = crawl ? crawlHeight : crouchHeight;
+            cc.height = h;
+            cc.center = standingCenter - Vector3.up * (standingHeight - h) * 0.5f;
+        }
+
         void SetCrouching(bool crouch)
         {
             IsCrouching = crouch;
-            float h = crouch ? crouchHeight : standingHeight;
+            if (!crouch) IsCrawling = false;
+            float h = crouch ? (IsCrawling ? crawlHeight : crouchHeight) : standingHeight;
             cc.height = h;
             cc.center = standingCenter - Vector3.up * (standingHeight - h) * 0.5f;
         }

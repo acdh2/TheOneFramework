@@ -101,3 +101,7 @@ fmod_editor.log
 /Assets/FMODStudioCache.meta
 # Solution files from Rider / Visual Studio
 *.slnx
+
+# Quaternius source files (only used to extract the animation clips)
+/Assets/_UALSource/
+/Assets/_UALSource.meta

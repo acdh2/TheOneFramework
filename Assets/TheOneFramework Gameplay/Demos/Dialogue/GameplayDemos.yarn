@@ -1,0 +1,19 @@
+title: ParkourStart
+---
+Welcome to the parkour course!
+Jump, climb and run along the walls to reach the finish. Don't touch the lava.
+<<objective "Reach the finish">>
+===
+
+title: StealthStart
+---
+The library is closed, but you are still inside.
+Sneak past the librarians to the exit. If they see you, you have to start again.
+<<objective "Sneak out of the library">>
+===
+
+title: ZombieStart
+---
+Zombies! Take the sword and defeat them all to open the gate.
+<<objective "Take the sword">>
+===

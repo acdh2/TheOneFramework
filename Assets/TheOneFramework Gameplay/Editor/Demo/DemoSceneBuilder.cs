@@ -20,35 +20,35 @@ namespace TheOneFramework.Gameplay.EditorTools
     [NoAutoStaticsCleanup]
     public static class DemoSceneBuilder
     {
-        const string Folder = "Assets/GameplayKitDemo";
+        internal const string Folder = "Assets/TheOneFramework Gameplay/Demos/Assets";
 
-        static Material baseMaterial;
-        static Dictionary<string, Material> materials;
-        static Font labelFont;
+        internal static Material baseMaterial;
+        internal static Dictionary<string, Material> materials;
+        internal static Font labelFont;
 
         // ------------------------------------------------------------------ colours
-        static readonly Color Ground = new Color(0.55f, 0.57f, 0.60f);
-        static readonly Color Platform = new Color(0.35f, 0.60f, 0.90f);
-        static readonly Color Moving = new Color(0.30f, 0.85f, 0.85f);
-        static readonly Color Crumble = new Color(0.90f, 0.60f, 0.25f);
-        static readonly Color Pad = new Color(0.30f, 0.90f, 0.30f);          // activated checkpoints
-        static readonly Color JumpPadColor = new Color(1.00f, 0.25f, 0.85f); // magenta: nothing else uses it
-        static readonly Color Hazard = new Color(0.90f, 0.15f, 0.15f);
-        static readonly Color CheckpointGrey = new Color(0.65f, 0.65f, 0.65f);
-        static readonly Color Wall = new Color(0.40f, 0.42f, 0.45f);
-        static readonly Color Cover = new Color(0.50f, 0.45f, 0.40f);
-        static readonly Color Bush = new Color(0.20f, 0.55f, 0.20f);
-        static readonly Color GuardBlue = new Color(0.20f, 0.25f, 0.60f);
-        static readonly Color CameraBlack = new Color(0.15f, 0.15f, 0.15f);
-        static readonly Color EnemyRed = new Color(0.70f, 0.20f, 0.20f);
-        static readonly Color CrateBrown = new Color(0.60f, 0.42f, 0.20f);
-        static readonly Color GoalGold = new Color(1.00f, 0.85f, 0.10f);
-        static readonly Color RockGrey = new Color(0.40f, 0.40f, 0.40f);
-        static readonly Color HeartPink = new Color(1.00f, 0.30f, 0.40f);
-        static readonly Color Dark = new Color(0.10f, 0.10f, 0.12f);
-        static readonly Color ShooterPurple = new Color(0.50f, 0.20f, 0.65f);
-        static readonly Color BulletYellow = new Color(1.00f, 0.90f, 0.30f);
-        static readonly Color AmmoGreen = new Color(0.35f, 0.75f, 0.30f);
+        internal static readonly Color Ground = new Color(0.55f, 0.57f, 0.60f);
+        internal static readonly Color Platform = new Color(0.35f, 0.60f, 0.90f);
+        internal static readonly Color Moving = new Color(0.30f, 0.85f, 0.85f);
+        internal static readonly Color Crumble = new Color(0.90f, 0.60f, 0.25f);
+        internal static readonly Color Pad = new Color(0.30f, 0.90f, 0.30f);          // activated checkpoints
+        internal static readonly Color JumpPadColor = new Color(1.00f, 0.25f, 0.85f); // magenta: nothing else uses it
+        internal static readonly Color Hazard = new Color(0.90f, 0.15f, 0.15f);
+        internal static readonly Color CheckpointGrey = new Color(0.65f, 0.65f, 0.65f);
+        internal static readonly Color Wall = new Color(0.40f, 0.42f, 0.45f);
+        internal static readonly Color Cover = new Color(0.50f, 0.45f, 0.40f);
+        internal static readonly Color Bush = new Color(0.20f, 0.55f, 0.20f);
+        internal static readonly Color GuardBlue = new Color(0.20f, 0.25f, 0.60f);
+        internal static readonly Color CameraBlack = new Color(0.15f, 0.15f, 0.15f);
+        internal static readonly Color EnemyRed = new Color(0.70f, 0.20f, 0.20f);
+        internal static readonly Color CrateBrown = new Color(0.60f, 0.42f, 0.20f);
+        internal static readonly Color GoalGold = new Color(1.00f, 0.85f, 0.10f);
+        internal static readonly Color RockGrey = new Color(0.40f, 0.40f, 0.40f);
+        internal static readonly Color HeartPink = new Color(1.00f, 0.30f, 0.40f);
+        internal static readonly Color Dark = new Color(0.10f, 0.10f, 0.12f);
+        internal static readonly Color ShooterPurple = new Color(0.50f, 0.20f, 0.65f);
+        internal static readonly Color BulletYellow = new Color(1.00f, 0.90f, 0.30f);
+        internal static readonly Color AmmoGreen = new Color(0.35f, 0.75f, 0.30f);
 
         // ================================================================== building blocks
         // Public so the Starter Assets tools can build the level around their character.
@@ -56,7 +56,8 @@ namespace TheOneFramework.Gameplay.EditorTools
         /// <summary>Folders, the project's default material, and the label font. Call before building.</summary>
         public static void PrepareAssets()
         {
-            EnsureFolder("Assets", "GameplayKitDemo");
+            EnsureFolder("Assets/TheOneFramework Gameplay", "Demos");
+            EnsureFolder("Assets/TheOneFramework Gameplay/Demos", "Assets");
             EnsureFolder(Folder, "Materials");
 
             // Use whatever default material this project uses (Built-in or URP), just recoloured
@@ -70,7 +71,7 @@ namespace TheOneFramework.Gameplay.EditorTools
         /// <summary>Builds the whole level (no player, no camera) under one root object at the origin.</summary>
         public static Transform BuildLevel(GameObject heartPrefab, Projectile bulletPrefab, string sneakHint, out GroupDefeatedEvent arena)
         {
-            levelRoot = new GameObject("GameplayKit Demo Level").transform;
+            levelRoot = new GameObject("Gameplay Demo Level").transform;
             sneakHintText = sneakHint;
             BuildStart();
             BuildPlatforming();
@@ -141,25 +142,25 @@ namespace TheOneFramework.Gameplay.EditorTools
             levelRoot = null;
         }
 
-        static Transform levelRoot;
+        internal static Transform levelRoot;
         static string sneakHintText = "Crouch to sneak";
 
         // ================================================================== start area
 
-        static void BuildStart()
+        internal static void BuildStart()
         {
             var root = Group("0 - Start");
             Box("Start Floor", new Vector3(0f, -0.5f, 0f), new Vector3(20f, 1f, 20f), Ground, root);
             MakeCheckpoint("Checkpoint - Start", new Vector3(0f, 0.05f, -5f), root, "Start");
             Zone<ObjectiveZone>("Objective - Start", new Vector3(0f, 1.5f, -5f), new Vector3(6f, 3f, 6f), root)
                 .objective = "Cross the platforming course ahead";
-            Label("GameplayKit demo", new Vector3(0f, 3.2f, 4f), 1.4f, root);
+            Label("Gameplay demo", new Vector3(0f, 3.2f, 4f), 1.4f, root);
             Label("1. Platforming  -  jump, double jump, ride, don't fall", new Vector3(0f, 2.2f, 8f), 0.7f, root);
         }
 
         // ================================================================== 1. platforming
 
-        static void BuildPlatforming()
+        internal static void BuildPlatforming()
         {
             var root = Group("1 - Platforming");
 
@@ -228,7 +229,7 @@ namespace TheOneFramework.Gameplay.EditorTools
 
         // ================================================================== 2. stealth
 
-        static void BuildStealth()
+        internal static void BuildStealth()
         {
             var root = Group("2 - Stealth");
 
@@ -287,7 +288,7 @@ namespace TheOneFramework.Gameplay.EditorTools
             Label("Camera: alerts all guards", cam.transform.position + new Vector3(0f, 1f, 0f), 0.35f, root);
         }
 
-        static void MakeGuard(string name, Vector3 position, float yaw, Transform root, params Vector3[] patrol)
+        internal static void MakeGuard(string name, Vector3 position, float yaw, Transform root, params Vector3[] patrol)
         {
             var g = Primitive(PrimitiveType.Capsule, name, position, Vector3.one, GuardBlue, root, keepCollider: true);
             g.transform.rotation = Quaternion.Euler(0f, yaw, 0f);
@@ -311,7 +312,7 @@ namespace TheOneFramework.Gameplay.EditorTools
             g.AddComponent<DamageFlash>();
         }
 
-        static void MakeBush(string name, Vector3 position, Vector3 size, Transform root)
+        internal static void MakeBush(string name, Vector3 position, Vector3 size, Transform root)
         {
             var bush = Box(name, position, size, Bush, root);
             bush.GetComponent<Collider>().isTrigger = true;
@@ -320,7 +321,7 @@ namespace TheOneFramework.Gameplay.EditorTools
 
         // ================================================================== 3. combat
 
-        static GroupDefeatedEvent BuildCombat(GameObject heartPrefab, Projectile bulletPrefab)
+        internal static GroupDefeatedEvent BuildCombat(GameObject heartPrefab, Projectile bulletPrefab)
         {
             var root = Group("3 - Combat");
 
@@ -380,7 +381,7 @@ namespace TheOneFramework.Gameplay.EditorTools
             return group;
         }
 
-        static Health MakeRangedEnemy(string name, Vector3 position, Transform root, Projectile bulletPrefab)
+        internal static Health MakeRangedEnemy(string name, Vector3 position, Transform root, Projectile bulletPrefab)
         {
             var e = Primitive(PrimitiveType.Capsule, name, position, Vector3.one, ShooterPurple, root, keepCollider: true);
             e.transform.rotation = Quaternion.Euler(0f, 180f, 0f);
@@ -416,7 +417,7 @@ namespace TheOneFramework.Gameplay.EditorTools
             return health;
         }
 
-        static Health MakeEnemy(string name, Vector3 position, Transform root, bool heavy)
+        internal static Health MakeEnemy(string name, Vector3 position, Transform root, bool heavy)
         {
             if (heavy) position.y = 1.2f; // taller capsule: lift it so its feet are on the floor
             var e = Primitive(PrimitiveType.Capsule, name, position, heavy ? new Vector3(1.4f, 1.2f, 1.4f) : Vector3.one, EnemyRed, root, keepCollider: true);
@@ -461,7 +462,7 @@ namespace TheOneFramework.Gameplay.EditorTools
 
         // ================================================================== misc pieces
 
-        static void BuildKillZone()
+        internal static void BuildKillZone()
         {
             var kz = Box("Kill Zone (falling)", new Vector3(0f, -10f, 60f), new Vector3(300f, 1f, 300f), Hazard, levelRoot);
             kz.GetComponent<Collider>().isTrigger = true;
@@ -471,16 +472,29 @@ namespace TheOneFramework.Gameplay.EditorTools
 
         public static void MakeCheckpoint(string name, Vector3 position, Transform root, string displayName = "")
         {
-            var cp = Box(name, position, new Vector3(2.5f, 0.1f, 2.5f), CheckpointGrey, root);
-            MakeTallTrigger(cp, 2f);
-            var c = cp.AddComponent<Checkpoint>();
-            c.indicator = cp.GetComponent<Renderer>();
+            // A framework SpawnPoint (the player respawns here) with a pad that turns green.
+            var prefab = AssetDatabase.LoadAssetAtPath<GameObject>("Assets/TheOneFramework/Prefabs/SpawnPoint.prefab");
+            GameObject spawn = prefab ? (GameObject)PrefabUtility.InstantiatePrefab(prefab) : new GameObject();
+            spawn.name = name;
+            spawn.transform.position = position + Vector3.up * 0.05f;
+            if (root) spawn.transform.SetParent(root, true);
+            var pad = Box(name + " - Pad", position, new Vector3(2.5f, 0.1f, 2.5f), CheckpointGrey, spawn.transform);
+            Object.DestroyImmediate(pad.GetComponent<Collider>());
+            if (!spawn.GetComponent<Collider>())
+            {
+                var box = spawn.AddComponent<BoxCollider>();
+                box.isTrigger = true;
+                box.size = new Vector3(2.5f, 2f, 2.5f);
+                box.center = new Vector3(0f, 1f, 0f);
+            }
+            var c = spawn.AddComponent<Checkpoint>();
+            c.indicator = pad.GetComponent<Renderer>();
             c.activeColor = Pad;
             c.displayName = displayName;
         }
 
         /// <summary>An invisible trigger box with a component (ObjectiveZone, PromptZone…).</summary>
-        static T Zone<T>(string name, Vector3 center, Vector3 size, Transform root) where T : Component
+        internal static T Zone<T>(string name, Vector3 center, Vector3 size, Transform root) where T : Component
         {
             var go = new GameObject(name);
             go.transform.position = center;
@@ -541,17 +555,17 @@ namespace TheOneFramework.Gameplay.EditorTools
 
         // ================================================================== helpers
 
-        static Transform Group(string name)
+        internal static Transform Group(string name)
         {
             var t = new GameObject(name).transform;
             if (levelRoot) t.SetParent(levelRoot, false);
             return t;
         }
 
-        static GameObject Box(string name, Vector3 position, Vector3 size, Color color, Transform parent)
+        internal static GameObject Box(string name, Vector3 position, Vector3 size, Color color, Transform parent)
             => Primitive(PrimitiveType.Cube, name, position, size, color, parent, keepCollider: true);
 
-        static GameObject Primitive(PrimitiveType type, string name, Vector3 position, Vector3 scale, Color color, Transform parent, bool keepCollider)
+        internal static GameObject Primitive(PrimitiveType type, string name, Vector3 position, Vector3 scale, Color color, Transform parent, bool keepCollider)
         {
             var go = GameObject.CreatePrimitive(type);
             go.name = name;
@@ -564,7 +578,7 @@ namespace TheOneFramework.Gameplay.EditorTools
         }
 
         /// <summary>A small dark block on the front, so you can see which way something faces.</summary>
-        static void Nose(Transform body)
+        internal static void Nose(Transform body)
         {
             var nose = Primitive(PrimitiveType.Cube, "Nose", Vector3.zero, Vector3.one, Dark, null, keepCollider: false);
             nose.transform.SetParent(body, false);
@@ -573,7 +587,7 @@ namespace TheOneFramework.Gameplay.EditorTools
             nose.transform.localScale = new Vector3(0.35f, 0.18f, 0.3f);
         }
 
-        static Transform Point(string name, Vector3 position, Transform parent)
+        internal static Transform Point(string name, Vector3 position, Transform parent)
         {
             var t = new GameObject(name).transform;
             t.position = position;
@@ -582,7 +596,7 @@ namespace TheOneFramework.Gameplay.EditorTools
         }
 
         /// <summary>Thin pads get a taller trigger so the player reliably touches it.</summary>
-        static void MakeTallTrigger(GameObject pad, float metres)
+        internal static void MakeTallTrigger(GameObject pad, float metres)
         {
             var box = pad.GetComponent<BoxCollider>();
             box.isTrigger = true;
@@ -591,7 +605,7 @@ namespace TheOneFramework.Gameplay.EditorTools
             box.center = new Vector3(0f, localHeight * 0.5f, 0f);
         }
 
-        static void Label(string text, Vector3 position, float size, Transform parent, float yaw = 0f)
+        internal static void Label(string text, Vector3 position, float size, Transform parent, float yaw = 0f)
         {
             var go = new GameObject("Label - " + text);
             go.transform.SetPositionAndRotation(position, Quaternion.Euler(0f, yaw, 0f));
@@ -611,7 +625,7 @@ namespace TheOneFramework.Gameplay.EditorTools
             }
         }
 
-        static Font LoadBuiltinFont()
+        internal static Font LoadBuiltinFont()
         {
 #if UNITY_2022_2_OR_NEWER
             return Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
@@ -620,7 +634,7 @@ namespace TheOneFramework.Gameplay.EditorTools
 #endif
         }
 
-        static Material Mat(Color color)
+        internal static Material Mat(Color color)
         {
             string name = "Demo " + ColorUtility.ToHtmlStringRGB(color);
             if (materials.TryGetValue(name, out Material m)) return m;
@@ -638,7 +652,7 @@ namespace TheOneFramework.Gameplay.EditorTools
             return m;
         }
 
-        static void EnsureFolder(string parent, string child)
+        internal static void EnsureFolder(string parent, string child)
         {
             if (!AssetDatabase.IsValidFolder(parent + "/" + child)) AssetDatabase.CreateFolder(parent, child);
         }

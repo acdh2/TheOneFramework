@@ -93,7 +93,9 @@ namespace TheOneFramework.Gameplay
         void UpdateHidden()
         {
             spots.RemoveAll(s => s == null || !s.isActiveAndEnabled);
-            bool hidden = false;
+            // Crawling under something low (a table, a bed) hides you too.
+            bool hidden = Character is GameplayCharacter gc && gc.IsUnderCover;
+            if (!hidden)
             foreach (var s in spots)
                 if (!s.requireCrouch || Character.IsCrouching) { hidden = true; break; }
 

@@ -64,7 +64,7 @@ namespace TheOneFramework.Gameplay
         /// <summary>Returns true if the damage was actually applied.</summary>
         public bool TakeDamage(DamageInfo info)
         {
-            if (IsDead || IsInvulnerable || info.amount <= 0) return false;
+            if (!enabled || IsDead || IsInvulnerable || info.amount <= 0) return false;
 
             Current = Mathf.Max(0, Current - info.amount);
             invulnerableUntil = Time.time + invulnerabilityTime;
@@ -93,6 +93,13 @@ namespace TheOneFramework.Gameplay
 
         public void Kill()
         {
+            // Health switched off on the player (Player Abilities): deadly things just send the player back.
+            if (!enabled)
+            {
+                Player player = GetComponent<Player>();
+                if (player != null) player.Respawn();
+                return;
+            }
             if (IsDead) return;
             Current = 0;
             onHealthChanged.Invoke(Current, maxHealth);

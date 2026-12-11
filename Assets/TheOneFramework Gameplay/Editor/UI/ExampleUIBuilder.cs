@@ -9,7 +9,7 @@ using Unity.Scripting.LifecycleManagement;
 namespace TheOneFramework.Gameplay.EditorTools
 {
     /// <summary>
-    /// Builds "GameplayKit UI (example)": a plain, unstyled Canvas that uses every GameplayKit UI item,
+    /// Builds "Gameplay UI (example)": a plain, unstyled Canvas that uses every GameplayKit UI item,
     /// so students can see how each one is set up – and then restyle, move or replace every piece.
     /// Used by Build Demo Level Around Third Person Character, and by
     /// GameObject > GameplayKit > UI > Example Canvas.
@@ -17,8 +17,8 @@ namespace TheOneFramework.Gameplay.EditorTools
     [NoAutoStaticsCleanup]
     public static class ExampleUIBuilder
     {
-        public const string CanvasName = "GameplayKit UI (example)";
-        const string MarkerPrefabPath = "Assets/GameplayKitDemo/UI Enemy Marker.prefab";
+        public const string CanvasName = "Gameplay UI (example)";
+        const string MarkerPrefabPath = DemoSceneBuilder.Folder + "/UI Enemy Marker.prefab";
 
         static Sprite sprite;
         static readonly Color Panel = new Color(0f, 0f, 0f, 0.55f);
@@ -30,7 +30,7 @@ namespace TheOneFramework.Gameplay.EditorTools
         static void BuildFromMenu()
         {
             var existing = GameObject.Find(CanvasName);
-            if (existing && !EditorUtility.DisplayDialog("GameplayKit UI",
+            if (existing && !EditorUtility.DisplayDialog("Gameplay UI",
                     "There's already a '" + CanvasName + "' in this scene. Build another one?", "Build another", "Cancel"))
                 return;
             Selection.activeGameObject = Build(null);
@@ -43,7 +43,7 @@ namespace TheOneFramework.Gameplay.EditorTools
 
             // ---------- canvas ----------
             var canvasGo = new GameObject(CanvasName, typeof(RectTransform), typeof(Canvas), typeof(CanvasScaler), typeof(GraphicRaycaster));
-            Undo.RegisterCreatedObjectUndo(canvasGo, "Build GameplayKit UI");
+            Undo.RegisterCreatedObjectUndo(canvasGo, "Build Gameplay UI");
             var canvas = canvasGo.GetComponent<Canvas>();
             canvas.renderMode = RenderMode.ScreenSpaceOverlay;
             canvas.sortingOrder = 10;
@@ -209,7 +209,7 @@ namespace TheOneFramework.Gameplay.EditorTools
             var existing = AssetDatabase.LoadAssetAtPath<EnemyMarkerUI>(MarkerPrefabPath);
             if (existing) return existing; // keep a marker the students already redesigned
 
-            if (!AssetDatabase.IsValidFolder("Assets/GameplayKitDemo")) AssetDatabase.CreateFolder("Assets", "GameplayKitDemo");
+            DemoSceneBuilder.PrepareAssets();
             var go = new GameObject("UI Enemy Marker", typeof(RectTransform));
             var rt = (RectTransform)go.transform;
             rt.sizeDelta = new Vector2(80f, 60f);
@@ -349,7 +349,7 @@ namespace TheOneFramework.Gameplay.EditorTools
 #else
             go.AddComponent<StandaloneInputModule>();
 #endif
-            Undo.RegisterCreatedObjectUndo(go, "Build GameplayKit UI");
+            Undo.RegisterCreatedObjectUndo(go, "Build Gameplay UI");
         }
     }
 }

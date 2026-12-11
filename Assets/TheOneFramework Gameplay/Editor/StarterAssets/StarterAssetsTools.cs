@@ -17,7 +17,7 @@ namespace TheOneFramework.Gameplay.EditorTools
     /// </summary>
     public static class StarterAssetsTools
     {
-        const string Title = "GameplayKit + Starter Assets";
+        const string Title = "TheOneFramework Gameplay";
 
         const string Controls =
             "WASD move · Mouse look · Space jump (again in the air: double jump)\n" +
@@ -29,7 +29,7 @@ namespace TheOneFramework.Gameplay.EditorTools
 
         // ================================================================== menu items
 
-        [MenuItem("TheOneFramework/Gameplay/Set Up Third Person Character")]
+        [MenuItem("TheOneFramework/Gameplay/Set Up Player", false, 0)]
         static void SetUpMenu()
         {
             var character = FindCharacter();
@@ -47,11 +47,11 @@ namespace TheOneFramework.Gameplay.EditorTools
                 "• double jump, roll (V / Left Alt) and air dash (V in the air)\n" +
                 "• grab and climb yellow (Climbable) ledges, and climb Ladders\n" +
                 "• throw rocks (Q), and be seen and heard by guards.\n\n" +
-                "Each move is its own component (JumpAssist, DodgeRoll, AirDash, LedgeClimb, LadderClimber): remove the ones you don't want.\n\n" +
-                "Animations: Tools > GameplayKit > Starter Assets > Add Move Animations…", "OK");
+                "• crawl under low things, and run along blue (WallRunSurface) walls.\n\n" +
+                "Switch mechanics on and off with the checkboxes on Player Abilities.", "OK");
         }
 
-        [MenuItem("TheOneFramework/Gameplay/Add Shooting to Third Person Character")]
+        [MenuItem("TheOneFramework/Gameplay/Add Shooting to Player", false, 20)]
         static void AddShootingMenu()
         {
             var character = FindCharacter();
@@ -76,7 +76,7 @@ namespace TheOneFramework.Gameplay.EditorTools
                 "'" + character.name + "' has a Shooter now (" + (leftMouse ? "left mouse" : "F") + " to shoot, R to reload).\n\n" +
                 "Try the settings on the Shooter component: Automatic + Fire Rate 10 for a machine gun, " +
                 "Projectiles Per Shot 6 + Spread 6 for a shotgun, Noise 0 for a silencer.\n\n" +
-                "Shoot and Reload animations: Tools > GameplayKit > Starter Assets > Add Move Animations…", "OK");
+                "Shoot and Reload animations: TheOneFramework > Advanced > Gameplay > Use Your Own Move Animations…", "OK");
         }
 
         public static Shooter AddShooter(GameObject go, Projectile bulletPrefab, bool useAttackButton)
@@ -101,7 +101,7 @@ namespace TheOneFramework.Gameplay.EditorTools
             return shooter;
         }
 
-        [MenuItem("TheOneFramework/Gameplay/Add Move Animations…")]
+        [MenuItem("TheOneFramework/Advanced/Gameplay/Use Your Own Move Animations…")]
         static void OpenAnimationWindow()
         {
             var w = EditorWindow.GetWindow<StarterAssetsAnimationWindow>(true, "Move Animations");
@@ -109,7 +109,7 @@ namespace TheOneFramework.Gameplay.EditorTools
             w.minSize = new Vector2(440f, 560f);
         }
 
-        [MenuItem("TheOneFramework/Gameplay/Build Demo Level Around Third Person Character")]
+        [MenuItem("TheOneFramework/Gameplay/Demos/Build Mixed Demo Level Here", false, 40)]
         static void BuildDemo()
         {
             var character = FindCharacter();
@@ -119,7 +119,7 @@ namespace TheOneFramework.Gameplay.EditorTools
             // or the character), facing the same way. The player isn't moved.
 
             // Replace a demo level built earlier
-            var oldLevel = GameObject.Find("GameplayKit Demo Level");
+            var oldLevel = GameObject.Find("Gameplay Demo Level");
             var oldHud = GameObject.Find("Demo HUD"); // from older versions of the kit
             if ((oldLevel || oldHud) && EditorUtility.DisplayDialog(Title,
                     "There's already a demo level in this scene. Remove it first?", "Remove the old one", "Keep both"))
@@ -255,6 +255,30 @@ namespace TheOneFramework.Gameplay.EditorTools
             GetOrAdd<AirDash>(go);
             GetOrAdd<LedgeClimb>(go);
             GetOrAdd<LadderClimber>(go);
+            GetOrAdd<WallRun>(go);
+
+            // Hit and death animations
+            bool newAnimator = !go.GetComponent<CharacterAnimator>();
+            var characterAnimator = GetOrAdd<CharacterAnimator>(go);
+            if (newAnimator)
+            {
+                Undo.RecordObject(characterAnimator, "Set up character");
+                characterAnimator.driveSpeed = false; // the Starter Assets controller sets Speed itself
+                PrefabUtility.RecordPrefabInstancePropertyModifications(characterAnimator);
+            }
+
+            // The Animator with all the gameplay animations (crouch, crawl, climb, wall run, attacks…)
+            var animator = go.GetComponent<Animator>();
+            var controller = AssetDatabase.LoadAssetAtPath<RuntimeAnimatorController>(GameplayAnimatorBuilder.PlayerControllerPath);
+            if (animator && controller)
+            {
+                Undo.RecordObject(animator, "Set up character");
+                animator.runtimeAnimatorController = controller;
+                PrefabUtility.RecordPrefabInstancePropertyModifications(animator);
+            }
+
+            // One place to switch mechanics on and off
+            GetOrAdd<PlayerAbilities>(go);
         }
 
         static T GetOrAdd<T>(GameObject go) where T : Component

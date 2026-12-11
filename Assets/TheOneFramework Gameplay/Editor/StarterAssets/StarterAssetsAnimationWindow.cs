@@ -32,7 +32,7 @@ namespace TheOneFramework.Gameplay.EditorTools
         float crouchWalkSpeed = 1.2f;
         Vector2 scroll;
 
-        const string Folder = "Assets/GameplayKitStarterAssets";
+        const string Folder = "Assets/Gameplay Animations";
 
         void OnGUI()
         {
@@ -112,8 +112,8 @@ namespace TheOneFramework.Gameplay.EditorTools
             string sourcePath = AssetDatabase.GetAssetPath(source);
             if (!sourcePath.StartsWith(Folder))
             {
-                if (!AssetDatabase.IsValidFolder(Folder)) AssetDatabase.CreateFolder("Assets", "GameplayKitStarterAssets");
-                string copyPath = AssetDatabase.GenerateUniqueAssetPath(Folder + "/" + source.name + " (GameplayKit).controller");
+                if (!AssetDatabase.IsValidFolder(Folder)) AssetDatabase.CreateFolder("Assets", "Gameplay Animations");
+                string copyPath = AssetDatabase.GenerateUniqueAssetPath(Folder + "/" + source.name + " (Gameplay).controller");
                 AssetDatabase.CopyAsset(sourcePath, copyPath);
                 controller = AssetDatabase.LoadAssetAtPath<AnimatorController>(copyPath);
             }
@@ -186,7 +186,7 @@ namespace TheOneFramework.Gameplay.EditorTools
             EditorUtility.SetDirty(controller);
             AssetDatabase.SaveAssets();
 
-            Undo.RecordObject(animator, "Use GameplayKit animator");
+            Undo.RecordObject(animator, "Use Gameplay animator");
             animator.runtimeAnimatorController = controller;
             PrefabUtility.RecordPrefabInstancePropertyModifications(animator);
             EditorSceneManager.MarkSceneDirty(character.scene);
