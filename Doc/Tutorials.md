@@ -2,35 +2,59 @@
 
 These tutorials show step by step how to use the framework. The red boxes and arrows in the pictures show where to click.
 
-Start with a scene made with *TheOneFramework > Setup > Create scene*. You can do the tutorials in any order.
+**Start with tutorial 1.** There you make your own scene. All the other tutorials use that scene. After tutorial 1 you can do the tutorials in any order.
 
 ## Contents
 
-1. [Make an object usable with E](#1-make-an-object-usable-with-e)
-2. [Add a spawn point](#2-add-a-spawn-point)
-3. [Start a dialogue when the game starts](#3-start-a-dialogue-when-the-game-starts)
-4. [Start a dialogue from an object](#4-start-a-dialogue-from-an-object)
-5. [Play a sound](#5-play-a-sound)
-6. [Use variables in your Yarn script](#6-use-variables-in-your-yarn-script)
-7. [Change a variable from an object](#7-change-a-variable-from-an-object)
-8. [Show a variable on screen](#8-show-a-variable-on-screen)
-9. [Make an item the player can pick up](#9-make-an-item-the-player-can-pick-up)
-10. [Give, take and check items in your Yarn script](#10-give-take-and-check-items-in-your-yarn-script)
-11. [Lock an object until the player has an item](#11-lock-an-object-until-the-player-has-an-item)
-12. [Make a fetch quest](#12-make-a-fetch-quest)
-13. [Make an animation and play it](#13-make-an-animation-and-play-it)
-14. [Toggle between animations (a door)](#14-toggle-between-animations-a-door)
-15. [Freeze the player](#15-freeze-the-player)
-16. [Speech bubbles](#16-speech-bubbles)
-17. [Let an NPC walk](#17-let-an-npc-walk)
-18. [Show the way with arrows](#18-show-the-way-with-arrows)
-19. [Show a UI screen (a letter)](#19-show-a-ui-screen-a-letter)
-20. [Start a UnityEvent (a particle effect)](#20-start-a-unityevent-a-particle-effect)
-21. [Play an FMOD event](#21-play-an-fmod-event)
-22. [A code lock that continues the dialogue](#22-a-code-lock-that-continues-the-dialogue)
-23. [Go to another scene](#23-go-to-another-scene)
+1. [Set up your scene](#1-set-up-your-scene)
+2. [Make an object usable with E](#2-make-an-object-usable-with-e)
+3. [Add a spawn point](#3-add-a-spawn-point)
+4. [Start a dialogue when the game starts](#4-start-a-dialogue-when-the-game-starts)
+5. [Start a dialogue from an object](#5-start-a-dialogue-from-an-object)
+6. [Play a sound](#6-play-a-sound)
+7. [Use variables in your Yarn script](#7-use-variables-in-your-yarn-script)
+8. [Change a variable from an object](#8-change-a-variable-from-an-object)
+9. [Show a variable on screen](#9-show-a-variable-on-screen)
+10. [Make an item the player can pick up](#10-make-an-item-the-player-can-pick-up)
+11. [Give, take and check items in your Yarn script](#11-give-take-and-check-items-in-your-yarn-script)
+12. [Lock an object until the player has an item](#12-lock-an-object-until-the-player-has-an-item)
+13. [Make a fetch quest](#13-make-a-fetch-quest)
+14. [Make an animation and play it](#14-make-an-animation-and-play-it)
+15. [Toggle between animations (a door)](#15-toggle-between-animations-a-door)
+16. [Freeze the player](#16-freeze-the-player)
+17. [Speech bubbles](#17-speech-bubbles)
+18. [Let an NPC walk](#18-let-an-npc-walk)
+19. [Show the way with arrows](#19-show-the-way-with-arrows)
+20. [Show a UI screen (a letter)](#20-show-a-ui-screen-a-letter)
+21. [Start a UnityEvent (a particle effect)](#21-start-a-unityevent-a-particle-effect)
+22. [Play an FMOD event](#22-play-an-fmod-event)
+23. [A code lock that continues the dialogue](#23-a-code-lock-that-continues-the-dialogue)
+24. [Go to another scene](#24-go-to-another-scene)
 
-## 1. Make an object usable with E
+## 1. Set up your scene
+
+In this tutorial you make your own scene. **This scene is the basis for all the other tutorials**, so do this one first.
+
+1. Open the menu *TheOneFramework > Setup*. (No TheOneFramework menu? Then install the framework first, as the manual describes.)
+2. Under **4. Make your own scene**, type a name, for example `MyScene`. Click **Create scene**.
+
+![The Setup window with a scene name and Create scene](images/tutorials/s01a.png)
+
+3. Your new scene opens. You find it in the Project window in the folder **Assets/Scenes**. The Hierarchy already has everything the game needs: the player, the camera, the ground, a spawn point and an empty object **Interactables**.
+
+![The new scene in the Hierarchy and in the folder Assets/Scenes](images/tutorials/s01b.png)
+
+4. Press **Play**. Walk with **WASD** and look around with the mouse. The first line of the dialogue appears. Press **Play** again to stop.
+
+![The new scene in the game, with the first line of dialogue](images/tutorials/s01c.png)
+
+5. Save the scene with **Ctrl+S** (Mac: **Cmd+S**).
+
+Use this scene for all the other tutorials. Tip: put the objects you make under **Interactables**, so your Hierarchy stays tidy.
+
+## 2. Make an object usable with E
+
+*Start with your scene from tutorial 1.*
 
 A ProximityTrigger shows an **E** above an object when the player is close. When the player holds E, the object is activated.
 
@@ -53,9 +77,11 @@ A ProximityTrigger shows an **E** above an object when the player is close. When
 
 ![The E above an object in the game](images/tutorials/t01c.png)
 
-In the next tutorials you use other components in the same way, for example a **DialogueTrigger** (tutorial 4) or a **PlaySound** (tutorial 5).
+In the next tutorials you use other components in the same way, for example a **DialogueTrigger** (tutorial 5) or a **PlaySound** (tutorial 6).
 
-## 2. Add a spawn point
+## 3. Add a spawn point
+
+*Start with your scene from tutorial 1.*
 
 A SpawnPoint is where the player starts. When the player walks over a spawn point, it is also the place where the player comes back after falling.
 
@@ -68,7 +94,9 @@ A SpawnPoint is where the player starts. When the player walks over a spawn poin
 
 ![Start Here on the SpawnPoint](images/tutorials/t02b.png)
 
-## 3. Start a dialogue when the game starts
+## 4. Start a dialogue when the game starts
+
+*Start with your scene from tutorial 1.*
 
 When the game starts, the framework plays the Yarn node called **Start**.
 
@@ -91,7 +119,9 @@ To change this, open **Framework** in the Hierarchy and select **Dialogue System
 
 ![Start Automatically and Start Node on the Dialogue System](images/tutorials/t03b.png)
 
-## 4. Start a dialogue from an object
+## 5. Start a dialogue from an object
+
+*Start with your scene from tutorial 1.*
 
 A DialogueTrigger starts a Yarn node when the object is activated. Use it for an NPC that talks, or a sign the player can read.
 
@@ -109,13 +139,15 @@ Shopkeeper: Welcome to my shop!
 
 ![The DialogueTrigger with Node Name](images/tutorials/t04a.png)
 
-4. Add a **ProximityTrigger** (tutorial 1). You can also check **Activate On Touch**: then the dialogue starts when the player walks into the object.
+4. Add a **ProximityTrigger** (tutorial 2). You can also check **Activate On Touch**: then the dialogue starts when the player walks into the object.
 5. Check **Can Repeat** if the player may talk more than once.
 6. Press **Play** and hold **E** near the object.
 
 ![The dialogue in the game](images/tutorials/t04b.png)
 
-## 5. Play a sound
+## 6. Play a sound
+
+*Start with your scene from tutorial 1.*
 
 A PlaySound plays a sound when the object is activated.
 
@@ -125,10 +157,12 @@ A PlaySound plays a sound when the object is activated.
 
 ![Drag the sound onto Audio Clip](images/tutorials/t05a.png)
 
-4. Add a **ProximityTrigger** (tutorial 1), or check **Activate On Touch**.
+4. Add a **ProximityTrigger** (tutorial 2), or check **Activate On Touch**.
 5. Press **Play** and activate the object.
 
-## 6. Use variables in your Yarn script
+## 7. Use variables in your Yarn script
+
+*Start with your scene from tutorial 1.*
 
 A variable remembers something, for example whether the player has met the mayor. A variable name starts with `$`.
 
@@ -158,9 +192,11 @@ title: Mayor
 ===
 ```
 
-4. Start the node `Mayor` from an object (tutorial 4) and check **Can Repeat**. Talk to it twice.
+4. Start the node `Mayor` from an object (tutorial 5) and check **Can Repeat**. Talk to it twice.
 
-## 7. Change a variable from an object
+## 8. Change a variable from an object
+
+*Start with your scene from tutorial 1.*
 
 A VariableSetter changes a number variable when the object is activated. For example: a coin that adds 1 to `$coins`.
 
@@ -171,9 +207,11 @@ A VariableSetter changes a number variable when the object is activated. For exa
 ![The VariableSetter in the Inspector](images/tutorials/t07a.png)
 
 4. Check **Activate On Touch**, or add a **ProximityTrigger**.
-5. To see the variable change, show it on screen (tutorial 8).
+5. To see the variable change, show it on screen (tutorial 9).
 
-## 8. Show a variable on screen
+## 9. Show a variable on screen
+
+*Start with your scene from tutorial 1.*
 
 A YarnVariableText shows the value of a Yarn variable in a text on the screen.
 
@@ -192,7 +230,9 @@ A YarnVariableText shows the value of a Yarn variable in a text on the screen.
 
 ![The text on screen in the game](images/tutorials/t08c.png)
 
-## 9. Make an item the player can pick up
+## 10. Make an item the player can pick up
+
+*Start with your scene from tutorial 1.*
 
 The player keeps items in the inventory. Press **Tab** in the game to see it.
 
@@ -218,9 +258,11 @@ The player keeps items in the inventory. Press **Tab** in the game to see it.
 
 ![The inventory in the game](images/tutorials/t09d.png)
 
-## 10. Give, take and check items in your Yarn script
+## 11. Give, take and check items in your Yarn script
 
-Your Yarn script can give items to the player, take them away and check if the player has them. Make the item first (tutorial 9).
+*Start with your scene from tutorial 1.*
+
+Your Yarn script can give items to the player, take them away and check if the player has them. Make the item first (tutorial 10).
 
 1. Give an item:
 
@@ -246,11 +288,13 @@ Your Yarn script can give items to the player, take them away and check if the p
 
 The name between the quotes must be the same as the name of the item.
 
-## 11. Lock an object until the player has an item
+## 12. Lock an object until the player has an item
+
+*Start with your scene from tutorial 1.*
 
 A UseInventoryItem locks an object until the player has a certain item. For example: a door that only opens with a key.
 
-1. Make the key (tutorial 9) and a door that opens with an animation (tutorial 13).
+1. Make the key (tutorial 10) and a door that opens with an animation (tutorial 14).
 2. Select the door. Click **Add Component**, type `UseInventoryItem` and press Enter.
 3. Drag the key onto **Item**.
 
@@ -259,17 +303,19 @@ A UseInventoryItem locks an object until the player has a certain item. For exam
 4. **Remove Item** is checked: the key is gone after use. Uncheck it if the player should keep the key.
 5. Press **Play**. The door only opens when the player has the key.
 
-## 12. Make a fetch quest
+## 13. Make a fetch quest
 
-In a fetch quest, an NPC asks the player to find something. This tutorial uses tutorials 4, 6, 8 and 9 together.
+*Start with your scene from tutorial 1.*
 
-1. Make an item called `item`, and put it somewhere in the scene so the player can pick it up (tutorial 9).
+In a fetch quest, an NPC asks the player to find something. This tutorial uses tutorials 5, 7, 9 and 10 together.
+
+1. Make an item called `item`, and put it somewhere in the scene so the player can pick it up (tutorial 10).
 2. Drag the NPC from `Assets/TheOneFramework/Examples/Prefabs` into the scene.
 3. Add a **DialogueTrigger** to the NPC with **Node Name** `QuestGiver`. Check **Can Repeat**. Add a **ProximityTrigger**.
 
 ![The NPC with a DialogueTrigger and a ProximityTrigger](images/tutorials/t12a.png)
 
-4. Make a text on screen that says `Quest: {$quest}` (tutorial 8).
+4. Make a text on screen that says `Quest: {$quest}` (tutorial 9).
 5. Write this in **MyStory.yarn**:
 
 ```
@@ -300,7 +346,9 @@ title: QuestGiver
 
 ![The quest in the game](images/tutorials/t12b.png)
 
-## 13. Make an animation and play it
+## 14. Make an animation and play it
+
+*Start with your scene from tutorial 1.*
 
 A SimpleAnimationTrigger plays an animation once when the object is activated. For example: a gate that goes up.
 
@@ -324,11 +372,13 @@ A SimpleAnimationTrigger plays an animation once when the object is activated. F
 
 7. Press **Play** and hold **E** near the object.
 
-## 14. Toggle between animations (a door)
+## 15. Toggle between animations (a door)
+
+*Start with your scene from tutorial 1.*
 
 An AnimationToggle plays the next animation each time the object is activated. For example: a door that opens, then closes, then opens again.
 
-1. Make two animations on the door, `Open` and `Close` (tutorial 13). Uncheck **Loop Time** on both.
+1. Make two animations on the door, `Open` and `Close` (tutorial 14). Uncheck **Loop Time** on both.
 2. Open the Animator window: *Window > Animation > Animator*.
 3. Right-click in the empty space and choose *Create State > Empty*. Right-click the new state and choose **Set as Layer Default State**. It turns orange.
 
@@ -342,7 +392,9 @@ An AnimationToggle plays the next animation each time the object is activated. F
 6. Add a **ProximityTrigger** and check **Can Repeat**.
 7. Press **Play** and open and close the door.
 
-## 15. Freeze the player
+## 16. Freeze the player
+
+*Start with your scene from tutorial 1.*
 
 You can stop the player from moving, for example while an NPC tells something important.
 
@@ -358,7 +410,9 @@ Mayor: The bridge is broken.
 
 While the dialogue shows choices, the player is frozen by itself.
 
-## 16. Speech bubbles
+## 17. Speech bubbles
+
+*Start with your scene from tutorial 1.*
 
 A speech bubble shows text above an object, while the player can keep walking.
 
@@ -374,7 +428,9 @@ A speech bubble shows text above an object, while the player can keep walking.
 
 Is the bubble too low? Add a number for the height: `<<say "NPC" "Hello!" 2>>`.
 
-## 17. Let an NPC walk
+## 18. Let an NPC walk
+
+*Start with your scene from tutorial 1.*
 
 An NPC can walk to another object. First, Unity needs to know where characters can walk. This is called the NavMesh.
 
@@ -395,11 +451,13 @@ An NPC can walk to another object. First, Unity needs to know where characters c
 
 ![The NPC walking in the game](images/tutorials/t17b.png)
 
-## 18. Show the way with arrows
+## 19. Show the way with arrows
+
+*Start with your scene from tutorial 1.*
 
 Arrows can show the player where to go.
 
-1. Bake the NavMesh first (tutorial 17, steps 1 and 2).
+1. Bake the NavMesh first (tutorial 18, steps 1 and 2).
 2. Write `show_path` with the name of the object the player should go to:
 
 ```
@@ -410,7 +468,9 @@ Arrows can show the player where to go.
 
 ![Arrows showing the way](images/tutorials/t18a.png)
 
-## 19. Show a UI screen (a letter)
+## 20. Show a UI screen (a letter)
+
+*Start with your scene from tutorial 1.*
 
 A ShowMenu shows a screen, such as a letter or a map. The player stands still until the screen is closed.
 
@@ -441,7 +501,9 @@ You can also use the ready-made letter: drag `Assets/TheOneFramework/Examples/Pr
 
 ![The letter in the game](images/tutorials/t19e.png)
 
-## 20. Start a UnityEvent (a particle effect)
+## 21. Start a UnityEvent (a particle effect)
+
+*Start with your scene from tutorial 1.*
 
 A UnityEventTrigger can start almost anything in Unity. In this tutorial it starts a particle effect.
 
@@ -463,7 +525,9 @@ A UnityEventTrigger can start almost anything in Unity. In this tutorial it star
 
 ![The particle effect in the game](images/tutorials/t20c.png)
 
-## 21. Play an FMOD event
+## 22. Play an FMOD event
+
+*Start with your scene from tutorial 1.*
 
 If you use FMOD, a PlaySound can play an FMOD event instead of a sound file.
 
@@ -471,10 +535,12 @@ If you use FMOD, a PlaySound can play an FMOD event instead of a sound file.
 2. In FMOD Studio, make a project and save it in a folder `FMOD` next to your `Assets` folder. Make an event, put a sound on it, and choose *File > Build*.
 3. In Unity, choose *Assets > Import Package > Custom Package* and select FMOD for Unity.
 4. Follow the FMOD setup wizard. Select your FMOD Studio project. Do **not** let it disable Unity's built-in audio.
-5. Select an object with a **PlaySound** (tutorial 5). Click the search icon next to **Fmod Event** and pick your event.
+5. Select an object with a **PlaySound** (tutorial 6). Click the search icon next to **Fmod Event** and pick your event.
 6. Press **Play** and activate the object.
 
-## 22. A code lock that continues the dialogue
+## 23. A code lock that continues the dialogue
+
+*Start with your scene from tutorial 1.*
 
 A CodeLock is a keypad. The player types a code, and the dialogue continues with a different node for a right or a wrong code.
 
@@ -502,7 +568,9 @@ That is not the right code.
 
 ![The code lock in the game](images/tutorials/t22b.png)
 
-## 23. Go to another scene
+## 24. Go to another scene
+
+*Start with your scene from tutorial 1.*
 
 A LoadScene takes the player to another scene. The inventory and the Yarn variables stay the same.
 
@@ -519,4 +587,4 @@ A LoadScene takes the player to another scene. The inventory and the Yarn variab
 
 6. Press **Play** and walk into the cube.
 
-In the new scene, the dialogue does not start by itself. Use a **DialogueTrigger** with **Activate On Start** (tutorial 4).
+In the new scene, the dialogue does not start by itself. Use a **DialogueTrigger** with **Activate On Start** (tutorial 5).
