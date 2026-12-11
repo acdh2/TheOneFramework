@@ -35,8 +35,11 @@ These tutorials show step by step how to use the framework. The red boxes and ar
 
 In this tutorial you make your own scene. **This scene is the basis for all the other tutorials**, so do this one first.
 
-1. Open the menu *TheOneFramework > Setup*. (No TheOneFramework menu? Then install the framework first, as the manual describes.)
-2. Under **4. Make your own scene**, type a name, for example `MyScene`. Click **Create scene**.
+1. In the menu bar at the top of the screen, click **TheOneFramework** and choose **Setup**. (No TheOneFramework menu? Then install the framework first, as the manual describes.)
+
+![The menu TheOneFramework > Setup](images/tutorials/m00.png)
+
+2. The Setup window opens. Under **4. Make your own scene**, type a name, for example `MyScene`. Click **Create scene**.
 
 ![The Setup window with a scene name and Create scene](images/tutorials/s01a.png)
 
