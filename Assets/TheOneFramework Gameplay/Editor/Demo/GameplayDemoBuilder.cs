@@ -401,8 +401,16 @@ namespace TheOneFramework.Gameplay.EditorTools
             CreateDialogue();
 
             string path = ScenesFolder + "/" + sceneName + ".unity";
-            AssetDatabase.DeleteAsset(path);
-            AssetDatabase.CopyAsset(TemplateScene, path);
+            if (File.Exists(path))
+            {
+                // Overwrite the file but keep its .meta, so the scene keeps its GUID (Build Settings, links).
+                File.Copy(TemplateScene, path, true);
+                AssetDatabase.ImportAsset(path, ImportAssetOptions.ForceUpdate);
+            }
+            else
+            {
+                AssetDatabase.CopyAsset(TemplateScene, path);
+            }
             Scene scene = EditorSceneManager.OpenScene(path);
 
             // Our own dialogue: a short introduction for each demo.
@@ -460,8 +468,18 @@ namespace TheOneFramework.Gameplay.EditorTools
                 surface.useGeometry = UnityEngine.AI.NavMeshCollectGeometry.PhysicsColliders;
                 surface.BuildNavMesh();
                 string navPath = ScenesFolder + "/" + sceneName + " NavMesh.asset";
-                AssetDatabase.DeleteAsset(navPath);
-                AssetDatabase.CreateAsset(surface.navMeshData, navPath);
+                UnityEngine.AI.NavMeshData existing = AssetDatabase.LoadAssetAtPath<UnityEngine.AI.NavMeshData>(navPath);
+                if (existing)
+                {
+                    // Keep the asset (and its GUID): copy the new NavMesh into it.
+                    EditorUtility.CopySerialized(surface.navMeshData, existing);
+                    surface.navMeshData = existing;
+                    EditorUtility.SetDirty(existing);
+                }
+                else
+                {
+                    AssetDatabase.CreateAsset(surface.navMeshData, navPath);
+                }
             }
 
             Scene scene = SceneManager.GetActiveScene();

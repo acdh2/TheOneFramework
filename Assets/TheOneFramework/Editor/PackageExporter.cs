@@ -14,6 +14,7 @@ namespace TheOneFramework.Editor
     {
         private const string FrameworkFolder = "Assets/TheOneFramework";
         private const string StarterAssetsFolder = "Assets/StarterAssets";
+        private const string GameplayFolder = "Assets/TheOneFramework Gameplay";
         private const string OutputFolder = "Builds";
 
         // Keep this the same as SetupWindow.Version.
@@ -38,16 +39,42 @@ namespace TheOneFramework.Editor
             Debug.Log($"Exported TheOneFramework to {path}");
         }
 
-        // Shows a warning for assets that the framework uses, but that are not in the package.
-        private static void WarnAboutOutsideDependencies(List<string> folders)
+        /// <summary>
+        /// Exports the Gameplay add-on as a second package. It needs the framework package (and its Starter Assets),
+        /// so those are not in it.
+        /// </summary>
+        [MenuItem("TheOneFramework/Advanced/Export Gameplay Package", priority = 301)]
+        public static void ExportGameplay()
         {
+            if (!AssetDatabase.IsValidFolder(GameplayFolder))
+            {
+                Debug.LogError("There is no TheOneFramework Gameplay folder in this project.");
+                return;
+            }
+
+            List<string> folders = new List<string> { GameplayFolder };
+            List<string> alsoAllowed = new List<string> { GameplayFolder, FrameworkFolder, StarterAssetsFolder, "Assets/TextMesh Pro" };
+            WarnAboutOutsideDependencies(folders, alsoAllowed);
+
+            Directory.CreateDirectory(OutputFolder);
+            string path = $"{OutputFolder}/TheOneFramework-Gameplay-{Version}.unitypackage";
+
+            UnityEditor.AssetPackage.Package.Export(new UnityEditor.AssetPackage.ExportPackageParameters(folders.ToArray(), path, null, ExportPackageOptions.Recurse));
+            EditorUtility.RevealInFinder(path);
+            Debug.Log($"Exported TheOneFramework Gameplay to {path}");
+        }
+
+        // Shows a warning for assets that the framework uses, but that are not in the package.
+        private static void WarnAboutOutsideDependencies(List<string> folders, List<string> allowed = null)
+        {
+            allowed = allowed ?? folders;
             string[] assetsInPackage = AssetDatabase.FindAssets("", folders.ToArray())
                 .Select(AssetDatabase.GUIDToAssetPath)
                 .ToArray();
 
             IEnumerable<string> outsideDependencies = AssetDatabase.GetDependencies(assetsInPackage, true)
                 .Where(path => path.StartsWith("Assets/"))
-                .Where(path => !folders.Any(folder => path.StartsWith(folder + "/")))
+                .Where(path => !allowed.Any(folder => path.StartsWith(folder + "/")))
                 .Distinct();
 
             foreach (string dependency in outsideDependencies)

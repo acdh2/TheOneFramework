@@ -277,8 +277,16 @@ namespace TheOneFramework.Gameplay.EditorTools
                 PrefabUtility.RecordPrefabInstancePropertyModifications(animator);
             }
 
-            // One place to switch mechanics on and off
-            GetOrAdd<PlayerAbilities>(go);
+            // One place to switch mechanics on and off, right at the top of the Inspector
+            bool newAbilities = !go.GetComponent<PlayerAbilities>();
+            var abilities = GetOrAdd<PlayerAbilities>(go);
+            if (newAbilities)
+            {
+                for (int i = 0; i < 40; i++)
+                {
+                    if (!UnityEditorInternal.ComponentUtility.MoveComponentUp(abilities)) break;
+                }
+            }
         }
 
         static T GetOrAdd<T>(GameObject go) where T : Component

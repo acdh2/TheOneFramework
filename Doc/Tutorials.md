@@ -30,6 +30,11 @@ These tutorials show step by step how to use the framework. The red boxes and ar
 22. [Play an FMOD event](#22-play-an-fmod-event)
 23. [A code lock that continues the dialogue](#23-a-code-lock-that-continues-the-dialogue)
 24. [Go to another scene](#24-go-to-another-scene)
+25. [Add gameplay to your player](#25-add-gameplay-to-your-player)
+26. [Make lava and checkpoints](#26-make-lava-and-checkpoints)
+27. [A wall to climb and a wall to run along](#27-a-wall-to-climb-and-a-wall-to-run-along)
+28. [Add a guard](#28-add-a-guard)
+29. [Zombies and a sword](#29-zombies-and-a-sword)
 
 ## 1. Set up your scene
 
@@ -591,3 +596,72 @@ A LoadScene takes the player to another scene. The inventory and the Yarn variab
 6. Press **Play** and walk into the cube.
 
 In the new scene, the dialogue does not start by itself. Use a **DialogueTrigger** with **Activate On Start** (tutorial 5).
+
+## 25. Add gameplay to your player
+
+*Start with your scene from tutorial 1. You also need the Gameplay add-on: import TheOneFramework-Gameplay-2.0.0.unitypackage, the same way you imported the framework.*
+
+The Gameplay add-on gives your player health and extra moves: crouching, crawling, climbing, wall running and fighting.
+
+1. In the menu bar, click **TheOneFramework** > **Gameplay** > **Set Up Player**.
+
+![The menu TheOneFramework > Gameplay > Set Up Player](images/tutorials/g25a.png)
+
+2. Select **PlayerArmature** in the Hierarchy. At the top of the Inspector you now see **Player Abilities**.
+
+![Player Abilities in the Inspector](images/tutorials/g25b.png)
+
+3. Uncheck the mechanics you don't want in your game. For example: uncheck **Combat** if there is no fighting.
+4. Press **Play** and try the moves: **Ctrl** to crouch, **V** to roll, **Space** twice for a double jump.
+
+Want to see everything first? Open the demo scenes in **TheOneFramework Gameplay/Demos/Scenes**.
+
+## 26. Make lava and checkpoints
+
+*Start with your scene from tutorial 1, with gameplay added (tutorial 25).*
+
+1. Make a cube (*GameObject > 3D Object > Cube*) and name it `Lava`. Make it flat and wide: **Scale** X `20`, Y `0.1`, Z `20`.
+2. Click **Add Component**, type `KillZone` and press Enter.
+3. Press **Play** and walk onto the lava: you go back to the start.
+4. Drag `TheOneFramework/Prefabs/SpawnPoint` into the scene, after a hard part of your level. Click **Add Component**, type `Checkpoint` and press Enter.
+5. Press **Play**. Walk over the checkpoint, then into the lava: you come back at the checkpoint.
+
+## 27. A wall to climb and a wall to run along
+
+*Start with your scene from tutorial 1, with gameplay added (tutorial 25).*
+
+1. Make a cube and set **Scale** Y to `3`: a wall. Click **Add Component**, type `Climbable` and press Enter. The top edge gets a yellow strip.
+2. Press **Play**, jump at the wall and keep pressing forward: you grab the edge. Press **Space** to climb up.
+3. Make another cube with **Scale** X `0.5`, Y `5`, Z `12`: a long wall. Click **Add Component**, type `WallRunSurface` and press Enter. The wall turns blue.
+4. Press **Play**. Run towards the wall at an angle, jump, and keep pressing **W**: you run along the wall. Press **Space** to jump off.
+
+![The Parkour demo: a yellow wall to climb and a blue wall to run along](images/tutorials/g27.png)
+
+The Parkour demo has every move in one course.
+
+## 28. Add a guard
+
+*Start with your scene from tutorial 1, with gameplay added (tutorial 25).*
+
+1. Open the demo scene **Stealth Library**. In the Hierarchy, open **Interactables > Level** and select **Librarian**. Copy it with **Ctrl+C** (Mac: **Cmd+C**).
+2. Open your own scene, select **Interactables** and paste with **Ctrl+V** (Mac: **Cmd+V**).
+3. Make two empty objects (*GameObject > Create Empty*) and name them `Patrol A` and `Patrol B`. Put them where the guard should walk.
+4. Select the guard. On **Guard AI**, drag `Patrol A` and `Patrol B` into **Patrol Points**.
+5. Press **Play**. The guard walks between the points; the cone on the floor shows what it sees. Crouch (**Ctrl**) behind its back to sneak past.
+
+![The Stealth Library demo with its librarian](images/tutorials/g28.png)
+
+If the guard catches you, you go back to the last checkpoint.
+
+## 29. Zombies and a sword
+
+*Start with your scene from tutorial 1, with gameplay added (tutorial 25).*
+
+1. Open the demo scene **Zombie Arena**. Copy a **Zombie** and the **Sword** into your scene, like the guard in tutorial 28.
+2. Zombies walk around walls with a NavMesh. Bake it on the Terrain (tutorial 18, steps 1 and 2).
+3. Select **PlayerArmature**. On **Player Abilities**, uncheck **Combat**: the player first has to find the sword.
+4. Press **Play**. Hold **E** at the sword to pick it up. Click the left mouse button to attack.
+
+![The Zombie Arena demo](images/tutorials/g29.png)
+
+In the Zombie Arena, a **GroupDefeatedEvent** opens the gate when all zombies are down.

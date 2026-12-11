@@ -488,6 +488,96 @@ Commands go on their own line between `<< >>`; functions are used inside `<<if>>
 
 Yarn Spinner's own commands, such as `<<wait 2>>`, `<<jump Node>>` and `<<stop>>`, work as well: https://docs.yarnspinner.dev
 
+## Gameplay add-on
+
+**TheOneFramework Gameplay** is a second package for games with more gameplay and level design: parkour, stealth and combat. It needs TheOneFramework: install the framework first, then import `TheOneFramework-Gameplay-2.0.0.unitypackage` (same release on GitHub).
+
+It is based on GameplayKit by Mark Boerrigter. The animations are the Universal Animation Library 1 and 2 by Quaternius (CC0).
+
+### Try the demos
+
+Open one of the scenes in `TheOneFramework Gameplay/Demos/Scenes` and press Play:
+
+| Demo | What you try |
+|---|---|
+| Parkour | Jump, double jump, moving and crumbling platforms, a jump pad, climbing a ledge, a wall run, a ladder, a vault and a roll. Don't touch the lava. |
+| Stealth Library | Sneak past two librarians. Crouch, crawl under the tables (nobody sees you there) and throw rocks to distract them. |
+| Zombie Arena | Pick up the sword (hold E), defeat the zombies, and the gate opens. |
+
+### Controls
+
+| Key | What it does |
+|---|---|
+| WASD, mouse, Space | Walk, look, jump (press Space again in the air for a double jump) |
+| Shift | Sprint |
+| Ctrl or C (hold) | Crouch. Crouch towards a gap that is too low and you crawl through it. |
+| V or Left Alt | Roll (in the air: dash) |
+| Left mouse or J | Attack |
+| Q | Throw a rock |
+| E (hold) | Use an object, like in the framework |
+
+### Add gameplay to your own scene
+
+1. Make a scene with *TheOneFramework > Setup > Create scene*.
+2. Choose *TheOneFramework > Gameplay > Set Up Player*. The player gets health, the new moves and the animations.
+3. Select **PlayerArmature**. On **Player Abilities**, check the mechanics you want.
+
+| Player Abilities | What it does |
+|---|---|
+| Health | The player has health and can die. Off: deadly things (lava, a guard catching you) just send the player back to the last SpawnPoint. |
+| Crouch | Hold Ctrl or C: slower, quiet, harder to see. |
+| Crawl | Crouch towards a gap that is too low to crouch through (under a table). Guards can't see you there. |
+| Double Jump | Jump once more in the air. |
+| Dodge Roll | Roll with V, dash in the air. |
+| Climbing | Grab and climb ledges with a **Climbable** component (yellow), and climb **Ladders**. |
+| Wall Run | Run along walls with a **WallRunSurface** component (blue). Press Space to jump off. |
+| Combat | Attack with the left mouse button. Turn it off if the player first has to find a weapon. |
+| Throwing | Throw rocks with Q. |
+
+Everything else is always on. Whether the player meets it is up to your level: a ledge can only be climbed if you make it Climbable.
+
+The player respawns at the last **SpawnPoint** it touched, just like after a fall. Put a **Checkpoint** component on a SpawnPoint to give it a pad that turns green and a "Checkpoint reached" message.
+
+### Building blocks
+
+Add these components to objects in your level. Most need a collider; *trigger* means: check **Is Trigger** on the collider.
+
+| Component | What it does |
+|---|---|
+| Climbable | The player can grab the top edge and climb up, or vault over it if it's low. Gets a yellow strip. |
+| WallRunSurface | The player can run along this wall. Gets a blue colour. |
+| Ladder | A ladder. Put it at the foot of the ladder, add a trigger collider around it. |
+| MovingPlatform | Moves between points. The player rides along. Call **Activate** from a UnityEvent to start it later (a gate, a lift). |
+| CrumblingPlatform | Falls a moment after the player steps on it, and comes back. |
+| JumpPad | Launches the player up (trigger). |
+| DamageZone | Hurts the player while touching it: spikes, fire, a saw (trigger). |
+| KillZone | Lava or a pit: the player dies (or goes back to the SpawnPoint if Health is off). |
+| HidingSpot | Bushes or a locker: the player is hidden inside (trigger). |
+| GuardAI + VisionCone | A guard that patrols between points, sees and hears the player, and chases them. |
+| MeleeEnemy | An enemy that comes for the player and attacks. With a **NavMeshAgent** and a baked NavMesh it walks around walls. |
+| Health | Health for enemies and breakable objects. |
+| SwordPickup | A weapon to pick up (hold E or Activate On Touch). Turns on Combat and puts the weapon in the player's hand. |
+| HealthPickup / AmmoPickup | Gives health or ammo when touched (trigger). |
+| GroupDefeatedEvent | Runs a UnityEvent when all enemies in its list are defeated, for example to open a gate. |
+| GoalZone | The end of the level: shows a message (trigger). |
+| CharacterAnimator | Plays walk, attack, hit and death animations on an enemy. |
+
+The easiest way to make an enemy is to copy one from a demo scene.
+
+### Yarn commands of the add-on
+
+| Command | What it does | Example |
+|---|---|---|
+| `damage_player amount` | Hurts the player. | `<<damage_player 1>>` |
+| `heal_player amount` | Heals the player. | `<<heal_player 2>>` |
+| `player_health()` | The player's health (a function). | `<<if player_health() < 2>>` |
+| `objective text` | Shows the current objective. | `<<objective "Find the key">>` |
+| `guards_calm seconds` | Guards ignore the player for a while. | `<<guards_calm 10>>` |
+| `guards_alert` | Every guard comes to look where the player is. | `<<guards_alert>>` |
+| `level_complete text` | Shows the level complete screen. | `<<level_complete "Well done!">>` |
+
+Guards stand still while a dialogue is running.
+
 ## Settings and menu
 
 All settings are in one file, opened with *TheOneFramework > Settings*.
@@ -557,6 +647,8 @@ A version 1 project is easiest to move by starting a new project with version 2 
 | "There is no player in this scene" | Give your player the tag **Player** and a **CharacterController**. |
 | The dialogue doesn't start | Is a Yarn Project set on **Framework > Dialogue System**, with **Auto Start** checked and a node called **Start**? In later scenes, use a DialogueTrigger with **Activate On Start**. |
 | The game freezes when Unity is not the active window | That is Unity pausing in the background; click the Unity window. |
+| Gameplay: the player can't climb or wall run there | Only objects with **Climbable** (yellow) can be climbed and only walls with **WallRunSurface** (blue) can be run along. Check **Climbing** and **Wall Run** on Player Abilities. |
+| Gameplay: enemies walk into walls | Add a **NavMeshAgent** to the enemy and a **NavMeshSurface** to the level, then click **Bake**. |
 
 Questions? Join the [Discord server](https://discord.gg/DFnnuuHQ2P): you'll find a lot of information there, and people who can help.
 
