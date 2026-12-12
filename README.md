@@ -13,6 +13,7 @@ TheOneFramework is a collection of components (scripts), a scene setup and the d
 - Switch scenes with `<<load_scene "Forest">>`; the inventory and every Yarn variable come along automatically.
 - Use Unity's Starter Assets player, or your own: the framework finds the player when the game starts and adds what it needs.
 - Play sounds with Unity audio or FMOD, and switch between them with one setting.
+- Share your game as a web game with one click: *TheOneFramework > Build for Web* makes a zip you can upload to itch.io.
 - Add more gameplay with the **Gameplay add-on**: parkour (wall run, climbing, ladders), stealth (guards, crouching, crawling) and combat (health, a sword, zombies), with three demo levels. Download **TheOneFramework-Gameplay-2.1.0.unitypackage** from the same release and import it after the framework. See [Gameplay add-on](Doc/Manual.md#gameplay-add-on) in the manual.
 
 ## Get started
@@ -39,7 +40,7 @@ The manual covers installation, step-by-step guides for every component, switchi
 
 This repository is a complete Unity project: open it in Unity 6000.7 to work on the framework itself. The framework lives in `Assets/TheOneFramework`, the Gameplay add-on in `Assets/TheOneFramework Gameplay`; `Assets/StarterAssets` is Unity's Starter Assets Third Person Controller, included so the package works out of the box.
 
-To make a new package: *TheOneFramework > Advanced > Export Unity Package*, then attach the file from `Builds/` to a new release. To build the demo for the web (for example for itch.io): *TheOneFramework > Advanced > Build Web Demo*; the result is in `Builds/WebDemo`.
+To make a new package: *TheOneFramework > Advanced > Export Unity Package*, then attach the file from `Builds/` to a new release. To build the demo for the web (for example for itch.io): *TheOneFramework > Advanced > Build Web Demo*; the result is in `Builds/Web`. Students build their own game the same way with *TheOneFramework > Build for Web*.
 
 ## Questions and bugs
 

@@ -105,3 +105,6 @@ fmod_editor.log
 # Quaternius source files (only used to extract the animation clips)
 /Assets/_UALSource/
 /Assets/_UALSource.meta
+
+# Burst output of a web build
+/Data/

@@ -35,6 +35,7 @@ These tutorials show step by step how to use the framework. The red boxes and ar
 27. [A wall to climb and a wall to run along](#27-a-wall-to-climb-and-a-wall-to-run-along)
 28. [Add a guard](#28-add-a-guard)
 29. [Zombies and a sword](#29-zombies-and-a-sword)
+30. [Share your game on the web](#30-share-your-game-on-the-web)
 
 ## 1. Set up your scene
 
@@ -669,3 +670,14 @@ Want it scary? Copy **Tension Audio** from the same demo too: dark music and a h
 Zombies come to every noise. Press **Q** to throw a rock and lure them away from you.
 
 In the Zombie Arena, a **GroupDefeatedEvent** opens the gate when all zombies are down.
+
+## 30. Share your game on the web
+
+*Start with your own game: open the scene where your game starts.*
+
+1. Choose *TheOneFramework > Build for Web*. If Unity says **Web Build Support** is not installed: open Unity Hub, go to **Installs**, click the gear next to your Unity version, choose **Add modules**, tick **Web Build Support** and click **Install**. Then choose *Build for Web* again.
+2. Wait a few minutes. When it's done, your game opens in your browser. Try it out.
+3. A Finder (Mac) or Explorer (Windows) window shows a zip in the folder `Builds/Web`. That zip is your web game.
+4. Go to itch.io, log in and choose **Upload new project**. Set **Kind of project** to **HTML**, upload the zip and tick **This file will be played in the browser**. Click **Save**.
+
+Your game is now playable in the browser for anyone with the link. The name of the game is the **Product Name** in *Edit > Project Settings > Player*.

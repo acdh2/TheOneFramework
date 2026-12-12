@@ -219,7 +219,7 @@ namespace TheOneFramework.Gameplay.EditorTools
                 var so = new SerializedObject(mb);
                 SetFloat(so, "JumpTimeout", 0.05f);
                 SetFloat(so, "Gravity", -20f);
-                SetFloat(so, "JumpHeight", 1.4f);
+                SetFloat(so, "JumpHeight", 1.6f);
                 SetFloat(so, "SpeedChangeRate", 15f);
                 SetFloat(so, "RotationSmoothTime", 0.08f);
                 so.ApplyModifiedProperties();

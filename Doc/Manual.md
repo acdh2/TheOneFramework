@@ -581,6 +581,19 @@ The easiest way to make an enemy is to copy one from a demo scene.
 
 Guards stand still while a dialogue is running.
 
+## Share your game on the web
+
+You can turn your game into a web game (HTML5) that anyone can play in a browser, for example on itch.io.
+
+1. Open the scene where your game starts.
+2. Choose *TheOneFramework > Build for Web*. The first time, Unity may ask you to install **Web Build Support**: in Unity Hub, go to *Installs*, click the gear next to your Unity version, choose *Add modules* and add Web Build Support.
+3. Wait a few minutes. When it's done, your game opens in your browser so you can try it, and Finder or Explorer shows a zip in the folder `Builds/Web`.
+4. To share it on itch.io: create a new project, set *Kind of project* to **HTML**, upload the zip and check *This file will be played in the browser*.
+
+The game starts in the scene that was open. The other scenes of the Scene List come along, so LoadScene and `<<load_scene>>` keep working. The examples and demos of the framework are left out. The name of the game is the **Product Name** in *Edit > Project Settings > Player*.
+
+Opening `index.html` by double-clicking it doesn't work: a web game needs a web server. That is why the build opens it for you, and why you upload it to itch.io.
+
 ## Settings and menu
 
 All settings are in one file, opened with *TheOneFramework > Settings*.
@@ -602,6 +615,7 @@ All settings are in one file, opened with *TheOneFramework > Settings*.
 | TheOneFramework > Setup | Installs what the framework needs; makes new scenes; opens the demo. |
 | TheOneFramework > Settings | Selects the settings file. |
 | TheOneFramework > Show Interactable Names | Shows the names of interactive objects in the Scene view. |
+| TheOneFramework > Build for Web | Builds your game for the browser and makes a zip for itch.io; see Share your game on the web. |
 | Advanced > Check All Yarn Scripts | Lists commands written for version 1. |
 | Advanced > Update Scene List | Adds all scenes to the Scene List and removes deleted ones. |
 | Advanced > Refresh Optional Features | Checks again whether FMOD and the Starter Assets are installed. |

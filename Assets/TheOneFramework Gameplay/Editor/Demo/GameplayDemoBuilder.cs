@@ -223,9 +223,10 @@ namespace TheOneFramework.Gameplay.EditorTools
             Box("Wall Back", new Vector3(0f, 1.5f, -3.25f), new Vector3(30f, 3f, 0.5f), Wall, root);
             Box("Wall Front L", new Vector3(-8.5f, 1.5f, 31.25f), new Vector3(13f, 3f, 0.5f), Wall, root);
             Box("Wall Front R", new Vector3(8.5f, 1.5f, 31.25f), new Vector3(13f, 3f, 0.5f), Wall, root);
-            Box("Crate 1", new Vector3(-6f, 0.75f, 14f), new Vector3(1.5f, 1.5f, 1.5f), CrateBrown, root);
-            Box("Crate 2", new Vector3(5f, 0.75f, 19f), new Vector3(3f, 1.5f, 1.5f), CrateBrown, root);
-            Box("Crate 3", new Vector3(7f, 0.75f, 8f), new Vector3(1.5f, 1.5f, 1.5f), CrateBrown, root);
+            // Crates to jump on (zombies can't follow you up there, but they wait below).
+            Box("Crate 1", new Vector3(-6f, 0.75f, 14f), new Vector3(1.5f, 1.5f, 1.5f), CrateBrown, root).AddComponent<Climbable>();
+            Box("Crate 2", new Vector3(5f, 0.75f, 19f), new Vector3(3f, 1.5f, 1.5f), CrateBrown, root).AddComponent<Climbable>();
+            Box("Crate 3", new Vector3(7f, 0.75f, 8f), new Vector3(1.5f, 1.5f, 1.5f), CrateBrown, root).AddComponent<Climbable>();
             Label("Zombie Arena", new Vector3(0f, 4.5f, 12f), 0.9f, root);
 
             // The sword on a stand: hold E to pick it up.
@@ -584,6 +585,17 @@ namespace TheOneFramework.Gameplay.EditorTools
         {
             ExampleUIBuilder.Build(group);
 
+            // The scene template has its own NavMesh on the Terrain, without the walls of this level.
+            // Enemies would walk on that one, straight through walls, so switch it off.
+            foreach (Unity.AI.Navigation.NavMeshSurface other in Object.FindObjectsByType<Unity.AI.Navigation.NavMeshSurface>())
+            {
+                other.enabled = false;
+            }
+            // The template also has an older, baked NavMesh of its own (Window > AI > Navigation): remove it too.
+            SerializedObject navSettings = new SerializedObject(UnityEditor.AI.NavMeshBuilder.navMeshSettingsObject);
+            navSettings.FindProperty("m_NavMeshData").objectReferenceValue = null;
+            navSettings.ApplyModifiedPropertiesWithoutUndo();
+
             if (bakeNavMesh)
             {
                 GameObject level = GameObject.Find("Level");
@@ -592,19 +604,10 @@ namespace TheOneFramework.Gameplay.EditorTools
                 surface.useGeometry = UnityEngine.AI.NavMeshCollectGeometry.PhysicsColliders;
                 surface.BuildNavMesh();
                 string navPath = ScenesFolder + "/" + sceneName + " NavMesh.asset";
-                UnityEngine.AI.NavMeshData existing = AssetDatabase.LoadAssetAtPath<UnityEngine.AI.NavMeshData>(navPath);
-                if (existing)
-                {
-                    // Keep the asset (and its GUID): copy the new NavMesh into it.
-                    EditorUtility.CopySerialized(surface.navMeshData, existing);
-                    existing.name = Path.GetFileNameWithoutExtension(navPath);
-                    surface.navMeshData = existing;
-                    EditorUtility.SetDirty(existing);
-                }
-                else
-                {
-                    AssetDatabase.CreateAsset(surface.navMeshData, navPath);
-                }
+                // A fresh asset every time: only this scene uses it, and it is saved again below.
+                // (Copying new NavMesh data into the old asset keeps the old NavMesh.)
+                AssetDatabase.DeleteAsset(navPath);
+                AssetDatabase.CreateAsset(surface.navMeshData, navPath);
             }
 
             Scene scene = SceneManager.GetActiveScene();
