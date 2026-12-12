@@ -35,8 +35,8 @@ You install the framework by importing one `.unitypackage` into a new Unity proj
 **Steps:**
 
 1. In Unity Hub, create a new project with the **Universal 3D** template.
-2. Download `TheOneFramework-2.1.1.unitypackage` from the [Releases page](https://github.com/acdh2/TheOneFramework/releases).
-3. Drag `TheOneFramework-2.1.1.unitypackage` into the Project window and click **Import**. This adds the folders `Assets/TheOneFramework` and `Assets/StarterAssets`.
+2. Download `TheOneFramework-2.1.2.unitypackage` from the [Releases page](https://github.com/acdh2/TheOneFramework/releases).
+3. Drag `TheOneFramework-2.1.2.unitypackage` into the Project window and click **Import**. This adds the folders `Assets/TheOneFramework` and `Assets/StarterAssets`.
 4. The **TheOneFramework Setup** window opens by itself. You can always open it again via the menu *TheOneFramework > Setup*.
 5. **Step 1 – Packages:** click *Install missing packages*. This installs Yarn Spinner, Cinemachine, AI Navigation and the Input System. Unity may ask to restart for the Input System: click *Yes*.
 6. **Step 2 – TextMeshPro:** click *Import TMP Essential Resources*.
@@ -192,6 +192,8 @@ In later scenes the dialogue doesn't start by itself (the dialogue system is kep
 1. Drag a sound file into the Project window.
 2. Add **PlaySound** to the object and drag the sound into **Audio Clip**.
 3. Add a **ProximityTrigger**, or check **Activate On Touch**.
+
+To play it from your Yarn script, give the object a clear name and write `<<activate "Radio">>`. That works with Unity audio and with FMOD.
 
 Using FMOD? See the chapter Audio.
 
@@ -490,7 +492,7 @@ Yarn Spinner's own commands, such as `<<wait 2>>`, `<<jump Node>>` and `<<stop>>
 
 ## Gameplay add-on
 
-**TheOneFramework Gameplay** is a second package for games with more gameplay and level design: parkour, stealth and combat. It needs TheOneFramework: install the framework first, then import `TheOneFramework-Gameplay-2.1.1.unitypackage` (same release on GitHub).
+**TheOneFramework Gameplay** is a second package for games with more gameplay and level design: parkour, stealth and combat. It needs TheOneFramework: install the framework first, then import `TheOneFramework-Gameplay-2.1.2.unitypackage` (same release on GitHub).
 
 It is based on GameplayKit by Mark Boerrigter. The animations are the Universal Animation Library 1 and 2 by Quaternius (CC0). The sounds of the demos are free sounds from Freesound and OpenGameArt: see `TheOneFramework Gameplay/Audio/Audio Credits.txt`. Some of them ask for a credit in your game.
 

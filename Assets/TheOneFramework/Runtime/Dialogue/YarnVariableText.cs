@@ -33,7 +33,7 @@ namespace TheOneFramework
             }
 
             lastShownText = VariablePattern.Replace(template, match => GetValue("$" + match.Groups[1].Value));
-            text.text = lastShownText;
+            text.SetText(lastShownText); // SetText also updates layouts (Content Size Fitter)
         }
 
         private static string GetValue(string variableName)

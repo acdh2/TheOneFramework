@@ -126,7 +126,7 @@ namespace TheOneFramework
                 builder.Append(paddedCode[i]);
             }
 
-            display.text = builder.ToString();
+            display.SetText(builder.ToString());
         }
     }
 }

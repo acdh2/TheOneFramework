@@ -600,7 +600,7 @@ In the new scene, the dialogue does not start by itself. Use a **DialogueTrigger
 
 ## 25. Add gameplay to your player
 
-*Start with your scene from tutorial 1. You also need the Gameplay add-on: import TheOneFramework-Gameplay-2.1.1.unitypackage, the same way you imported the framework.*
+*Start with your scene from tutorial 1. You also need the Gameplay add-on: import TheOneFramework-Gameplay-2.1.2.unitypackage, the same way you imported the framework.*
 
 The Gameplay add-on gives your player health and extra moves: crouching, crawling, climbing, wall running and fighting.
 

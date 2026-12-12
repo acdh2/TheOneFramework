@@ -37,7 +37,7 @@ namespace TheOneFramework
             float height = Mathf.Clamp(preferredSize.y, MinHeight, MaxHeight);
 
             body.sizeDelta = new Vector2(width, height);
-            text.text = message;
+            text.SetText(message);
         }
     }
 }

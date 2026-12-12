@@ -23,6 +23,8 @@ namespace TheOneFramework
         // Trigger colliders we are inside of, this frame and the previous frame.
         private List<Collider> currentTriggers = new List<Collider>();
         private List<Collider> previousTriggers = new List<Collider>();
+        private HashSet<Collider> currentSolids = new HashSet<Collider>();
+        private HashSet<Collider> previousSolids = new HashSet<Collider>();
 
         private void Awake()
         {
@@ -145,9 +147,23 @@ namespace TheOneFramework
         // ---------- Touching objects ----------
 
         // Called by Unity when the CharacterController bumps into a (non-trigger) collider.
+        // That happens every frame while the player stands on it or walks against it, so only
+        // the first touch counts: walk away and come back to touch it again.
         private void OnControllerColliderHit(ControllerColliderHit hit)
         {
-            HandleTouch(hit.gameObject);
+            if (currentSolids.Add(hit.collider) && !previousSolids.Contains(hit.collider))
+            {
+                HandleTouch(hit.gameObject);
+            }
+        }
+
+        // After everything has moved this frame: this frame's touches become last frame's.
+        private void LateUpdate()
+        {
+            HashSet<Collider> swap = previousSolids;
+            previousSolids = currentSolids;
+            currentSolids = swap;
+            currentSolids.Clear();
         }
 
         // A CharacterController doesn't always get trigger messages, so we check trigger colliders ourselves.
