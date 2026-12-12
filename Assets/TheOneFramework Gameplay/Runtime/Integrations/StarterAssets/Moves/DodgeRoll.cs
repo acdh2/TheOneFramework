@@ -4,8 +4,8 @@ using UnityEngine.Events;
 namespace TheOneFramework.Gameplay
 {
     /// <summary>
-    /// Press Dodge (V / Left Alt / gamepad right shoulder) on the ground to roll in the direction you're
-    /// steering (or forward). You can't be hurt during the first part of the roll, and the capsule is low,
+    /// Press the gamepad right shoulder to roll in the direction you're steering (or forward).
+    /// (On the keyboard, crouch while running slides instead: see Slide.) You can't be hurt during the first part of the roll, and the capsule is low,
     /// so you can roll under gaps. Works with AirDash: the same button dashes in the air.
     /// </summary>
     [DefaultExecutionOrder(-40)] // before the third person controller

@@ -4,7 +4,7 @@ using UnityEngine.Events;
 namespace TheOneFramework.Gameplay
 {
     /// <summary>
-    /// Press Dodge (V / Left Alt / gamepad right shoulder) in the air to dash a short distance in the
+    /// Press crouch (Ctrl / C) or the gamepad right shoulder in the air to dash a short distance in the
     /// direction you're steering (or forward). No gravity during the dash. Recharges when you land.
     /// Great for crossing gaps that are just too wide to jump.
     /// </summary>
@@ -46,7 +46,7 @@ namespace TheOneFramework.Gameplay
             if (!dashing)
             {
                 bool groundAllowed = alsoOnGround && !(roll && roll.enabled);
-                if (GameInput.DodgePressed && CanStart && dashesLeft > 0 && (!grounded || groundAllowed)) StartDash();
+                if ((GameInput.DodgePressed || (GameInput.CrouchPressed && !grounded)) && CanStart && dashesLeft > 0 && (!grounded || groundAllowed)) StartDash();
                 if (!dashing) return;
             }
 

@@ -34,11 +34,24 @@ namespace TheOneFramework.Gameplay.EditorTools
 
         public static AnimatorController BuildPlayer()
         {
-            AssetDatabase.DeleteAsset(PlayerControllerPath);
-            if (!AssetDatabase.CopyAsset(StarterController, PlayerControllerPath))
+            // Start from a copy of the Starter Assets controller. Overwrite the file instead of replacing
+            // the asset, so it keeps its GUID and scenes and prefabs that use it keep working.
+            string temp = Folder + "/Gameplay Player (new).controller";
+            AssetDatabase.DeleteAsset(temp);
+            if (!AssetDatabase.CopyAsset(StarterController, temp))
             {
                 Debug.LogError("Could not find the Starter Assets Animator Controller at " + StarterController);
                 return null;
+            }
+            if (System.IO.File.Exists(PlayerControllerPath))
+            {
+                System.IO.File.Copy(temp, PlayerControllerPath, true);
+                AssetDatabase.DeleteAsset(temp);
+                AssetDatabase.ImportAsset(PlayerControllerPath, ImportAssetOptions.ForceUpdate);
+            }
+            else
+            {
+                AssetDatabase.MoveAsset(temp, PlayerControllerPath);
             }
             AnimatorController controller = AssetDatabase.LoadAssetAtPath<AnimatorController>(PlayerControllerPath);
             AnimatorStateMachine sm = controller.layers[0].stateMachine;
@@ -56,6 +69,7 @@ namespace TheOneFramework.Gameplay.EditorTools
             Param(controller, "Sword", AnimatorControllerParameterType.Bool);
             Param(controller, "ComboStep", AnimatorControllerParameterType.Float);
             Param(controller, "Dead", AnimatorControllerParameterType.Bool);
+            Param(controller, "Sliding", AnimatorControllerParameterType.Bool);
             foreach (string trigger in new[] { "Attack", "Throw", "Roll", "Dash", "DoubleJump", "Climb", "Vault", "WallJump", "Hit" })
             {
                 Param(controller, trigger, AnimatorControllerParameterType.Trigger);
@@ -66,6 +80,7 @@ namespace TheOneFramework.Gameplay.EditorTools
             Held(sm, locomotion, Blend(controller, "Crawl", "Speed", ("Crawl_Idle_Loop", 0f), ("Crawl_Fwd_Loop", 1.2f)), "Crawling", pos + new Vector3(0, 190));
             Held(sm, locomotion, Blend(controller, "Hang", "Shimmy", ("Climb_Left_Loop", -1f), ("Climb_Idle_Loop", 0f), ("Climb_Right_Loop", 1f)), "Hanging", pos + new Vector3(0, 260));
             Held(sm, locomotion, Blend(controller, "Wall Run", "WallSide", ("WallRun_L_Loop", -1f), ("WallRun_R_Loop", 1f)), "WallRunning", pos + new Vector3(0, 330));
+            SlideStates(sm, locomotion, pos + new Vector3(-250, 120));
             AnimatorState ladder = Held(sm, locomotion, Clip("Climb_Up_Loop"), "OnLadder", pos + new Vector3(0, 400), "Ladder");
             ladder.speedParameterActive = true;
             ladder.speedParameter = "LadderSpeed";
@@ -84,8 +99,123 @@ namespace TheOneFramework.Gameplay.EditorTools
             OneShot(sm, locomotion, Blend(controller, "Wall Jump", "WallSide", ("WallRun_Jump_L", -1f), ("WallRun_Jump_R", 1f)), "WallJump", null, pos + new Vector3(300, 420));
             OneShot(sm, locomotion, Clip("Hit_Chest"), "Hit", ("Dead", false), pos + new Vector3(300, 490), "Hit");
 
+            SnappyJumps(sm, locomotion);
+
             EditorUtility.SetDirty(controller);
             return controller;
+        }
+
+        // The Starter Assets jump is slow: a long take-off pose, and a landing that has to finish before you
+        // can run or jump again. Make it quick, so the animation keeps up with fast running and jumping.
+        private static void SnappyJumps(AnimatorStateMachine sm, AnimatorState locomotion)
+        {
+            AnimatorState start = FindState(sm, "JumpStart");
+            AnimatorState air = FindState(sm, "InAir");
+            AnimatorState land = FindState(sm, "JumpLand");
+            if (start == null || air == null || land == null)
+            {
+                Debug.LogWarning("Gameplay Player: could not find the Starter Assets jump states.");
+                return;
+            }
+            start.speed = 1.5f;
+            land.speed = 1.5f;
+
+            foreach (AnimatorStateTransition t in locomotion.transitions)
+            {
+                if (t.destinationState == start || t.destinationState == air) t.duration = 0.05f;
+            }
+            foreach (AnimatorStateTransition t in start.transitions)
+            {
+                if (t.destinationState == air) { t.exitTime = 0.35f; t.duration = 0.1f; }
+            }
+            foreach (AnimatorStateTransition t in air.transitions)
+            {
+                if (t.destinationState == land) t.duration = 0.05f;
+            }
+            foreach (AnimatorStateTransition t in land.transitions)
+            {
+                if (t.destinationState == locomotion) { t.exitTime = 0.25f; t.duration = 0.1f; }
+            }
+
+            // Jump again straight from the landing.
+            AnimatorStateTransition again = land.AddTransition(start);
+            again.AddCondition(AnimatorConditionMode.If, 0, "Jump");
+            again.hasExitTime = false;
+            again.duration = 0.03f;
+
+            // Landing while running: keep running.
+            AnimatorStateTransition run = land.AddTransition(locomotion);
+            run.AddCondition(AnimatorConditionMode.Greater, 2.5f, "Speed");
+            run.hasExitTime = false;
+            run.duration = 0.1f;
+
+            // Back on the ground during the take-off (a tiny hop): land right away.
+            AnimatorStateTransition hop = start.AddTransition(land);
+            hop.AddCondition(AnimatorConditionMode.If, 0, "Grounded");
+            hop.hasExitTime = true;
+            hop.exitTime = 0.3f;
+            hop.duration = 0.05f;
+        }
+
+        // Slide: start, loop while "Sliding" is on, and a short get-up when it ends.
+        private static void SlideStates(AnimatorStateMachine sm, AnimatorState locomotion, Vector3 position)
+        {
+            AnimatorState start = sm.AddState("Slide Start", position);
+            start.motion = Clip("Slide_Start");
+            start.speed = 1.6f;
+            AnimatorState loop = sm.AddState("Slide", position + new Vector3(0, 70));
+            loop.motion = Clip("Slide_Loop");
+            AnimatorState exit = sm.AddState("Slide Exit", position + new Vector3(0, 140));
+            exit.motion = Clip("Slide_Exit");
+            exit.speed = 1.5f;
+
+            AnimatorStateTransition enter = sm.AddAnyStateTransition(start);
+            enter.AddCondition(AnimatorConditionMode.If, 0, "Sliding");
+            enter.canTransitionToSelf = false;
+            enter.hasExitTime = false;
+            enter.duration = 0.06f;
+
+            AnimatorStateTransition toLoop = start.AddTransition(loop);
+            toLoop.hasExitTime = true;
+            toLoop.exitTime = 0.85f;
+            toLoop.duration = 0.1f;
+
+            foreach (AnimatorState state in new[] { start, loop })
+            {
+                AnimatorStateTransition stop = state.AddTransition(exit);
+                stop.AddCondition(AnimatorConditionMode.IfNot, 0, "Sliding");
+                stop.hasExitTime = false;
+                stop.duration = 0.08f;
+            }
+
+            AnimatorStateTransition done = exit.AddTransition(locomotion);
+            done.hasExitTime = true;
+            done.exitTime = 0.6f;
+            done.duration = 0.15f;
+
+            // Jumped or fell out of the slide: straight to the air.
+            AnimatorState air = FindState(sm, "InAir");
+            if (air != null)
+            {
+                AnimatorStateTransition fall = exit.AddTransition(air);
+                fall.AddCondition(AnimatorConditionMode.IfNot, 0, "Grounded");
+                fall.hasExitTime = false;
+                fall.duration = 0.08f;
+            }
+            // Running on: don't wait for the get-up.
+            AnimatorStateTransition run = exit.AddTransition(locomotion);
+            run.AddCondition(AnimatorConditionMode.Greater, 2.5f, "Speed");
+            run.hasExitTime = false;
+            run.duration = 0.12f;
+        }
+
+        private static AnimatorState FindState(AnimatorStateMachine sm, string name)
+        {
+            foreach (ChildAnimatorState child in sm.states)
+            {
+                if (child.state.name == name) return child.state;
+            }
+            return null;
         }
 
         // ------------------------------------------------------------------ enemies

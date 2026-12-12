@@ -106,7 +106,7 @@ namespace TheOneFramework.Gameplay.EditorTools
             Box("Low Roof", new Vector3(-18.5f, 1.5f, 0f), new Vector3(3f, 0.5f, 6f), Wall, root);
             Box("Low Roof Side A", new Vector3(-18.5f, 0.6f, 3.25f), new Vector3(3f, 1.2f, 0.5f), Wall, root);
             Box("Low Roof Side B", new Vector3(-18.5f, 0.6f, -3.25f), new Vector3(3f, 1.2f, 0.5f), Wall, root);
-            Label("Roll (V) or crouch under", new Vector3(-16.5f, 2.4f, 0f), 0.35f, root, face);
+            Label("Slide (run + Ctrl) or crouch under", new Vector3(-16.5f, 2.4f, 0f), 0.35f, root, face);
 
             // 3. Tall wall with a ledge, and the platform on top of it
             // half of it is climbable (yellow), the other half isn't (grey) – shimmying stops where the yellow ends

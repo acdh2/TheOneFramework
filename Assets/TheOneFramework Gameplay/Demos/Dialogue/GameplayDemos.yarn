@@ -1,19 +1,25 @@
 title: ParkourStart
 ---
+<<disable_controls>>
 Welcome to the parkour course!
 Jump, climb and run along the walls to reach the finish. Don't touch the lava.
+<<enable_controls>>
 <<objective "Reach the finish">>
 ===
 
 title: StealthStart
 ---
+<<disable_controls>>
 The library is closed, but you are still inside.
 Sneak past the librarians to the exit. If they see you, you have to start again.
+<<enable_controls>>
 <<objective "Sneak out of the library">>
 ===
 
 title: ZombieStart
 ---
+<<disable_controls>>
 Zombies! Take the sword and defeat them all to open the gate.
+<<enable_controls>>
 <<objective "Take the sword">>
 ===

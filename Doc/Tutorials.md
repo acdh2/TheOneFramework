@@ -612,7 +612,7 @@ The Gameplay add-on gives your player health and extra moves: crouching, crawlin
 ![Player Abilities in the Inspector](images/tutorials/g25b.png)
 
 3. Uncheck the mechanics you don't want in your game. For example: uncheck **Combat** if there is no fighting.
-4. Press **Play** and try the moves: **Ctrl** to crouch, **V** to roll, **Space** twice for a double jump.
+4. Press **Play** and try the moves: **Ctrl** to crouch, **Ctrl while running** to slide, **Space** twice for a double jump.
 
 Want to see everything first? Open the demo scenes in **TheOneFramework Gameplay/Demos/Scenes**.
 

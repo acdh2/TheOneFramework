@@ -71,13 +71,17 @@ namespace TheOneFramework.Gameplay
         public bool IsCrouching { get; private set; }
         /// <summary>Crawling on the ground (also counts as crouching: quiet and hard to see).</summary>
         public bool IsCrawling { get; private set; }
-        /// <summary>Crawling under something low, like a table: guards can't see you there.</summary>
         /// <summary>Crouch as if the crouch key is held (for on-screen buttons or your own scripts).</summary>
         public bool CrouchRequested { get; set; }
-        bool CrouchHeld => GameInput.CrouchHeld || CrouchRequested;
+        /// <summary>Crouch key held, or CrouchRequested set from a script.</summary>
+        public bool CrouchHeld => GameInput.CrouchHeld || CrouchRequested;
+        /// <summary>Crawling under something low, like a table: guards can't see you there.</summary>
         public bool IsUnderCover => IsCrawling && !HasRoomAbove(crawlHeight, 1.2f);
         public bool IsSprinting => !IsCrouching && inputs != null && Get(fSprint, inputs, false) && CurrentSpeed > baseMoveSpeed + 0.5f;
         public float SpeedRatio => CurrentSpeed / Mathf.Max(0.01f, baseMoveSpeed);
+        /// <summary>The controller's normal walking and running speed (without crouching).</summary>
+        public float WalkSpeed => baseMoveSpeed;
+        public float RunSpeed => baseSprintSpeed;
         public Vector3 CenterPosition => transform.TransformPoint(cc.center);
         public bool InputEnabled => inputEnabled && !(health && health.IsDead) && (FrameworkPlayer == null || FrameworkPlayer.ControlsEnabled);
         public event System.Action Landed;
@@ -363,13 +367,19 @@ namespace TheOneFramework.Gameplay
                 Set(fJump, inputs, false);
                 Set(fSprint, inputs, false);
             }
+            else if (InputEnabled && fSprint != null)
+            {
+                // Follow the Shift key itself: the controller only hears about it when it is pressed or
+                // released, so after a crouch, roll or landing it would forget that Shift is still held.
+                Set(fSprint, inputs, GameInput.SprintHeld);
+            }
 
             float mul = Mathf.Max(0f, SpeedMultiplier);
             float lowSpeed = IsCrawling ? crawlSpeed : crouchSpeed;
             Set(fMoveSpeed, tpc, (IsCrouching ? lowSpeed : baseMoveSpeed) * mul);
             Set(fSprintSpeed, tpc, (IsCrouching ? lowSpeed : baseSprintSpeed) * mul);
 
-            if (animatorHasCrouch) animator.SetBool(crouchHash, IsCrouching && !IsCrawling);
+            if (animatorHasCrouch) animator.SetBool(crouchHash, IsCrouching && !IsCrawling && !IsOverridden); // a roll or slide has its own animation
             SetBool(crawlParameter, IsCrawling);
         }
 

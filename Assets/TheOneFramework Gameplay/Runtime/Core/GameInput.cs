@@ -21,7 +21,7 @@ namespace TheOneFramework.Gameplay
     ///   Crouch ...... Left Ctrl / C / gamepad East (B)  (hold)
     ///   Sprint ...... Left Shift / left stick press      (hold)
     ///   Throw ....... Q / gamepad North (Y)   (not right mouse: many cameras use it to look around)
-    ///   Dodge ....... V / Left Alt / gamepad right shoulder   (roll on the ground, dash in the air)
+    ///   Slide ....... Ctrl / C while running (in the air: dash); gamepad right shoulder rolls
     ///   Shoot ....... F / gamepad right trigger   (Shooter can use the Attack button instead)
     ///   Reload ...... R / gamepad left shoulder
     ///   Interact .... E
@@ -55,7 +55,8 @@ namespace TheOneFramework.Gameplay
         public static bool InteractPressed => Input.GetKeyDown(KeyCode.E);
         public static bool HelpPressed => Input.GetKeyDown(KeyCode.H);
         public static bool EscapePressed => Input.GetKeyDown(KeyCode.Escape);
-        public static bool DodgePressed => Input.GetKeyDown(KeyCode.V) || Input.GetKeyDown(KeyCode.LeftAlt);
+        public static bool DodgePressed => false; // roll: press crouch while running (see DodgeRoll)
+        public static bool CrouchPressed => Input.GetKeyDown(KeyCode.LeftControl) || Input.GetKeyDown(KeyCode.C);
         public static bool AttackHeld => Input.GetMouseButton(0) || Input.GetKey(KeyCode.J);
         public static bool ShootPressed => Input.GetKeyDown(KeyCode.F);
         public static bool ShootHeld => Input.GetKey(KeyCode.F);
@@ -104,7 +105,8 @@ namespace TheOneFramework.Gameplay
         public static bool InteractPressed => K != null && K.eKey.wasPressedThisFrame;
         public static bool HelpPressed => K != null && K.hKey.wasPressedThisFrame;
         public static bool EscapePressed => K != null && K.escapeKey.wasPressedThisFrame;
-        public static bool DodgePressed => (K != null && (K.vKey.wasPressedThisFrame || K.leftAltKey.wasPressedThisFrame)) || (G != null && G.rightShoulder.wasPressedThisFrame);
+        public static bool DodgePressed => G != null && G.rightShoulder.wasPressedThisFrame; // keyboard: press crouch while running
+        public static bool CrouchPressed => (K != null && (K.leftCtrlKey.wasPressedThisFrame || K.cKey.wasPressedThisFrame)) || (G != null && G.buttonEast.wasPressedThisFrame);
         public static bool AttackHeld => (M != null && M.leftButton.isPressed) || (K != null && K.jKey.isPressed) || (G != null && G.buttonWest.isPressed);
         public static bool ShootPressed => (K != null && K.fKey.wasPressedThisFrame) || (G != null && G.rightTrigger.wasPressedThisFrame);
         public static bool ShootHeld => (K != null && K.fKey.isPressed) || (G != null && G.rightTrigger.isPressed);

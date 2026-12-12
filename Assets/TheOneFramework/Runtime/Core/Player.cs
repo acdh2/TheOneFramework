@@ -191,7 +191,7 @@ namespace TheOneFramework
         private void UpdateCursor()
         {
             bool cursorIsFree = !ControlsEnabled;
-            if (FrameworkSettings.Instance.mouseLook == MouseLookMode.HoldRightMouseButton && !FrameworkInput.IsLookButtonHeld)
+            if (FrameworkSettings.Instance.mouseLook != MouseLookMode.AlwaysLookAround && !FrameworkInput.IsLookButtonHeld)
             {
                 cursorIsFree = true;
             }

@@ -115,7 +115,7 @@ namespace TheOneFramework.Gameplay.EditorTools
             Box("Low Bar", new Vector3(0f, 9.7f, 124f), new Vector3(6f, 0.3f, 0.6f), Hazard, root);
             Box("Low Bar Post L", new Vector3(-2.85f, 9f, 124f), new Vector3(0.3f, 1.6f, 0.3f), Wall, root);
             Box("Low Bar Post R", new Vector3(2.85f, 9f, 124f), new Vector3(0.3f, 1.6f, 0.3f), Wall, root);
-            Label("V: roll under the bar", new Vector3(0f, 11f, 121.5f), 0.3f, root);
+            Label("Run + Ctrl: slide under the bar", new Vector3(0f, 11f, 121.5f), 0.3f, root);
             GameObject pad = Box("Jump Pad", new Vector3(0f, 8.25f, 129f), new Vector3(2f, 0.1f, 2f), JumpPadColor, root);
             MakeTallTrigger(pad, 1f);
             JumpPad jp = pad.AddComponent<JumpPad>();

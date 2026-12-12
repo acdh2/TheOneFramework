@@ -113,7 +113,7 @@ The framework doesn't need a special player. When a scene starts it looks for th
 | --- | --- |
 | Player | Freezes and unfreezes the player, respawns and teleports it, and controls the mouse cursor. |
 | PlayerInteractor | Shows the **E** above the closest object and activates it; notices what the player walks into. |
-| StarterAssetsBridge | Only for the Starter Assets player: stops it walking while it is frozen, and makes the camera turn only while the right mouse button is held. |
+| StarterAssetsBridge | Only for the Starter Assets player: stops it walking while it is frozen, makes the camera turn only while the right mouse button is held, and handles *Two Fingers Or Scroll Wheel* (looking and zooming). |
 
 Because nothing is changed in the player itself, you can update the Starter Assets, or use your own player.
 
@@ -500,7 +500,7 @@ Open one of the scenes in `TheOneFramework Gameplay/Demos/Scenes` and press Play
 
 | Demo | What you try |
 |---|---|
-| Parkour | Seven short sections over lava: jumps, double jumps, moving and crumbling platforms, climbing, wall runs, a ladder, a vault, a roll and a jump pad. You fail a few times at first, then you get the hang of it. Every section ends at a checkpoint. |
+| Parkour | Seven short sections over lava: jumps, double jumps, moving and crumbling platforms, climbing, wall runs, a ladder, a vault, a slide and a jump pad. You fail a few times at first, then you get the hang of it. Every section ends at a checkpoint. |
 | Stealth Library | A dark library with creepy music and heavy footsteps. Sneak past two librarians: walking makes noise, crouching doesn't. Crawl under the tables (nobody sees you there) and throw rocks to distract them. Your heart beats faster when a librarian is close. |
 | Zombie Arena | Twelve slow zombies. You can't fight them yet: first get the sword (hold E). Zombies come to every noise, so throw rocks (Q) to lure them away. Defeat them all and the gate opens. |
 
@@ -511,7 +511,7 @@ Open one of the scenes in `TheOneFramework Gameplay/Demos/Scenes` and press Play
 | WASD, mouse, Space | Walk, look, jump (press Space again in the air for a double jump) |
 | Shift | Sprint |
 | Ctrl or C (hold) | Crouch. Crouch towards a gap that is too low and you crawl through it. |
-| V or Left Alt | Roll (in the air: dash) |
+| Ctrl or C while running | Slide: keep holding to keep sliding, jump to take the speed with you (in the air: dash) |
 | Left mouse or J | Attack |
 | Q | Throw a rock |
 | E (hold) | Use an object, like in the framework |
@@ -528,7 +528,7 @@ Open one of the scenes in `TheOneFramework Gameplay/Demos/Scenes` and press Play
 | Crouch | Hold Ctrl or C: slower, quiet, harder to see. |
 | Crawl | Crouch towards a gap that is too low to crouch through (under a table). Guards can't see you there. |
 | Double Jump | Jump once more in the air. |
-| Dodge Roll | Roll with V, dash in the air. |
+| Slide | Slide with Ctrl while running, dash with Ctrl in the air. |
 | Climbing | Grab and climb ledges with a **Climbable** component (yellow), and climb **Ladders**. |
 | Wall Run | Run along walls with a **WallRunSurface** component (blue). Press Space to jump off. |
 | Combat | Attack with the left mouse button. Turn it off if the player first has to find a weapon. |
@@ -589,7 +589,8 @@ All settings are in one file, opened with *TheOneFramework > Settings*.
 
 | Setting | Default | What it does |
 | --- | --- | --- |
-| Mouse Look | Hold Right Mouse Button | *Hold Right Mouse Button*: the cursor is free and the camera turns while you hold the right button. *Always Look Around*: the cursor is hidden and always turns the camera. |
+| Mouse Look | Hold Right Mouse Button | *Hold Right Mouse Button*: the cursor is free and the camera turns while you hold the right button. *Always Look Around*: the cursor is hidden and always turns the camera. *Two Fingers Or Scroll Wheel*: swipe with two fingers on the trackpad, or turn the scroll wheel, to look around; I and O zoom in and out, and only Tab opens the inventory. The right mouse button keeps working. |
+| Scroll Look Speed | 0.05 | Only for *Two Fingers Or Scroll Wheel*: how fast the camera turns. |
 | Interaction Distance | 2.5 m | How close the player must be to see the E. |
 | Fall Height | -10 | Below this height the player respawns. |
 | Audio Mode | Automatic | Unity audio or FMOD; see Audio. |
@@ -606,7 +607,7 @@ All settings are in one file, opened with *TheOneFramework > Settings*.
 | Advanced > Refresh Optional Features | Checks again whether FMOD and the Starter Assets are installed. |
 | Advanced > Export Unity Package | For teachers: makes the `.unitypackage`. |
 
-**Keys while playing:** WASD walk · Shift run · Space jump · right mouse button look around · hold E interact · E or Enter next line / skip a speech bubble · Tab or I inventory.
+**Keys while playing:** WASD walk · Shift run · Space jump · right mouse button look around · hold E interact · E or Enter next line / skip a speech bubble · Tab or I inventory. With *Two Fingers Or Scroll Wheel*: two fingers or the scroll wheel look around, I and O zoom, Tab inventory.
 
 ## Upgrading from version 1
 

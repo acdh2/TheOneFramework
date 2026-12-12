@@ -56,7 +56,7 @@ namespace TheOneFramework
 
         private void Update()
         {
-            if (FrameworkInput.ToggleInventory.WasPressedThisFrame())
+            if (FrameworkInput.InventoryPressedThisFrame)
             {
                 SetVisible(!isVisible);
             }

@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.Serialization;
 
 namespace TheOneFramework.Gameplay
 {
@@ -20,8 +21,9 @@ namespace TheOneFramework.Gameplay
         public bool crawl = true;
         [Tooltip("Jump once more in the air.")]
         public bool doubleJump = true;
-        [Tooltip("Roll with V or Left Alt, and dash in the air.")]
-        public bool dodgeRoll = true;
+        [Tooltip("Slide: press Ctrl or C while running. In the air: dash. (Gamepad: right shoulder rolls.)")]
+        [FormerlySerializedAs("dodgeRoll")]
+        public bool slide = true;
         [Tooltip("Grab and climb ledges with a Climbable component (yellow), and climb Ladders.")]
         public bool climbing = true;
         [Tooltip("Run along walls with a WallRunSurface component (blue), and jump off them.")]
@@ -42,7 +44,7 @@ namespace TheOneFramework.Gameplay
         public void SetCrouch(bool on) { crouch = on; Apply(); }
         public void SetCrawl(bool on) { crawl = on; Apply(); }
         public void SetDoubleJump(bool on) { doubleJump = on; Apply(); }
-        public void SetDodgeRoll(bool on) { dodgeRoll = on; Apply(); }
+        public void SetSlide(bool on) { slide = on; Apply(); }
         public void SetClimbing(bool on) { climbing = on; Apply(); }
         public void SetWallRun(bool on) { wallRun = on; Apply(); }
         public void SetCombat(bool on) { combat = on; Apply(); }
@@ -69,8 +71,9 @@ namespace TheOneFramework.Gameplay
                 jumpAssist.RefillAirJumps();
             }
 
-            Enable<DodgeRoll>(dodgeRoll);
-            Enable<AirDash>(dodgeRoll);
+            Enable<Slide>(slide);
+            Enable<DodgeRoll>(slide);
+            Enable<AirDash>(slide);
             Enable<LedgeClimb>(climbing);
             Enable<LadderClimber>(climbing);
             Enable<WallRun>(wallRun);

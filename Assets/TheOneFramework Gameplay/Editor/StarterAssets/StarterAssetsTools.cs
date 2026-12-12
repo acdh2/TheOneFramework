@@ -21,7 +21,7 @@ namespace TheOneFramework.Gameplay.EditorTools
 
         const string Controls =
             "WASD move · Mouse look · Space jump (again in the air: double jump)\n" +
-            "Shift sprint · Ctrl/C crouch · V / Left Alt roll (air: dash)\n" +
+            "Shift sprint · Ctrl/C crouch · Ctrl/C while running slide (air: dash)\n" +
             "Jump at a yellow ledge to grab it · walk into ladders to climb\n" +
             "Left mouse / J attack (combo) · Q throw rock (aim with the camera)\n" +
             "With a Shooter: F shoot at the crosshair · R reload\n" +
@@ -44,7 +44,7 @@ namespace TheOneFramework.Gameplay.EditorTools
             EditorUtility.DisplayDialog(Title,
                 "'" + character.name + "' can now:\n" +
                 "• crouch (Ctrl / C) and attack (Left mouse / J)\n" +
-                "• double jump, roll (V / Left Alt) and air dash (V in the air)\n" +
+                "• double jump, slide (Ctrl while running) and air dash (Ctrl in the air)\n" +
                 "• grab and climb yellow (Climbable) ledges, and climb Ladders\n" +
                 "• throw rocks (Q), and be seen and heard by guards.\n\n" +
                 "• crawl under low things, and run along blue (WallRunSurface) walls.\n\n" +
@@ -209,6 +209,29 @@ namespace TheOneFramework.Gameplay.EditorTools
             return false;
         }
 
+        // Snappier Starter Assets settings: quicker turns and speed changes, a faster jump of about the
+        // same length, and jumping again right after landing.
+        static void MakeControllerAgile(GameObject go)
+        {
+            foreach (var mb in go.GetComponents<MonoBehaviour>())
+            {
+                if (!mb || !GameplayCharacter.IsThirdPersonController(mb.GetType())) continue;
+                var so = new SerializedObject(mb);
+                SetFloat(so, "JumpTimeout", 0.05f);
+                SetFloat(so, "Gravity", -20f);
+                SetFloat(so, "JumpHeight", 1.4f);
+                SetFloat(so, "SpeedChangeRate", 15f);
+                SetFloat(so, "RotationSmoothTime", 0.08f);
+                so.ApplyModifiedProperties();
+            }
+        }
+
+        static void SetFloat(SerializedObject so, string name, float value)
+        {
+            SerializedProperty p = so.FindProperty(name);
+            if (p != null && p.propertyType == SerializedPropertyType.Float) p.floatValue = value;
+        }
+
         public static void SetUpCharacter(GameObject go, Rigidbody rockPrefab)
         {
             var health = GetOrAdd<Health>(go);
@@ -219,6 +242,7 @@ namespace TheOneFramework.Gameplay.EditorTools
             PrefabUtility.RecordPrefabInstancePropertyModifications(health);
 
             GetOrAdd<GameplayCharacter>(go);
+            MakeControllerAgile(go);
             GetOrAdd<PlayerRespawn>(go);
             GetOrAdd<StealthPlayer>(go);
 
@@ -251,6 +275,7 @@ namespace TheOneFramework.Gameplay.EditorTools
 
             // Agile moves – each one is optional, remove the components you don't want
             GetOrAdd<JumpAssist>(go);
+            GetOrAdd<Slide>(go);
             GetOrAdd<DodgeRoll>(go);
             GetOrAdd<AirDash>(go);
             GetOrAdd<LedgeClimb>(go);
