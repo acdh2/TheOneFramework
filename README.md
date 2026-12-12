@@ -14,14 +14,14 @@ TheOneFramework is a collection of components (scripts), a scene setup and the d
 - Use Unity's Starter Assets player, or your own: the framework finds the player when the game starts and adds what it needs.
 - Play sounds with Unity audio or FMOD, and switch between them with one setting.
 - Share your game as a web game with one click: *TheOneFramework > Build for Web* makes a zip you can upload to itch.io.
-- Add more gameplay with the **Gameplay add-on**: parkour (wall run, climbing, ladders), stealth (guards, crouching, crawling) and combat (health, a sword, zombies), with three demo levels. Download **TheOneFramework-Gameplay-2.1.0.unitypackage** from the same release and import it after the framework. See [Gameplay add-on](Doc/Manual.md#gameplay-add-on) in the manual.
+- Add more gameplay with the **Gameplay add-on**: parkour (wall run, climbing, ladders), stealth (guards, crouching, crawling) and combat (health, a sword, zombies), with three demo levels. Download **TheOneFramework-Gameplay-2.1.1.unitypackage** from the same release and import it after the framework. See [Gameplay add-on](Doc/Manual.md#gameplay-add-on) in the manual.
 
 ## Get started
 
 You need Unity **6000.7 LTS** or newer and [git](https://git-scm.com/downloads) (Unity uses it to download Yarn Spinner).
 
 1. In Unity Hub, create a new project with the **Universal 3D** template.
-2. Download **TheOneFramework-2.1.0.unitypackage** from [Releases](https://github.com/acdh2/TheOneFramework/releases/latest).
+2. Download **TheOneFramework-2.1.1.unitypackage** from [Releases](https://github.com/acdh2/TheOneFramework/releases/latest).
 3. Drag the package into Unity's Project window and click **Import**.
 4. The **TheOneFramework Setup** window opens. Click the buttons from top to bottom: install the packages, import TextMeshPro, then **Open the demo scene** and press Play.
 5. Make your own scene with **Create scene** in the same window.
