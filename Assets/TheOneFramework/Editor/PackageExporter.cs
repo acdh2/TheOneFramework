@@ -18,7 +18,7 @@ namespace TheOneFramework.Editor
         private const string OutputFolder = "Builds";
 
         // Keep this the same as SetupWindow.Version.
-        private const string Version = "2.0.0";
+        private const string Version = "2.1.0";
 
         [MenuItem("TheOneFramework/Advanced/Export Unity Package", priority = 300)]
         public static void Export()

@@ -22,7 +22,7 @@ namespace TheOneFramework.Editor
     [NoAutoStaticsCleanup]
     public class SetupWindow : EditorWindow
     {
-        public const string Version = "2.0.0";
+        public const string Version = "2.1.0";
 
         private const string TemplateScenePath = "Assets/TheOneFramework/Templates/StoryScene.unity";
         private const string ScenesFolder = "Assets/Scenes";
