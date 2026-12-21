@@ -22,7 +22,7 @@ namespace TheOneFramework.Editor
     [NoAutoStaticsCleanup]
     public class SetupWindow : EditorWindow
     {
-        public const string Version = "2.1.3";
+        public const string Version = "2.1.4";
 
         private const string TemplateScenePath = "Assets/TheOneFramework/Templates/StoryScene.unity";
         private const string ScenesFolder = "Assets/Scenes";
@@ -45,9 +45,17 @@ namespace TheOneFramework.Editor
             { "com.unity.render-pipelines.universal", "com.unity.render-pipelines.universal" },
         };
 
+        // Packages that must be at least this version: older versions don't fit the framework's code.
+        private static readonly Dictionary<string, string> MinimumVersions = new Dictionary<string, string>
+        {
+            { "dev.yarnspinner.unity", "3.3.2" },
+        };
+
         private static ListRequest listRequest;
         private static AddAndRemoveRequest installRequest;
         private static List<string> missingPackages = new List<string>();
+        private static List<string> outdatedPackages = new List<string>();
+        private static bool? gitInstalled;
         private static bool packagesChecked = false;
 
         private string newSceneName = "MyScene";
@@ -90,6 +98,17 @@ namespace TheOneFramework.Editor
             {
                 List<string> installed = listRequest.Result.Select(package => package.name).ToList();
                 missingPackages = RequiredPackages.Keys.Where(name => !installed.Contains(name)).ToList();
+
+                // An older version counts as missing: installing it again gives the right version.
+                outdatedPackages.Clear();
+                foreach (UnityEditor.PackageManager.PackageInfo package in listRequest.Result)
+                {
+                    if (MinimumVersions.TryGetValue(package.name, out string minimum) && IsOlder(package.version, minimum))
+                    {
+                        outdatedPackages.Add(package.displayName + " " + package.version + " (needs " + minimum + ")");
+                        missingPackages.Add(package.name);
+                    }
+                }
                 packagesChecked = true;
 
                 // Open the window by itself the first time something is missing in this project.
@@ -126,6 +145,45 @@ namespace TheOneFramework.Editor
         private static bool IsEverythingReady()
         {
             return packagesChecked && missingPackages.Count == 0 && IsTextMeshProReady();
+        }
+
+        // Is version (such as "3.1.0" or "3.3.2-beta") older than minimum?
+        private static bool IsOlder(string version, string minimum)
+        {
+            if (!System.Version.TryParse(version.Split('-', '+')[0], out System.Version current) || !System.Version.TryParse(minimum, out System.Version needed))
+            {
+                return false;
+            }
+            return current < needed;
+        }
+
+        // Unity downloads Yarn Spinner with git, so check once whether git can be started.
+        private static bool IsGitInstalled()
+        {
+            if (gitInstalled.HasValue)
+            {
+                return gitInstalled.Value;
+            }
+            try
+            {
+                var start = new System.Diagnostics.ProcessStartInfo("git", "--version")
+                {
+                    UseShellExecute = false,
+                    CreateNoWindow = true,
+                    RedirectStandardOutput = true,
+                    RedirectStandardError = true,
+                };
+                using (var process = System.Diagnostics.Process.Start(start))
+                {
+                    process.WaitForExit(5000);
+                    gitInstalled = process.HasExited && process.ExitCode == 0;
+                }
+            }
+            catch (Exception)
+            {
+                gitInstalled = false;
+            }
+            return gitInstalled.Value;
         }
 
         private static bool TypeExists(string fullTypeName)
@@ -177,13 +235,25 @@ namespace TheOneFramework.Editor
             }
             else
             {
-                EditorGUILayout.HelpBox("Missing: " + string.Join(", ", missingPackages) +
-                    "\nYarn Spinner is downloaded with git, so git must be installed on your computer.", MessageType.Warning);
+                string text = outdatedPackages.Count > 0
+                    ? "Too old: " + string.Join(", ", outdatedPackages) + ". Click the button to update."
+                    : "Missing: " + string.Join(", ", missingPackages);
+                EditorGUILayout.HelpBox(text + "\nYarn Spinner is downloaded with git, so git must be installed on your computer.", MessageType.Warning);
+
+                if (missingPackages.Contains("dev.yarnspinner.unity") && !IsGitInstalled())
+                {
+                    EditorGUILayout.HelpBox("Git is not installed (or Unity can't find it yet). Install git, then restart your computer and open this project again.", MessageType.Error);
+                    if (GUILayout.Button("Download git"))
+                    {
+                        Application.OpenURL("https://git-scm.com/downloads");
+                    }
+                }
 
                 bool isInstalling = installRequest != null && !installRequest.IsCompleted;
                 using (new EditorGUI.DisabledScope(isInstalling))
                 {
-                    if (GUILayout.Button(isInstalling ? "Installing..." : "Install missing packages"))
+                    string label = outdatedPackages.Count > 0 ? "Install and update packages" : "Install missing packages";
+                    if (GUILayout.Button(isInstalling ? "Installing..." : label))
                     {
                         InstallMissingPackages();
                     }

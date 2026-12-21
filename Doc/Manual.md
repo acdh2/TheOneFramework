@@ -35,8 +35,8 @@ You install the framework by importing one `.unitypackage` into a new Unity proj
 **Steps:**
 
 1. In Unity Hub, create a new project with the **Universal 3D** template.
-2. Download `TheOneFramework-2.1.3.unitypackage` from the [Releases page](https://github.com/acdh2/TheOneFramework/releases).
-3. Drag `TheOneFramework-2.1.3.unitypackage` into the Project window and click **Import**. This adds the folders `Assets/TheOneFramework` and `Assets/StarterAssets`.
+2. Download `TheOneFramework-2.1.4.unitypackage` from the [Releases page](https://github.com/acdh2/TheOneFramework/releases).
+3. Drag `TheOneFramework-2.1.4.unitypackage` into the Project window and click **Import**. This adds the folders `Assets/TheOneFramework` and `Assets/StarterAssets`.
 4. The **TheOneFramework Setup** window opens by itself. You can always open it again via the menu *TheOneFramework > Setup*.
 5. **Step 1 – Packages:** click *Install missing packages*. This installs Yarn Spinner, Cinemachine, AI Navigation and the Input System. Unity may ask to restart for the Input System: click *Yes*.
 6. **Step 2 – TextMeshPro:** click *Import TMP Essential Resources*.
@@ -492,7 +492,7 @@ Yarn Spinner's own commands, such as `<<wait 2>>`, `<<jump Node>>` and `<<stop>>
 
 ## Gameplay add-on
 
-**TheOneFramework Gameplay** is a second package for games with more gameplay and level design: parkour, stealth and combat. It needs TheOneFramework: install the framework first, then import `TheOneFramework-Gameplay-2.1.3.unitypackage` (same release on GitHub).
+**TheOneFramework Gameplay** is a second package for games with more gameplay and level design: parkour, stealth and combat. It needs TheOneFramework: install the framework first, then import `TheOneFramework-Gameplay-2.1.4.unitypackage` (same release on GitHub).
 
 It is based on GameplayKit by Mark Boerrigter. The animations are the Universal Animation Library 1 and 2 by Quaternius (CC0). The sounds of the demos are free sounds from Freesound and OpenGameArt: see `TheOneFramework Gameplay/Audio/Audio Credits.txt`. Some of them ask for a credit in your game.
 
@@ -656,7 +656,7 @@ A version 1 project is easiest to move by starting a new project with version 2 
 
 | Problem | Solution |
 | --- | --- |
-| Red errors about `Yarn` after importing | Open *TheOneFramework > Setup* and install the missing packages. Is git installed? |
+| Red errors about `Yarn` after importing | Open *TheOneFramework > Setup* and click *Install missing packages*. Is your Yarn Spinner too old, the button updates it. Is git installed? The Setup window tells you if it isn't. |
 | Unity opens in **Safe Mode** with errors about `Cinemachine`, `Yarn` or `InputSystem` | A package is missing. In Safe Mode, open *Window > Package Manager*, choose **Unity Registry**, and install **Cinemachine** (or the package the error names). Yarn Spinner: click **+** > *Install package from git URL* and paste `https://github.com/YarnSpinnerTool/YarnSpinner-Unity.git#v3.3.2`. When the errors are gone, Unity leaves Safe Mode by itself. Then check *TheOneFramework > Setup*. |
 | The E doesn't appear | Does the object have a **ProximityTrigger**? Is the object within the Interaction Distance? If it has PlayerActivatables: is at least one of them not locked or already used (check **Can Repeat**)? |
 | "GameObject ... was activated but has no PlayerActivatable on it" | The object only has a ProximityTrigger. Add a component that does something, such as ToggleVisibility, a DialogueTrigger or a PlaySound. |
